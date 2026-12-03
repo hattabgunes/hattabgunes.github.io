@@ -20,15 +20,23 @@ const CODE_CHARS = [
 ];
 
 let columns = [];
+let lastCanvasWidth = 0;
 const FONT_SIZE = 14;
 const SPEED_MIN = 1;
 const SPEED_MAX = 3;
 
-function initCanvas() {
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
+function initCanvas(forceReset = false) {
+  const newWidth  = window.innerWidth;
+  const newHeight = window.innerHeight;
+  canvas.width  = newWidth;
+  canvas.height = newHeight;
 
-  const numColumns = Math.floor(canvas.width / (FONT_SIZE * 8));
+  if (!forceReset && columns.length > 0 && newWidth === lastCanvasWidth) {
+    return;
+  }
+  lastCanvasWidth = newWidth;
+
+  const numColumns = Math.max(1, Math.floor(canvas.width / (FONT_SIZE * 8)));
   columns = [];
 
   for (let i = 0; i < numColumns; i++) {
@@ -104,9 +112,9 @@ function drawCanvas() {
   requestAnimationFrame(drawCanvas);
 }
 
-initCanvas();
+initCanvas(true);
 drawCanvas();
-window.addEventListener('resize', initCanvas);
+window.addEventListener('resize', () => initCanvas(false));
 
 
 // ===========================
