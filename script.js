@@ -1,181 +1,254 @@
-// Tema değiştirici fonksiyonalitesi
-const themeToggle = document.getElementById('theme-toggle');
-const body = document.body;
+// ===========================
+//  CANVAS: Akan Kod Animasyonu
+// ===========================
+const canvas = document.getElementById('codeCanvas');
+const ctx    = canvas.getContext('2d');
 
-// Kaydedilmiş tema tercihini kontrol et
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme) {
-    body.setAttribute('data-theme', savedTheme);
-    themeToggle.checked = savedTheme === 'dark';
+const CODE_CHARS = [
+  'const', 'let', 'var', 'function', 'return', 'import', 'export', 'class',
+  'async', 'await', 'if', 'else', 'for', 'while', 'try', 'catch', '{}', '=>',
+  '()', '[]', '===', '!==', '&&', '||', '++', '--', '0x', 'null', 'true',
+  'false', 'new', 'this', 'super', 'extends', 'typeof', 'void', '.map()',
+  '.filter()', '.reduce()', 'Promise', 'fetch()', 'useState', 'useEffect',
+  'def', 'print', 'int', 'str', 'list', 'dict', 'class', 'self', 'import',
+  '#include', 'public', 'static', 'void', 'main', 'System.out', 'printf',
+  'SELECT', 'FROM', 'WHERE', 'JOIN', 'INSERT', 'DELETE', 'UPDATE',
+  '01', '10', '11', '00', '1010', '0110', 'xFF', 'x00',
+  '<div>', '</div>', '<span>', '<p>', '<h1>', '/>', '<!--', '-->',
+  'git push', 'npm run', 'docker', 'kubectl', 'pip install', 'yarn add',
+  'def __init__', 'lambda x:', 'map(lambda', '@decorator', '__name__',
+];
+
+let columns = [];
+const FONT_SIZE = 14;
+const SPEED_MIN = 1;
+const SPEED_MAX = 3;
+
+function initCanvas() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const numColumns = Math.floor(canvas.width / (FONT_SIZE * 8));
+  columns = [];
+
+  for (let i = 0; i < numColumns; i++) {
+    columns.push({
+      x:     (canvas.width / numColumns) * i,
+      y:     Math.random() * -canvas.height,
+      speed: SPEED_MIN + Math.random() * (SPEED_MAX - SPEED_MIN),
+      opacity: 0.08 + Math.random() * 0.18,
+      chars:  generateStream(),
+      charIndex: 0,
+      interval: Math.floor(8 + Math.random() * 20),
+      tick: 0,
+      color: Math.random() > 0.7 ? '#7c3aed' : '#00d4ff',
+    });
+  }
 }
 
-// Tema değiştirme olayını dinle
-themeToggle.addEventListener('change', () => {
-    if (themeToggle.checked) {
-        body.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-    } else {
-        body.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
+function generateStream() {
+  const len = 8 + Math.floor(Math.random() * 15);
+  const stream = [];
+  for (let i = 0; i < len; i++) {
+    stream.push(CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]);
+  }
+  return stream;
+}
+
+function drawCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  columns.forEach(col => {
+    col.tick++;
+    if (col.tick % col.interval === 0) {
+      col.charIndex = (col.charIndex + 1) % col.chars.length;
     }
+
+    const text = col.chars[col.charIndex] || '';
+
+    // trailing glow
+    ctx.save();
+    ctx.globalAlpha = col.opacity * 0.4;
+    ctx.fillStyle   = col.color;
+    ctx.font        = `300 ${FONT_SIZE - 2}px 'Fira Code', monospace`;
+    ctx.fillText(text, col.x, col.y - FONT_SIZE * 1.5);
+    ctx.restore();
+
+    // main text
+    ctx.save();
+    ctx.globalAlpha = col.opacity;
+    ctx.fillStyle   = col.color;
+    ctx.font        = `400 ${FONT_SIZE}px 'Fira Code', monospace`;
+    ctx.fillText(text, col.x, col.y);
+    ctx.restore();
+
+    // bright leading char
+    ctx.save();
+    ctx.globalAlpha = Math.min(col.opacity * 3, 0.6);
+    ctx.fillStyle   = col.color === '#00d4ff' ? '#a0f0ff' : '#c084fc';
+    ctx.font        = `600 ${FONT_SIZE}px 'Fira Code', monospace`;
+    ctx.fillText(text[0] || '', col.x, col.y + FONT_SIZE);
+    ctx.restore();
+
+    col.y += col.speed;
+
+    if (col.y > canvas.height + 100) {
+      col.y      = Math.random() * -200;
+      col.speed  = SPEED_MIN + Math.random() * (SPEED_MAX - SPEED_MIN);
+      col.opacity= 0.08 + Math.random() * 0.18;
+      col.chars  = generateStream();
+      col.charIndex = 0;
+    }
+  });
+
+  requestAnimationFrame(drawCanvas);
+}
+
+initCanvas();
+drawCanvas();
+window.addEventListener('resize', initCanvas);
+
+
+// ===========================
+//  TYPEWRITER
+// ===========================
+const texts  = ['Developer', 'Engineer', 'Problem Solver', 'Full Stack Dev', 'Code Wizard'];
+let tIdx     = 0;
+let cIdx     = 0;
+let deleting = false;
+const el     = document.getElementById('typedText');
+
+function type() {
+  const current = texts[tIdx];
+
+  if (!deleting) {
+    el.textContent = current.slice(0, ++cIdx);
+    if (cIdx === current.length) {
+      deleting = true;
+      setTimeout(type, 1800);
+      return;
+    }
+    setTimeout(type, 90);
+  } else {
+    el.textContent = current.slice(0, --cIdx);
+    if (cIdx === 0) {
+      deleting = false;
+      tIdx = (tIdx + 1) % texts.length;
+      setTimeout(type, 400);
+      return;
+    }
+    setTimeout(type, 45);
+  }
+}
+setTimeout(type, 800);
+
+
+// ===========================
+//  NAVBAR SCROLL
+// ===========================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
 });
 
-// Sayfa yüklendiğinde smooth scroll için event listener'ları ekle
-document.addEventListener('DOMContentLoaded', () => {
-    // Tema değiştirici
-    const themeToggle = document.querySelector('.theme-toggle');
-    const html = document.documentElement;
-    
-    // Kaydedilmiş tema tercihini kontrol et
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    html.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-    
-    // Tema değiştirme olayını dinle
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = html.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-        
-        // Animasyon efekti
-        themeToggle.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            themeToggle.style.transform = 'scale(1)';
-        }, 100);
-    });
-    
-    // Tema ikonunu güncelle
-    function updateThemeIcon(theme) {
-        const icon = themeToggle.querySelector('i');
-        if (theme === 'dark') {
-            icon.className = 'fas fa-moon';
-        } else {
-            icon.className = 'fas fa-sun';
-        }
+
+// ===========================
+//  HAMBURGER MENU
+// ===========================
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.querySelector('.nav-links');
+const navbarEl  = document.getElementById('navbar');
+
+function setMenuOpen(isOpen) {
+  navLinks.classList.toggle('open', isOpen);
+  hamburger.classList.toggle('active', isOpen);
+  if (navbarEl) navbarEl.classList.toggle('menu-open', isOpen);
+  hamburger.setAttribute('aria-expanded', String(isOpen));
+}
+
+hamburger.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setMenuOpen(!navLinks.classList.contains('open'));
+});
+
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => setMenuOpen(false))
+);
+
+document.addEventListener('click', (e) => {
+  if (navLinks.classList.contains('open') && navbarEl && !navbarEl.contains(e.target)) {
+    setMenuOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenuOpen(false);
+  }
+});
+
+
+// ===========================
+//  SCROLL REVEAL
+// ===========================
+const reveals = document.querySelectorAll('.skill-category, .project-card, .contact-link, .about-grid, .form-group');
+reveals.forEach(el => el.classList.add('reveal'));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
     }
+  });
+}, { threshold: 0.12 });
 
-    // Sistem temasını kontrol et ve uygula
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        if (!localStorage.getItem('theme')) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-            updateThemeIcon('dark');
-        }
+reveals.forEach(el => observer.observe(el));
+
+
+// ===========================
+//  SKILL BARS ANIMATE
+// ===========================
+const skillFills = document.querySelectorAll('.skill-fill');
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const w = entry.target.dataset.w;
+      entry.target.style.width = w + '%';
     }
-    
-    // Sistem teması değişikliğini dinle
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-        if (!localStorage.getItem('theme')) {
-            const newTheme = e.matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', newTheme);
-            updateThemeIcon(newTheme);
-        }
-    });
+  });
+}, { threshold: 0.3 });
 
-    // Mobil menü aktif link işaretleme
-    const sections = document.querySelectorAll('section');
-    const mobileNavLinks = document.querySelectorAll('.mobile-nav a');
+skillFills.forEach(el => skillObserver.observe(el));
 
-    function setActiveLink() {
-        let current = '';
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
-                current = section.getAttribute('id');
-            }
-        });
 
-        mobileNavLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href').slice(1) === current) {
-                link.classList.add('active');
-            }
-        });
-    }
+// ===========================
+//  CONTACT FORM
+// ===========================
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button[type="submit"]');
+  btn.innerHTML = '<i class="fas fa-check"></i> Gönderildi!';
+  btn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Gönder';
+    btn.style.background = '';
+    btn.disabled = false;
+    this.reset();
+  }, 3000);
+});
 
-    window.addEventListener('scroll', setActiveLink);
-    setActiveLink(); // Sayfa yüklendiğinde çalıştır
 
-    // Smooth scroll
-    const links = document.querySelectorAll('a[href^="#"]');
-    links.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const target = document.querySelector(link.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // Scroll animasyonları için Intersection Observer
-    const observerOptions = {
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate');
-            }
-        });
-    }, observerOptions);
-
-    // Animasyon eklenecek elementleri seç
-    sections.forEach(section => {
-        observer.observe(section);
-    });
-
-    // Header scroll davranışı
-    let lastScroll = 0;
-    const header = document.querySelector('header');
-
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-
-        if (currentScroll <= 0) {
-            header.classList.remove('scroll-up');
-            return;
-        }
-
-        if (currentScroll > lastScroll && !header.classList.contains('scroll-down')) {
-            // Aşağı scroll
-            header.classList.remove('scroll-up');
-            header.classList.add('scroll-down');
-        } else if (currentScroll < lastScroll && header.classList.contains('scroll-down')) {
-            // Yukarı scroll
-            header.classList.remove('scroll-down');
-            header.classList.add('scroll-up');
-        }
-        lastScroll = currentScroll;
-    });
-
-    // İletişim formu gönderimi
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            // Form verilerini al
-            const formData = new FormData(contactForm);
-            const data = Object.fromEntries(formData);
-            
-            // Normalde burada bir API'ye gönderim yapılır
-            // Şimdilik console'a yazdıralım
-            console.log('Form gönderildi:', data);
-            
-            // Kullanıcıya geri bildirim
-            alert('Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapılacaktır.');
-            
-            // Formu temizle
-            contactForm.reset();
-        });
-    }
+// ===========================
+//  SMOOTH ACTIVE NAV
+// ===========================
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+  });
 });
