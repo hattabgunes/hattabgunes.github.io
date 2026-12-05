@@ -208,7 +208,7 @@ const observer = new IntersectionObserver((entries) => {
       entry.target.classList.add('visible');
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.05 });
 
 reveals.forEach(el => observer.observe(el));
 

@@ -485,6 +485,7 @@ section {
 }
 .project-card.featured { border-color: rgba(124,58,237,0.4); }
 .project-card.featured::before { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+.project-card.featured .project-top { padding-top: 0.5rem; }
 
 .project-badge {
   position: absolute; top: 1rem; right: 1rem;
