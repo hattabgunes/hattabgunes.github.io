@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sağlıklı Yaşam Koçu | İnteraktif Uygulama Tanıtımı</title>
+  <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen Sağlıklı Yaşam Koçu mobil uygulamasının etkileşimli 3D tanıtım ve özellik vitrini." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="app.css?v=20261206" />
+</head>
+<body class="portal-locked">
+
+  <!-- =================================================
+       1. 3D DÖNEN TELEFON GİRİŞ PORTALI
+       ================================================= -->
+  <div class="portal-overlay" id="portalOverlay" role="dialog" aria-label="Sağlıklı Yaşam Koçu 3D Giriş">
+    <div class="portal-ambient">
+      <span class="orb orb-green"></span>
+      <span class="orb orb-indigo"></span>
+      <span class="orb orb-orange"></span>
+    </div>
+
+    <div class="portal-top-info">
+      <a href="../index.html#projects" class="portal-back">
+        <i class="fas fa-arrow-left"></i> Portföye Dön
+      </a>
+      <span class="portal-badge"><i class="fas fa-lock"></i> Özel Repo · Mobil Uygulama Vitrini</span>
+    </div>
+
+    <div class="portal-stage">
+      <div class="portal-header-copy">
+        <span class="app-pill"><i class="fas fa-heartbeat"></i> Sağlıklı Yaşam Koçu</span>
+        <h1>Akıllı Sağlık, Beslenme &amp; Antrenman Asistanın</h1>
+      </div>
+
+      <button type="button" class="phone-3d-trigger" id="phone3dTrigger" aria-label="Uygulamayı tanımak için telefona dokun">
+        <div class="phone-3d" id="phone3d">
+          <!-- Ön Yüz -->
+          <div class="phone-face phone-front">
+            <div class="phone-island"><span></span></div>
+            <div class="phone-screen">
+              <img src="assets/ana-sayfa.png" alt="Sağlıklı Yaşam Koçu Ana Ekran" />
+              <div class="phone-tap-overlay">
+                <div class="tap-ripple"></div>
+                <div class="tap-cta">
+                  <i class="fas fa-hand-pointer"></i>
+                  <span>Uygulamayı tanımak için telefona dokun</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Arka Yüz -->
+          <div class="phone-face phone-back">
+            <div class="phone-back-logo">
+              <i class="fas fa-heartbeat"></i>
+              <span>Sağlıklı Yaşam Koçu</span>
+            </div>
+          </div>
+          <!-- Yan Kenarlar -->
+          <div class="phone-side phone-left"></div>
+          <div class="phone-side phone-right"></div>
+        </div>
+      </button>
+
+      <p class="portal-hint">
+        <i class="fas fa-cube"></i> 3D telefonu keşfetmek için üzerine tıklayın veya dokunun
+      </p>
+    </div>
+  </div>
+
+  <!-- =================================================
+       2. ANA UYGULAMA TANITIM SİTESİ
+       ================================================= -->
+  <div class="showcase-shell" id="showcaseShell">
+
+    <!-- Sticky Navbar -->
+    <header class="app-nav" id="appNav">
+      <div class="nav-inner">
+        <a href="../index.html#projects" class="back-link">
+          <i class="fas fa-arrow-left"></i> <span>Portföy</span>
+        </a>
+        <div class="brand">
+          <span class="brand-icon"><i class="fas fa-heartbeat"></i></span>
+          <span class="brand-name">Sağlıklı Yaşam Koçu</span>
+        </div>
+        <nav class="section-nav" aria-label="Bölümler">
+          <a href="#overview">Ana Ekran</a>
+          <a href="#exercise">Spor</a>
+          <a href="#nutrition">Beslenme</a>
+          <a href="#routine">Rutin</a>
+          <a href="#ai-coach">Yapay Zeka</a>
+          <a href="#gallery">Ekranlar</a>
+        </nav>
+        <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Girişi Tekrar İzle">
+          <i class="fas fa-cube"></i> <span>3D Giriş</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO / OVERVIEW -->
+    <section class="section section-overview" id="overview">
+      <div class="floating-particles" aria-hidden="true">
+        <i class="fas fa-shoe-prints p-item p1"></i>
+        <i class="fas fa-trophy p-item p2"></i>
+        <i class="fas fa-heart p-item p3"></i>
+        <i class="fas fa-wand-magic-sparkles p-item p4"></i>
+      </div>
+      <div class="container split-grid">
+        <div class="copy-col reveal-up">
+          <div class="eyebrow eyebrow-indigo">
+            <i class="fas fa-mobile-alt"></i> Günlük Takip &amp; Motivasyon
+          </div>
+          <h2>İstikrar Mükemmellikten Güçlüdür</h2>
+          <p class="lead">
+            <strong>Sağlıklı Yaşam Koçu</strong>; günlük öğün, egzersiz süresi, su tüketimi, adım sayısı ve rutin hedeflerini tek bir sade arayüzde birleştirir.
+          </p>
+
+          <!-- Canlı İlerleme Widget Animasyonu -->
+          <div class="anim-widget overview-widget">
+            <div class="ring-row">
+              <div class="mini-ring" data-ring="88" style="--ring-color:#6366f1;">
+                <svg viewBox="0 0 80 80">
+                  <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+                  <circle class="ring-fg" cx="40" cy="40" r="34"></circle>
+                </svg>
+                <span class="ring-val"><strong class="count-num" data-target="88">0</strong>%</span>
+                <small>Genel</small>
+              </div>
+              <div class="mini-ring" data-ring="85" style="--ring-color:#0891b2;">
+                <svg viewBox="0 0 80 80">
+                  <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+                  <circle class="ring-fg" cx="40" cy="40" r="34"></circle>
+                </svg>
+                <span class="ring-val"><strong class="count-num" data-target="85">0</strong>%</span>
+                <small>Su</small>
+              </div>
+              <div class="mini-ring" data-ring="100" style="--ring-color:#f97316;">
+                <svg viewBox="0 0 80 80">
+                  <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+                  <circle class="ring-fg" cx="40" cy="40" r="34"></circle>
+                </svg>
+                <span class="ring-val"><strong class="count-num" data-target="100">0</strong>%</span>
+                <small>Adım</small>
+              </div>
+            </div>
+            <div class="step-meter">
+              <div class="step-meter-top">
+                <span><i class="fas fa-walking"></i> Canlı Adım Sayacı</span>
+                <strong><span class="count-num" data-target="10000">0</span> adım</strong>
+              </div>
+              <div class="meter-track"><div class="meter-fill" data-width="100" style="background:linear-gradient(90deg,#f97316,#fbbf24);"></div></div>
+            </div>
+          </div>
+
+          <div class="screen-tabs" data-target="overviewPhone">
+            <button type="button" class="tab-btn active" data-img="assets/ana-sayfa.png" data-caption="Günün Motivasyonu ve Günlük İlerleme">Ana Sayfa</button>
+            <button type="button" class="tab-btn" data-img="assets/adim-ai.png" data-caption="Canlı Adım Sayacı ve Yapay Zeka Koçu Bannerı">Adım &amp; AI</button>
+          </div>
+        </div>
+
+        <div class="device-col reveal-scale">
+          <div class="phone-frame theme-indigo" id="overviewPhone">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport">
+              <img src="assets/ana-sayfa.png" alt="Sağlıklı Yaşam Koçu Ana Sayfa" class="active-screen" />
+            </div>
+            <div class="phone-caption">Günün Motivasyonu ve Günlük İlerleme</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCISE / SPOR -->
+    <section class="section section-exercise" id="exercise">
+      <div class="floating-particles" aria-hidden="true">
+        <i class="fas fa-dumbbell p-item p1"></i>
+        <i class="fas fa-running p-item p2"></i>
+        <i class="fas fa-fire p-item p3"></i>
+        <i class="fas fa-stopwatch p-item p4"></i>
+      </div>
+      <div class="container split-grid reverse">
+        <div class="device-col reveal-scale">
+          <div class="phone-frame theme-orange" id="exercisePhone">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport">
+              <img src="assets/egzersiz-ust.png" alt="Günün Egzersizi Ekranı" class="active-screen" />
+            </div>
+            <div class="phone-caption">Günün Egzersizi, Zamanlayıcı &amp; AI Antrenman Koçu</div>
+          </div>
+        </div>
+
+        <div class="copy-col reveal-up">
+          <div class="eyebrow eyebrow-orange">
+            <i class="fas fa-dumbbell"></i> Spor &amp; Antrenman Takibi
+          </div>
+          <h2>Her Dakika Seni Güçlendirir</h2>
+          <p class="lead">
+            Günlük <strong>90 dakika</strong> hareket hedefinizi takip edin; Hızlı Yürüyüş, Koşu, Ağırlık ve Yoga antrenmanlarını tek dokunuşla tamamlayın veya özel egzersiz ve zamanlayıcı oluşturun.
+          </p>
+
+          <!-- Spor Nabız & Antrenman Animasyonu -->
+          <div class="anim-widget sport-widget">
+            <div class="ecg-row">
+              <span class="pulse-badge"><i class="fas fa-heartbeat"></i> Aktif Nabız &amp; Tempo</span>
+              <svg class="ecg-svg" viewBox="0 0 260 44" fill="none">
+                <path class="ecg-line" d="M0 24 H45 L58 10 L70 38 L84 6 L98 34 L110 24 H155 L168 12 L180 36 L194 8 L208 32 L220 24 H260" />
+              </svg>
+            </div>
+            <div class="sport-bars">
+              <div class="sport-bar-item">
+                <span><i class="fas fa-walking"></i> Hızlı Yürüyüş · 30 dk</span>
+                <strong>150 kcal</strong>
+                <div class="meter-track"><div class="meter-fill" data-width="70" style="background:#16a34a;"></div></div>
+              </div>
+              <div class="sport-bar-item">
+                <span><i class="fas fa-running"></i> Koşu · 20 dk</span>
+                <strong>200 kcal</strong>
+                <div class="meter-track"><div class="meter-fill" data-width="85" style="background:#0284c7;"></div></div>
+              </div>
+              <div class="sport-bar-item">
+                <span><i class="fas fa-dumbbell"></i> Ağırlık · 45 dk</span>
+                <strong>300 kcal</strong>
+                <div class="meter-track"><div class="meter-fill" data-width="95" style="background:#ea580c;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-tabs" data-target="exercisePhone">
+            <button type="button" class="tab-btn active" data-img="assets/egzersiz-ust.png" data-caption="Günün Egzersizi, Zamanlayıcı & AI Antrenman Koçu">Egzersiz Özeti</button>
+            <button type="button" class="tab-btn" data-img="assets/tum-egzersizler.png" data-caption="Yürüyüş, Koşu, Ağırlık ve Yoga Kartları">Tüm Egzersizler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUTRITION / BESLENME & PROTEIN -->
+    <section class="section section-nutrition" id="nutrition">
+      <div class="floating-particles" aria-hidden="true">
+        <i class="fas fa-apple-alt p-item p1"></i>
+        <i class="fas fa-utensils p-item p2"></i>
+        <i class="fas fa-drumstick-bite p-item p3"></i>
+        <i class="fas fa-carrot p-item p4"></i>
+      </div>
+      <div class="container split-grid">
+        <div class="copy-col reveal-up">
+          <div class="eyebrow eyebrow-green">
+            <i class="fas fa-utensils"></i> Beslenme, Protein &amp; Kalori
+          </div>
+          <h2>Bedenini Doğal Yakıtla Besle</h2>
+          <p class="lead">
+            <strong>2000 kcal</strong> günlük kalori takibi, Protein · Karbonhidrat · Yağ makro dengesi, Zayıflama &amp; Kilo Alma menüleri, Haftalık Plan, Market Listesi ve fit tarifler tek yerde.
+          </p>
+
+          <!-- Protein & Besin Değerleri Animasyonu -->
+          <div class="anim-widget nutrition-widget">
+            <div class="kcal-counter-row">
+              <div>
+                <small>Günlük Kalori Hedefi</small>
+                <div class="big-kcal"><span class="count-num" data-target="2000">0</span> <small>kcal</small></div>
+              </div>
+              <span class="macro-tag"><i class="fas fa-seedling"></i> Dengeli Makro</span>
+            </div>
+            <div class="macro-grid">
+              <div class="macro-card">
+                <div class="macro-head"><span><i class="fas fa-heart"></i> Protein</span><strong><span class="count-num" data-target="95">0</span>g</strong></div>
+                <div class="meter-track"><div class="meter-fill" data-width="88" style="background:linear-gradient(90deg,#ef4444,#f97316);"></div></div>
+              </div>
+              <div class="macro-card">
+                <div class="macro-head"><span><i class="fas fa-leaf"></i> Karbonhidrat</span><strong><span class="count-num" data-target="120">0</span>g</strong></div>
+                <div class="meter-track"><div class="meter-fill" data-width="75" style="background:linear-gradient(90deg,#f59e0b,#eab308);"></div></div>
+              </div>
+              <div class="macro-card">
+                <div class="macro-head"><span><i class="fas fa-tint"></i> Sağlıklı Yağ</span><strong><span class="count-num" data-target="45">0</span>g</strong></div>
+                <div class="meter-track"><div class="meter-fill" data-width="62" style="background:linear-gradient(90deg,#16a34a,#22c55e);"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-tabs wrap" data-target="nutritionPhone">
+            <button type="button" class="tab-btn active" data-img="assets/beslenme-ust.png" data-caption="Günlük Kalori ve Protein/Karb/Yağ Takibi">Genel Beslenme</button>
+            <button type="button" class="tab-btn" data-img="assets/gunluk-menuler.png" data-caption="Zayıflama ve Kilo Alma Hedef Menüler">Hedef Menüler</button>
+            <button type="button" class="tab-btn" data-img="assets/hizli-aksiyonlar.png" data-caption="Menü Planlayıcı, Market Listesi ve Haftalık Rapor">Hızlı Aksiyonlar</button>
+            <button type="button" class="tab-btn" data-img="assets/gunluk-ogunler.png" data-caption="Kahvaltı, Öğle, Ara Öğün ve Akşam Yemeği">Günlük Öğünler</button>
+            <button type="button" class="tab-btn" data-img="assets/populer-tarifler.png" data-caption="Popüler Fit Tarifler ve Haftalık Plan">Tarifler &amp; Plan</button>
+          </div>
+        </div>
+
+        <div class="device-col reveal-scale">
+          <div class="phone-frame theme-green" id="nutritionPhone">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport">
+              <img src="assets/beslenme-ust.png" alt="Beslenme ve Kalori Ekranı" class="active-screen" />
+            </div>
+            <div class="phone-caption">Günlük Kalori ve Protein/Karb/Yağ Takibi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTINE / SU İÇME & UYKU -->
+    <section class="section section-routine" id="routine">
+      <div class="floating-particles" aria-hidden="true">
+        <i class="fas fa-tint p-item p1"></i>
+        <i class="fas fa-moon p-item p2"></i>
+        <i class="fas fa-star p-item p3"></i>
+        <i class="fas fa-check-circle p-item p4"></i>
+      </div>
+      <div class="container split-grid reverse">
+        <div class="device-col reveal-scale">
+          <div class="phone-frame theme-teal" id="routinePhone">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport">
+              <img src="assets/rutin.png" alt="Günlük Rutinler Ekranı" class="active-screen" />
+            </div>
+            <div class="phone-caption">Su İçme, Kaliteli Uyku ve Streak Rutin Takibi</div>
+          </div>
+        </div>
+
+        <div class="copy-col reveal-up">
+          <div class="eyebrow eyebrow-teal">
+            <i class="fas fa-tint"></i> Günlük Rutin, Su &amp; Uyku
+          </div>
+          <h2>Günü Planla, Zihnini Rahatlat</h2>
+          <p class="lead">
+            Temel, Sağlık ve Mental kategorilerindeki rutinlerle günlük <strong>2000 ml su</strong> ve <strong>en az 7 saat kaliteli uyku</strong> alışkanlığını oyunlaştırılmış Streak sistemiyle kazanın.
+          </p>
+
+          <!-- Su Dalga & Uyku Gece Animasyonu -->
+          <div class="anim-widget routine-widget">
+            <div class="routine-duet">
+              <!-- Su Doluş Animasyonu -->
+              <div class="water-card">
+                <div class="water-bottle">
+                  <div class="water-fill" id="waterFill">
+                    <div class="wave wave1"></div>
+                    <div class="wave wave2"></div>
+                  </div>
+                  <div class="water-bubbles">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="water-label"><span class="count-num" data-target="2000">0</span> ml</div>
+                </div>
+                <div class="water-info">
+                  <strong><i class="fas fa-tint"></i> Su İç Hedefi</strong>
+                  <span>Günlük 2.0 Litre · Aktif Hatırlatıcı</span>
+                </div>
+              </div>
+
+              <!-- Uyku Animasyonu -->
+              <div class="sleep-card">
+                <div class="sleep-sky">
+                  <i class="fas fa-moon moon-float"></i>
+                  <i class="fas fa-star s1"></i>
+                  <i class="fas fa-star s2"></i>
+                  <i class="fas fa-star s3"></i>
+                </div>
+                <div class="sleep-info">
+                  <strong><i class="fas fa-bed"></i> Kaliteli Uyku</strong>
+                  <span>En az <b class="count-num" data-target="7">0</b> saat kesintisiz dinlenme</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI COACH & PROFILE -->
+    <section class="section section-ai" id="ai-coach">
+      <div class="floating-particles" aria-hidden="true">
+        <i class="fas fa-brain p-item p1"></i>
+        <i class="fas fa-wand-magic-sparkles p-item p2"></i>
+        <i class="fas fa-robot p-item p3"></i>
+        <i class="fas fa-chart-line p-item p4"></i>
+      </div>
+      <div class="container split-grid">
+        <div class="copy-col reveal-up">
+          <div class="eyebrow eyebrow-purple">
+            <i class="fas fa-wand-magic-sparkles"></i> Google Gemini &amp; Firebase Altyapısı
+          </div>
+          <h2>Kişisel Yapay Zeka Koçu &amp; Profil</h2>
+          <p class="lead">
+            Fiziksel özelliklerinize ve günlük hedeflerinize göre çalışan <strong>Yapay Zeka Koçu</strong> ve <strong>AI Antrenman Koçu</strong> ile size özel beslenme ve antrenman önerileri alın.
+          </p>
+
+          <!-- AI Orbit & Canlı Mesaj Animasyonu -->
+          <div class="anim-widget ai-widget">
+            <div class="ai-core">
+              <div class="ai-orbit orbit-1"></div>
+              <div class="ai-orbit orbit-2"></div>
+              <div class="ai-center-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+            </div>
+            <div class="ai-chat-sim">
+              <div class="ai-bubble-header">
+                <span class="ai-dot"></span> Gemini Yapay Zeka Koçu · Canlı Öneri
+              </div>
+              <p class="ai-typed-line" id="aiTypedLine"></p>
+            </div>
+          </div>
+
+          <div class="screen-tabs" data-target="aiPhone">
+            <button type="button" class="tab-btn active" data-img="assets/adim-ai.png" data-caption="Ana Ekrandan Hızlı Yapay Zeka Koçu Erişimi">Yapay Zeka Koçu</button>
+            <button type="button" class="tab-btn" data-img="assets/profil.png" data-caption="Kişisel Bilgiler, Fiziksel Özellikler ve Bugünkü İlerleme">Profil &amp; Hedefler</button>
+          </div>
+        </div>
+
+        <div class="device-col reveal-scale">
+          <div class="phone-frame theme-purple" id="aiPhone">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport">
+              <img src="assets/adim-ai.png" alt="Yapay Zeka Koçu ve Profil" class="active-screen" />
+            </div>
+            <div class="phone-caption">Ana Ekrandan Hızlı Yapay Zeka Koçu Erişimi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL SCREENS GALLERY -->
+    <section class="section section-gallery" id="gallery">
+      <div class="container">
+        <div class="gallery-head reveal-up">
+          <div class="eyebrow eyebrow-green"><i class="fas fa-images"></i> Tüm Uygulama Ekranları (11 Ekran)</div>
+          <h2>Arayüzü Yakından İnceleyin</h2>
+          <p class="lead">Herhangi bir ekrana tıklayarak büyük önizlemede detaylı inceleyebilirsiniz.</p>
+        </div>
+
+        <div class="screens-grid">
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/ana-sayfa.png" data-title="Ana Sayfa · Motivasyon & İlerleme">
+            <img src="assets/ana-sayfa.png" alt="Ana Sayfa" loading="lazy" />
+            <span>Ana Sayfa</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/adim-ai.png" data-title="Adım Sayacı & Yapay Zeka Koçu">
+            <img src="assets/adim-ai.png" alt="Adım ve AI Koçu" loading="lazy" />
+            <span>Adım &amp; AI</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/egzersiz-ust.png" data-title="Günün Egzersizi & Zamanlayıcı">
+            <img src="assets/egzersiz-ust.png" alt="Egzersiz Özeti" loading="lazy" />
+            <span>Egzersiz</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/tum-egzersizler.png" data-title="Tüm Egzersizler (Yürüyüş, Koşu, Ağırlık, Yoga)">
+            <img src="assets/tum-egzersizler.png" alt="Tüm Egzersizler" loading="lazy" />
+            <span>Antrenmanlar</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/beslenme-ust.png" data-title="Beslenme & Kalori / Makro Takibi">
+            <img src="assets/beslenme-ust.png" alt="Beslenme" loading="lazy" />
+            <span>Beslenme</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/gunluk-menuler.png" data-title="Hedef Odaklı Günlük Menüler">
+            <img src="assets/gunluk-menuler.png" alt="Hedef Menüler" loading="lazy" />
+            <span>Hedef Menüler</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/hizli-aksiyonlar.png" data-title="Menü Planlayıcı, Market Listesi & Rapor">
+            <img src="assets/hizli-aksiyonlar.png" alt="Hızlı Aksiyonlar" loading="lazy" />
+            <span>Planlayıcı</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/gunluk-ogunler.png" data-title="Günlük Öğün Kayıtları">
+            <img src="assets/gunluk-ogunler.png" alt="Günlük Öğünler" loading="lazy" />
+            <span>Öğünler</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/populer-tarifler.png" data-title="Popüler Fit Tarifler & Haftalık Plan">
+            <img src="assets/populer-tarifler.png" alt="Popüler Tarifler" loading="lazy" />
+            <span>Tarifler</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/rutin.png" data-title="Günlük Rutinler (Su İç & Kaliteli Uyku)">
+            <img src="assets/rutin.png" alt="Rutinler" loading="lazy" />
+            <span>Rutinler</span>
+          </button>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/profil.png" data-title="Profil, Fiziksel Özellikler & İlerleme">
+            <img src="assets/profil.png" alt="Profil" loading="lazy" />
+            <span>Profil</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <div class="container footer-inner">
+        <p><strong>Sağlıklı Yaşam Koçu</strong> · Muhammed Hattab Güneş</p>
+        <div class="footer-links">
+          <a href="../index.html#projects"><i class="fas fa-arrow-left"></i> Portföye Dön</a>
+          <a href="index.html"><i class="fas fa-shield-alt"></i> Gizlilik Politikası</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="lightbox-content">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxTitle"></p>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261206"></script>
+</body>
+</html>
