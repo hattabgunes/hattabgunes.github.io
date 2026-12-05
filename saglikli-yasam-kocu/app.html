@@ -7,7 +7,7 @@
   <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen Sağlıklı Yaşam Koçu mobil uygulamasının etkileşimli 3D tanıtım ve özellik vitrini." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="app.css?v=20261206" />
+  <link rel="stylesheet" href="app.css?v=20261206_2" />
 </head>
 <body class="portal-locked">
 
@@ -111,10 +111,17 @@
           <div class="eyebrow eyebrow-indigo">
             <i class="fas fa-mobile-alt"></i> Günlük Takip &amp; Motivasyon
           </div>
-          <h2>İstikrar Mükemmellikten Güçlüdür</h2>
-          <p class="lead">
-            <strong>Sağlıklı Yaşam Koçu</strong>; günlük öğün, egzersiz süresi, su tüketimi, adım sayısı ve rutin hedeflerini tek bir sade arayüzde birleştirir.
-          </p>
+          <div class="dynamic-copy" id="overviewCopy">
+            <h2>İstikrar Mükemmellikten Güçlüdür</h2>
+            <p class="lead">
+              Uygulama açılışında sizi günlük motivasyon kartı karşılar. Üstteki özet kutularından günlük öğün (0/4), egzersiz dakikası (0/90) ve rutin durumunuzu tek bakışta takip edersiniz.
+            </p>
+            <ul class="feature-points">
+              <li><i class="fas fa-check-circle"></i> <span><strong>Günlük İlerleme Halkaları:</strong> Genel, Su ve Adım yüzdelerini canlı dairesel grafiklerle gösterir.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Günün Motivasyonu:</strong> Her güne özel ilham mesajları ve tarih bilgisini sunar.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Tek Bakışta Özet:</strong> Öğün, spor dakikası ve tamamlanan rutin sayısını anlık günceller.</span></li>
+            </ul>
+          </div>
 
           <!-- Canlı İlerleme Widget Animasyonu -->
           <div class="anim-widget overview-widget">
@@ -153,10 +160,10 @@
             </div>
           </div>
 
-          <div class="screen-tabs" data-target="overviewPhone">
-            <button type="button" class="tab-btn active" data-img="assets/ana-sayfa.png" data-caption="Günün Motivasyonu ve Günlük İlerleme">Ana Sayfa</button>
-            <button type="button" class="tab-btn" data-img="assets/adim-ai.png" data-caption="Canlı Adım Sayacı ve Yapay Zeka Koçu Bannerı">Adım &amp; AI</button>
-            <button type="button" class="tab-btn" data-img="assets/giris.png" data-caption="E-posta ve Şifre ile Güvenli Giriş Ekranı">Giriş Ekranı</button>
+          <div class="screen-tabs" data-target="overviewPhone" data-copy="overviewCopy">
+            <button type="button" class="tab-btn active" data-key="overview-home" data-img="assets/ana-sayfa.png" data-caption="Günün Motivasyonu ve Günlük İlerleme">Ana Sayfa</button>
+            <button type="button" class="tab-btn" data-key="overview-step" data-img="assets/adim-ai.png" data-caption="Canlı Adım Sayacı ve Yapay Zeka Koçu Bannerı">Adım &amp; AI</button>
+            <button type="button" class="tab-btn" data-key="overview-login" data-img="assets/giris.png" data-caption="E-posta ve Şifre ile Güvenli Giriş Ekranı">Giriş Ekranı</button>
           </div>
         </div>
 
@@ -195,10 +202,17 @@
           <div class="eyebrow eyebrow-orange">
             <i class="fas fa-dumbbell"></i> Spor &amp; Antrenman Takibi
           </div>
-          <h2>Her Dakika Seni Güçlendirir</h2>
-          <p class="lead">
-            Günlük <strong>90 dakika</strong> hareket hedefinizi takip edin; Hızlı Yürüyüş, Koşu, Ağırlık ve Yoga antrenmanlarını tek dokunuşla tamamlayın veya özel egzersiz ve zamanlayıcı oluşturun.
-          </p>
+          <div class="dynamic-copy" id="exerciseCopy">
+            <h2>Her Dakika Seni Güçlendirir</h2>
+            <p class="lead">
+              Günlük <strong>90 dakika</strong> hareket hedefinizi dakika ve kalori kartlarıyla takip edin. Yerleşik zamanlayıcı, özel egzersiz ekleme ve AI Antrenman Koçu bu ekranda elinizin altındadır.
+            </p>
+            <ul class="feature-points">
+              <li><i class="fas fa-check-circle"></i> <span><strong>Zamanlayıcı (Timer):</strong> Antrenman sürenizi anlık başlatıp durdurun ve hedefe ekleyin.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Özel Egzersiz &amp; Listelerim:</strong> Kendi antrenman listelerinizi oluşturup paylaşın.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>AI Antrenman Koçu:</strong> Hedef ve ekipmanınıza uygun özel programı tek dokunuşla açın.</span></li>
+            </ul>
+          </div>
 
           <!-- Spor Nabız & Antrenman Animasyonu -->
           <div class="anim-widget sport-widget">
@@ -227,9 +241,9 @@
             </div>
           </div>
 
-          <div class="screen-tabs" data-target="exercisePhone">
-            <button type="button" class="tab-btn active" data-img="assets/egzersiz-ust.png" data-caption="Günün Egzersizi, Zamanlayıcı & AI Antrenman Koçu">Egzersiz Özeti</button>
-            <button type="button" class="tab-btn" data-img="assets/tum-egzersizler.png" data-caption="Yürüyüş, Koşu, Ağırlık ve Yoga Kartları">Tüm Egzersizler</button>
+          <div class="screen-tabs" data-target="exercisePhone" data-copy="exerciseCopy">
+            <button type="button" class="tab-btn active" data-key="exercise-summary" data-img="assets/egzersiz-ust.png" data-caption="Günün Egzersizi, Zamanlayıcı & AI Antrenman Koçu">Egzersiz Özeti</button>
+            <button type="button" class="tab-btn" data-key="exercise-all" data-img="assets/tum-egzersizler.png" data-caption="Yürüyüş, Koşu, Ağırlık ve Yoga Kartları">Tüm Egzersizler</button>
           </div>
         </div>
       </div>
@@ -248,10 +262,17 @@
           <div class="eyebrow eyebrow-green">
             <i class="fas fa-utensils"></i> Beslenme, Protein &amp; Kalori
           </div>
-          <h2>Bedenini Doğal Yakıtla Besle</h2>
-          <p class="lead">
-            <strong>2000 kcal</strong> günlük kalori takibi, Protein · Karbonhidrat · Yağ makro dengesi, Zayıflama &amp; Kilo Alma menüleri, Haftalık Plan, Market Listesi ve fit tarifler tek yerde.
-          </p>
+          <div class="dynamic-copy" id="nutritionCopy">
+            <h2>Bedenini Doğal Yakıtla Besle</h2>
+            <p class="lead">
+              Günlük <strong>2000 kcal</strong> hedefinizi ve Protein, Karbonhidrat, Yağ dağılımınızı anlık izleyin. Günün Beslenmesi skoruyla sağlıklı beslenme alışkanlığınızı ölçün.
+            </p>
+            <ul class="feature-points">
+              <li><i class="fas fa-check-circle"></i> <span><strong>Makro Dengesi:</strong> Protein, karbonhidrat ve yağ gramajları öğün ekledikçe otomatik güncellenir.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Kalori İlerleme Çubuğu:</strong> Günlük hedefinize kaç kcal kaldığını net olarak gösterir.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Beslenme Skoru:</strong> Öğün tamamlama oranınıza göre anlık skor hesaplar.</span></li>
+            </ul>
+          </div>
 
           <!-- Protein & Besin Değerleri Animasyonu -->
           <div class="anim-widget nutrition-widget">
@@ -278,12 +299,12 @@
             </div>
           </div>
 
-          <div class="screen-tabs wrap" data-target="nutritionPhone">
-            <button type="button" class="tab-btn active" data-img="assets/beslenme-ust.png" data-caption="Günlük Kalori ve Protein/Karb/Yağ Takibi">Genel Beslenme</button>
-            <button type="button" class="tab-btn" data-img="assets/gunluk-menuler.png" data-caption="Zayıflama ve Kilo Alma Hedef Menüler">Hedef Menüler</button>
-            <button type="button" class="tab-btn" data-img="assets/hizli-aksiyonlar.png" data-caption="Menü Planlayıcı, Market Listesi ve Haftalık Rapor">Hızlı Aksiyonlar</button>
-            <button type="button" class="tab-btn" data-img="assets/gunluk-ogunler.png" data-caption="Kahvaltı, Öğle, Ara Öğün ve Akşam Yemeği">Günlük Öğünler</button>
-            <button type="button" class="tab-btn" data-img="assets/populer-tarifler.png" data-caption="Popüler Fit Tarifler ve Haftalık Plan">Tarifler &amp; Plan</button>
+          <div class="screen-tabs wrap" data-target="nutritionPhone" data-copy="nutritionCopy">
+            <button type="button" class="tab-btn active" data-key="nutrition-overview" data-img="assets/beslenme-ust.png" data-caption="Günlük Kalori ve Protein/Karb/Yağ Takibi">Genel Beslenme</button>
+            <button type="button" class="tab-btn" data-key="nutrition-menus" data-img="assets/gunluk-menuler.png" data-caption="Zayıflama ve Kilo Alma Hedef Menüler">Hedef Menüler</button>
+            <button type="button" class="tab-btn" data-key="nutrition-actions" data-img="assets/hizli-aksiyonlar.png" data-caption="Menü Planlayıcı, Market Listesi ve Haftalık Rapor">Hızlı Aksiyonlar</button>
+            <button type="button" class="tab-btn" data-key="nutrition-meals" data-img="assets/gunluk-ogunler.png" data-caption="Kahvaltı, Öğle, Ara Öğün ve Akşam Yemeği">Günlük Öğünler</button>
+            <button type="button" class="tab-btn" data-key="nutrition-recipes" data-img="assets/populer-tarifler.png" data-caption="Popüler Fit Tarifler ve Haftalık Plan">Tarifler &amp; Plan</button>
           </div>
         </div>
 
@@ -322,10 +343,17 @@
           <div class="eyebrow eyebrow-teal">
             <i class="fas fa-tint"></i> Günlük Rutin, Su &amp; Uyku
           </div>
-          <h2>Günü Planla, Zihnini Rahatlat</h2>
-          <p class="lead">
-            Temel, Sağlık ve Mental kategorilerindeki rutinlerle günlük <strong>2000 ml su</strong> ve <strong>en az 7 saat kaliteli uyku</strong> alışkanlığını oyunlaştırılmış Streak sistemiyle kazanın.
-          </p>
+          <div class="dynamic-copy" id="routineCopy">
+            <h2>Günü Planla, Zihnini Rahatlat</h2>
+            <p class="lead">
+              Günlük <strong>2000 ml su</strong> tüketimi ve <strong>en az 7 saat kaliteli uyku</strong> gibi temel sağlık alışkanlıklarını tek dokunuşla takip edin, isteğe bağlı akıllı bildirimlerle unutmayın.
+            </p>
+            <ul class="feature-points">
+              <li><i class="fas fa-check-circle"></i> <span><strong>Su İçme Takibi:</strong> Günlük 2000 ml hedefini adım adım tamamlayıp ilerlemeyi görün.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Kaliteli Uyku &amp; Skor:</strong> Düzenli uyku ve mental rutinlerle günlük skorunuzu yükseltin.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Streak Serisi:</strong> Üst üste tamamlanan günlerde seri puanı (Streak) kazanın.</span></li>
+            </ul>
+          </div>
 
           <!-- Su Dalga & Uyku Gece Animasyonu -->
           <div class="anim-widget routine-widget">
@@ -363,6 +391,11 @@
               </div>
             </div>
           </div>
+
+          <div class="screen-tabs" data-target="routinePhone" data-copy="routineCopy">
+            <button type="button" class="tab-btn active" data-key="routine-water" data-img="assets/rutin.png" data-caption="Su İçme, Kaliteli Uyku ve Streak Rutin Takibi">Su &amp; Uyku Takibi</button>
+            <button type="button" class="tab-btn" data-key="routine-templates" data-img="assets/rutin.png" data-caption="Temel, Sağlık, Mental Kategorileri & 12 Hazır Şablon">Şablonlar &amp; Streak</button>
+          </div>
         </div>
       </div>
     </section>
@@ -380,10 +413,17 @@
           <div class="eyebrow eyebrow-purple">
             <i class="fas fa-wand-magic-sparkles"></i> Google Gemini &amp; Firebase Altyapısı
           </div>
-          <h2>Kişisel Yapay Zeka Koçu &amp; Profil</h2>
-          <p class="lead">
-            <strong>Özel Plan Oluştur</strong> ile hedefinize, seviyenize, ekipmanınıza ve sürenize göre antrenman hazırlayın; <strong>Koç Hafızası Aktif</strong> sohbetiyle önceki konuşmalarınızı hatırlayan yapay zekaya danışın. Ücretsiz <strong>Google Gemini API</strong> rehberiyle veya <strong>anahtarsız çevrimdışı akıllı koç</strong> moduyla kesintisiz kullanın.
-          </p>
+          <div class="dynamic-copy" id="aiCopy">
+            <h2>Hafızalı Kişisel AI Antrenman Koçu</h2>
+            <p class="lead">
+              <strong>Koç Hafızası Aktif</strong> özelliği sayesinde önceki konuşmalarınızı ve hedeflerinizi hatırlar. Hazır hızlı sorulara dokunarak veya kendi sorunuzu yazarak anında öneri alabilirsiniz.
+            </p>
+            <ul class="feature-points">
+              <li><i class="fas fa-check-circle"></i> <span><strong>Sohbet Hafızası:</strong> "En son ne konuştuk?" gibi sorularda geçmiş konuşmayı hatırlar.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Hızlı Öneri Balonları:</strong> "Bugün ne yapabilirim?" gibi tek dokunuşluk pratik sorular sunar.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Kişiye Özel Yanıt:</strong> İsminize, hedeflerinize ve son antrenmanınıza göre yanıt üretir.</span></li>
+            </ul>
+          </div>
 
           <!-- AI Orbit & Canlı Mesaj Animasyonu -->
           <div class="anim-widget ai-widget">
@@ -400,11 +440,11 @@
             </div>
           </div>
 
-          <div class="screen-tabs" data-target="aiPhone">
-            <button type="button" class="tab-btn active" data-img="assets/ai-sohbet.png" data-caption="Koç Hafızası Aktif · Kişisel AI Antrenman Koçu Sohbeti">Koç ile Sohbet</button>
-            <button type="button" class="tab-btn" data-img="assets/ai-plan.png" data-caption="Hedef, Seviye, Ekipman ve Süreye Göre Özel Plan Oluştur">Özel Plan Oluştur</button>
-            <button type="button" class="tab-btn" data-img="assets/ai-api-rehber.png" data-caption="4 Adımda Ücretsiz Gemini API & Anahtarsız Çevrimdışı Koç">Gemini API Rehberi</button>
-            <button type="button" class="tab-btn" data-img="assets/profil.png" data-caption="Kişisel Bilgiler, Fiziksel Özellikler ve Bugünkü İlerleme">Profil &amp; Hedefler</button>
+          <div class="screen-tabs" data-target="aiPhone" data-copy="aiCopy">
+            <button type="button" class="tab-btn active" data-key="ai-chat" data-img="assets/ai-sohbet.png" data-caption="Koç Hafızası Aktif · Kişisel AI Antrenman Koçu Sohbeti">Koç ile Sohbet</button>
+            <button type="button" class="tab-btn" data-key="ai-plan" data-img="assets/ai-plan.png" data-caption="Hedef, Seviye, Ekipman ve Süreye Göre Özel Plan Oluştur">Özel Plan Oluştur</button>
+            <button type="button" class="tab-btn" data-key="ai-api" data-img="assets/ai-api-rehber.png" data-caption="4 Adımda Ücretsiz Gemini API & Anahtarsız Çevrimdışı Koç">Gemini API Rehberi</button>
+            <button type="button" class="tab-btn" data-key="ai-profile" data-img="assets/profil.png" data-caption="Kişisel Bilgiler, Fiziksel Özellikler ve Bugünkü İlerleme">Profil &amp; Hedefler</button>
           </div>
         </div>
 
@@ -517,6 +557,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261206"></script>
+  <script src="app.js?v=20261206_2"></script>
 </body>
 </html>
