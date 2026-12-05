@@ -540,6 +540,11 @@ section {
   border-radius: 4px;
 }
 
+.projects-more {
+  text-align: center;
+  margin-top: 2.8rem;
+}
+
 /* ========= CONTACT ========= */
 .contact { background: rgba(10,14,26,0.42); }
 
