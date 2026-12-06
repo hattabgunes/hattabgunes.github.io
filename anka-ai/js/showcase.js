@@ -380,13 +380,20 @@ function startWebSpeechSleepListener() {
         }
       }
     };
+    speechRec.onerror = () => {
+      // Ses yok veya gecici hata durumunda onend yeniden baslatir
+    };
     speechRec.onend = () => {
       if (micActive && speechRec) {
-        try {
-          speechRec.start();
-        } catch {
-          // yoksay
-        }
+        setTimeout(() => {
+          if (micActive && speechRec) {
+            try {
+              speechRec.start();
+            } catch {
+              // yoksay
+            }
+          }
+        }, 250);
       }
     };
     speechRec.start();
