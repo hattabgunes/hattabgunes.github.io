@@ -260,3 +260,59 @@ window.addEventListener('scroll', () => {
     a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
   });
 });
+
+
+// ===========================
+//  FLOATING SCROLL ARROWS
+// ===========================
+const scrollIndicator = document.getElementById('scrollIndicator');
+const scrollUpBtn     = document.getElementById('scrollUpBtn');
+const scrollDownBtn   = document.getElementById('scrollDownBtn');
+
+function updateScrollIndicator() {
+  if (!scrollIndicator) return;
+  const y = window.scrollY || window.pageYOffset;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+  scrollIndicator.classList.remove('state-top', 'state-middle', 'state-bottom');
+  if (y <= 80) {
+    scrollIndicator.classList.add('state-top');
+  } else if (y >= maxScroll - 80) {
+    scrollIndicator.classList.add('state-bottom');
+  } else {
+    scrollIndicator.classList.add('state-middle');
+  }
+}
+
+if (scrollDownBtn) {
+  scrollDownBtn.addEventListener('click', () => {
+    const y = window.scrollY || window.pageYOffset;
+    const nextSection = Array.from(sections).find(s => s.offsetTop > y + 80);
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    }
+  });
+}
+
+if (scrollUpBtn) {
+  scrollUpBtn.addEventListener('click', () => {
+    if (scrollIndicator && scrollIndicator.classList.contains('state-bottom')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const y = window.scrollY || window.pageYOffset;
+    const prevSections = Array.from(sections).filter(s => s.offsetTop < y - 80);
+    const prevSection = prevSections[prevSections.length - 1];
+    if (prevSection) {
+      prevSection.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+}
+
+window.addEventListener('scroll', updateScrollIndicator, { passive: true });
+window.addEventListener('resize', updateScrollIndicator);
+updateScrollIndicator();

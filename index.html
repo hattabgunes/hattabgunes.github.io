@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio | Computer Engineer</title>
-  <link rel="stylesheet" href="style.css?v=20261206_3"/>
+  <link rel="stylesheet" href="style.css?v=20261206_4"/>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -50,10 +50,7 @@
         <a href="#projects" class="btn btn-primary">Projelerimi Gör</a>
         <a href="#contact" class="btn btn-outline">İletişime Geç</a>
       </div>
-      <div class="hero-scroll">
-        <div class="scroll-line"></div>
-        <span>Aşağı Kaydır</span>
-      </div>
+
     </div>
   </section>
 
@@ -327,6 +324,17 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261206_3"></script>
+  <!-- FLOATING SCROLL ARROWS -->
+  <div class="scroll-indicator state-top" id="scrollIndicator" aria-label="Sayfa kaydırma okları">
+    <button type="button" class="scroll-arrow-btn scroll-up" id="scrollUpBtn" aria-label="Yukarı kaydır" title="Yukarı Kaydır">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+    <button type="button" class="scroll-arrow-btn scroll-down" id="scrollDownBtn" aria-label="Aşağı kaydır" title="Aşağı Kaydır">
+      <i class="fas fa-chevron-down"></i>
+      <span class="scroll-hint-text">Aşağı Kaydır</span>
+    </button>
+  </div>
+
+  <script src="script.js?v=20261206_4"></script>
 </body>
 </html>
