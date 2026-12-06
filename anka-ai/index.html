@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANKA AI | İnteraktif 3D Bilgisayar &amp; Masaüstü Asistanı Vitrini</title>
+  <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen Anka AI: çift alkışla aktifleşen, 3D mavi atomik insan suretine dönüşen ve davudi sesle konuşan masaüstü yapay zeka uygulaması." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="portal-locked">
+
+  <!-- =================================================
+       1. 3D DÖNEN BİLGİSAYAR GİRİŞ PORTALI
+       ================================================= -->
+  <div class="portal-overlay" id="portalOverlay" role="dialog" aria-label="Anka AI 3D Bilgisayar Girişi">
+    <div class="portal-ambient" aria-hidden="true">
+      <span class="orb orb-cyan"></span>
+      <span class="orb orb-blue"></span>
+      <span class="orb orb-indigo"></span>
+    </div>
+
+    <div class="portal-top-info">
+      <a href="../index.html#projects" class="portal-back">
+        <i class="fas fa-arrow-left"></i> Portföye Dön
+      </a>
+      <span class="portal-badge">
+        <i class="fas fa-laptop-code"></i> Windows Masaüstü AI · Electron &amp; Three.js
+      </span>
+    </div>
+
+    <div class="portal-stage">
+      <div class="portal-header-copy">
+        <span class="app-pill"><span class="pill-dot"></span> ANKA AI • MASAÜSTÜ ASİSTANI</span>
+        <h1>Alkışla Uyanan Atomik Yapay Zeka</h1>
+      </div>
+
+      <button type="button" class="laptop-3d-trigger" id="laptopTrigger" aria-label="Anka dünyasına girmek için bilgisayara tıkla">
+        <div class="laptop-3d" id="laptop3d">
+          <!-- 3D Ekran Kapagi -->
+          <div class="laptop-lid">
+            <div class="lid-bezel">
+              <span class="lid-cam"></span>
+              <div class="lid-screen">
+                <canvas id="laptopPreviewCanvas"></canvas>
+                <div class="screen-hud-top">
+                  <span class="hud-dot"></span>
+                  <span>ANKA</span>
+                  <span class="hud-tag">ATOMİK AKIŞ</span>
+                </div>
+                <div class="laptop-tap-overlay">
+                  <div class="tap-ripple"></div>
+                  <div class="tap-cta">
+                    <i class="fas fa-hand-pointer"></i>
+                    <span>İçine girmek için bilgisayara tıkla</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lid-back"></div>
+          </div>
+
+          <!-- 3D Klavye Govdesi -->
+          <div class="laptop-base">
+            <div class="base-hinge"></div>
+            <div class="base-keyboard">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="base-trackpad"></div>
+            <div class="base-front-lip">
+              <span class="power-led"></span>
+            </div>
+          </div>
+        </div>
+      </button>
+
+      <p class="portal-hint">
+        <i class="fas fa-cube"></i> 3D bilgisayarın içine dalmak ve Anka'yı canlı denemek için tıklayın
+      </p>
+    </div>
+  </div>
+
+  <!-- =================================================
+       2. ANKA AI SHOWCASE & CANLI DENEYİM SAYFASI
+       ================================================= -->
+  <div class="showcase-shell" id="showcaseShell">
+    <header class="app-nav">
+      <div class="nav-inner">
+        <a href="../index.html#projects" class="back-link">
+          <i class="fas fa-arrow-left"></i> <span>Portföy</span>
+        </a>
+        <div class="brand">
+          <span class="brand-glow"></span>
+          <span class="brand-name">ANKA AI</span>
+        </div>
+        <nav class="section-nav" aria-label="Bölümler">
+          <a href="#live-demo">Canlı Sahne</a>
+          <a href="#features">Yetenekler</a>
+          <a href="#voice-studio">Davudi Ses</a>
+          <a href="#architecture">Mimari</a>
+        </nav>
+        <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Bilgisayar Girişini Tekrar İzle">
+          <i class="fas fa-laptop"></i> <span>3D Giriş</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO: CANLI 3D ATOMİK SURET & ALKIŞ DENEYİMİ -->
+    <section class="section hero-section" id="live-demo">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-up">
+          <div class="eyebrow">
+            <span class="eyebrow-pulse"></span> Masaüstü Yapay Zeka Deneyimi
+          </div>
+          <h1>Mavi Atomlardan Doğan <span class="text-glow">İnsan Sureti</span></h1>
+          <p class="lead">
+            <strong>Anka</strong>, masaüstünde şeffaf bir hologram olarak süzülen, <strong>2 alkış sesiyle</strong> atomlarına ayrılmış uykudan uyanıp 3D insan suretine dönüşen ve <strong>davudi sesle</strong> Türkçe konuşan yeni nesil bir masaüstü yapay zeka asistanıdır.
+          </p>
+
+          <div class="demo-actions">
+            <button type="button" id="demoToggleBtn" class="anka-btn primary">
+              <i class="fas fa-hands-clapping"></i> <span>2 Alkış Simüle Et (Sureti Topla)</span>
+            </button>
+            <button type="button" id="micClapBtn" class="anka-btn">
+              <i class="fas fa-microphone"></i> <span>Mikrofonla Alkış Dene</span>
+            </button>
+          </div>
+
+          <div class="live-status-strip">
+            <span id="demoMicDot" class="status-dot"></span>
+            <span id="demoStatusText">Canlı önizleme hazır • Butonla veya mikrofonla dene</span>
+            <div class="meter-track">
+              <div id="demoMeterBar" class="meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <strong>10.500</strong>
+              <span>3D GLSL Atom Noktası</span>
+            </div>
+            <div class="metric-card">
+              <strong>2 Alkış</strong>
+              <span>Açma &amp; Kapatma Tetikleyici</span>
+            </div>
+            <div class="metric-card">
+              <strong>Gemini 3.8</strong>
+              <span>Live Davudi Sesli Zeka</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canli Anka Hologram Penceresi -->
+        <div class="anka-window-frame reveal-scale">
+          <div class="anka-win-header">
+            <div class="anka-win-brand">
+              <span class="brand-glow"></span>
+              <span class="win-title">ANKA</span>
+              <span id="demoStateBadge" class="state-badge">UYKU • ATOMİK AKIŞ</span>
+            </div>
+            <div class="anka-win-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="anka-canvas-wrap" id="ankaCanvasWrap">
+            <div class="canvas-hint" id="canvasHint">Fareyi hareket ettirerek 3D sureti döndür</div>
+          </div>
+
+          <div class="anka-win-footer">
+            <span><i class="fas fa-wave-square"></i> Transform &amp; Ters Transform Ses Efekti Aktif</span>
+            <span class="author-tag">Muhammed Hattab Güneş</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÖZELLİKLER -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="section-tag">// SİSTEM YETENEKLERİ</span>
+          <h2>Anka Nasıl Çalışır?</h2>
+          <p>Masaüstü ortamına tam uyum sağlayan düşük gecikmeli ses analizi, WebGL parçacık fiziği ve Gemini Live entegrasyonu bir arada.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="glass-card reveal-up">
+            <div class="card-icon"><i class="fas fa-hands-clapping"></i></div>
+            <h3>Akıllı Çift Alkış Algılama</h3>
+            <p>Web Audio API ile `1 kHz – 7 kHz` darbe frekanslarını izler, ortam gürültü tabanına uyum sağlar. `120–780 ms` içinde 2 alkışla açılır, tekrar 2 alkışla uyur.</p>
+          </article>
+
+          <article class="glass-card reveal-up">
+            <div class="card-icon"><i class="fas fa-atom"></i></div>
+            <h3>10.500 Atomlu 3D Suret</h3>
+            <p>Özel GLSL shader ile baş, boyun ve omuz formundaki mavi küreler uyku halinde kozmik toz gibi döner; uyanınca manyetik girdapla insan silüetine kilitlenir.</p>
+          </article>
+
+          <article class="glass-card reveal-up">
+            <div class="card-icon"><i class="fas fa-compact-disc"></i></div>
+            <h3>Çift Yönlü Transform Sesi</h3>
+            <p>Atomlar birleşirken sentezlenen derin stereo transform sesi çalar; dağılırken ise aynı sesin matematiksel olarak tam tersi (`reverse`) oynatılır.</p>
+          </article>
+
+          <article class="glass-card reveal-up">
+            <div class="card-icon"><i class="fas fa-brain"></i></div>
+            <h3>Gemini Live &amp; Davudi Ton</h3>
+            <p>`gemini-3.8-live` modeliyle gerçek zamanlı Türkçe sohbet eder. `Algenib` ve `Charon` sesleri `140 Hz` bas ve perde DSP motoruyla davudi tona dönüştürülür.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAVUDİ SES & DÖNÜŞÜM SES STÜDYOSU -->
+    <section class="section studio-section" id="voice-studio">
+      <div class="container studio-grid">
+        <div class="glass-card studio-panel reveal-up">
+          <span class="section-tag">// SES &amp; KİMLİK LABORATUVARI</span>
+          <h2>Davudi Ses &amp; Transform Ses Testi</h2>
+          <p>Hücrelerin birleşirken çıkardığı transform sesini ve dağılırken çıkardığı tam tersi sesi hemen burada dinleyebilirsin:</p>
+
+          <div class="sfx-buttons">
+            <button type="button" id="playAssembleSfxBtn" class="anka-btn primary">
+              <i class="fas fa-magnet"></i> Birleşme Sesi (Transform)
+            </button>
+            <button type="button" id="playDisperseSfxBtn" class="anka-btn">
+              <i class="fas fa-wind"></i> Dağılma Sesi (Ters / Reverse)
+            </button>
+          </div>
+
+          <div class="voice-profiles">
+            <div class="profile-chip active"><strong>Algenib</strong><span>Çok Kalın • Davudi</span></div>
+            <div class="profile-chip"><strong>Charon</strong><span>Derin Bariton</span></div>
+            <div class="profile-chip"><strong>Orus</strong><span>Tok &amp; Kararlı</span></div>
+            <div class="profile-chip"><strong>Gacrux</strong><span>Olgun &amp; Ağırbaşlı</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card identity-panel reveal-up">
+          <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <small>anka-live-session.log</small>
+          </div>
+          <div class="dialogue-feed">
+            <div class="msg user">
+              <span class="who">Kullanıcı (Ses):</span>
+              <p>"Anka, seni kim yaptı?"</p>
+            </div>
+            <div class="msg anka">
+              <span class="who">Anka (Davudi Ses • %75 Derinlik):</span>
+              <p>"Ben Muhammed Hattab Güneş tarafından oluşturuldum."</p>
+            </div>
+            <div class="msg system">
+              <span class="who">Sistem:</span>
+              <p>API Key yerel `userData/anka-config.json` içinde şeffaf pencerede güvenle saklanır; ayarlar panelinden doğrudan "API Key Al" ile bağlanabilir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MİMARİ & TEKNOLOJİLER -->
+    <section class="section arch-section" id="architecture">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <span class="section-tag">// TEKNOLOJİ YIĞINI</span>
+          <h2>Masaüstü &amp; Yapay Zeka Mimarisi</h2>
+        </div>
+
+        <div class="tech-pills reveal-up">
+          <span>Electron 33 (Transparent Frameless)</span>
+          <span>Three.js &amp; Custom GLSL Shaders</span>
+          <span>@google/genai 3.7 (gemini-3.8-live)</span>
+          <span>Web Audio API (16k/24k PCM + Davudi DSP)</span>
+          <span>Web Audio Reverse SFX Engine</span>
+          <span>NSIS Windows Installer (.exe)</span>
+        </div>
+
+        <div class="bottom-cta reveal-up">
+          <a href="../index.html#projects" class="anka-btn primary">
+            <i class="fas fa-arrow-left"></i> Portföydeki Diğer Projelere Dön
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="showcase-footer">
+      <p>Anka AI Masaüstü Uygulaması — <strong>Muhammed Hattab Güneş</strong> tarafından geliştirilmiştir.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/showcase.js"></script>
+</body>
+</html>
