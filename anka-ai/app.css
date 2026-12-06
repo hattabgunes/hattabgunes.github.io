@@ -1057,3 +1057,28 @@ body.portal-locked {
     height: 82px;
   }
 }
+
+
+.scroll-download-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 0.95rem;
+  margin-bottom: 0.9rem;
+  border-radius: 10px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px dashed rgba(56, 189, 248, 0.48);
+  color: #7dd3fc;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.scroll-download-hint i {
+  color: #22d3ee;
+  animation: hintBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
