@@ -324,8 +324,14 @@ function setDemoState(active, playSfx = true) {
   demoStateBadge.textContent = active ? 'AKTİF • SURET' : 'UYKU • ATOMİK AKIŞ';
   demoStateBadge.classList.toggle('active', active);
   demoToggleBtn.querySelector('span').textContent = active
-    ? '2 Alkış Simüle Et (Atomlarına Dağıt)'
+    ? '"Anka kapanabilirsin" Simüle Et (Dağıt)'
     : '2 Alkış Simüle Et (Sureti Topla)';
+
+  if (micActive) {
+    demoStatusText.textContent = active
+      ? 'Anka aktif • Kapatmak için "Anka kapanabilirsin" de veya butona bas'
+      : 'Mikrofon açık • Açmak için 2 alkış yap!';
+  }
 
   ankaWindowFrame.classList.remove('clap-flash');
   void ankaWindowFrame.offsetWidth;
@@ -344,13 +350,67 @@ playDisperseSfxBtn.addEventListener('click', () => {
   transformSound.play('disperse');
 });
 
-// İsteğe bağlı tarayıcı mikrofonu ile canlı 2 alkış testi
+// İsteğe bağlı tarayıcı mikrofonu ile canlı 2 alkış (açma) + "Anka kapanabilirsin" (kapatma) testi
 let clapDetector = null;
 let micActive = false;
+let speechRec = null;
+
+function startWebSpeechSleepListener() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec || speechRec) return;
+  try {
+    speechRec = new SpeechRec();
+    speechRec.lang = 'tr-TR';
+    speechRec.continuous = true;
+    speechRec.interimResults = true;
+    speechRec.onresult = (event) => {
+      if (!isActive) return;
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const text = (event.results[i][0]?.transcript || '')
+          .toLocaleLowerCase('tr-TR')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (
+          text.includes('anka kapanabilirsin') ||
+          text.includes('anka kapana bilirsin') ||
+          text.includes('anka kapan')
+        ) {
+          setDemoState(false, true);
+          break;
+        }
+      }
+    };
+    speechRec.onend = () => {
+      if (micActive && speechRec) {
+        try {
+          speechRec.start();
+        } catch {
+          // yoksay
+        }
+      }
+    };
+    speechRec.start();
+  } catch {
+    speechRec = null;
+  }
+}
+
+function stopWebSpeechSleepListener() {
+  if (!speechRec) return;
+  const rec = speechRec;
+  speechRec = null;
+  try {
+    rec.onend = null;
+    rec.stop();
+  } catch {
+    // yoksay
+  }
+}
 
 micClapBtn.addEventListener('click', async () => {
   if (micActive && clapDetector) {
     clapDetector.stop();
+    stopWebSpeechSleepListener();
     micActive = false;
     demoMicDot.classList.remove('listening');
     demoMeterBar.style.width = '0%';
@@ -362,14 +422,16 @@ micClapBtn.addEventListener('click', async () => {
   if (!clapDetector) {
     clapDetector = new ClapDetector({
       onClap: () => {
-        setDemoState(!isActive, true);
+        if (isActive) return;
+        setDemoState(true, true);
       },
       onPendingClap: (pending) => {
+        if (isActive) return;
         if (pending) {
           pulseValue = Math.max(pulseValue, 0.35);
           demoStatusText.textContent = '1. alkış algılandı • 2. alkış bekleniyor...';
         } else if (micActive) {
-          demoStatusText.textContent = 'Mikrofon açık • 2 alkış yap!';
+          demoStatusText.textContent = 'Mikrofon açık • Açmak için 2 alkış yap!';
         }
       },
       onLevel: (smoothed) => {
@@ -379,7 +441,9 @@ micClapBtn.addEventListener('click', async () => {
       onStatusChange: (status, msg) => {
         if (status === 'listening') {
           demoMicDot.classList.add('listening');
-          demoStatusText.textContent = 'Mikrofon açık • 2 alkış yap!';
+          demoStatusText.textContent = isActive
+            ? 'Anka aktif • Kapatmak için "Anka kapanabilirsin" de veya butona bas'
+            : 'Mikrofon açık • Açmak için 2 alkış yap!';
         } else {
           demoMicDot.classList.remove('listening');
           demoStatusText.textContent = msg;
@@ -391,6 +455,7 @@ micClapBtn.addEventListener('click', async () => {
   try {
     await clapDetector.start();
     micActive = true;
+    startWebSpeechSleepListener();
     micClapBtn.querySelector('span').textContent = 'Mikrofonu Kapat';
   } catch {
     demoStatusText.textContent = 'Mikrofon izni verilmedi • Butonla test edebilirsin';
