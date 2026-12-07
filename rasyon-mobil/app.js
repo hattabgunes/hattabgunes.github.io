@@ -33,20 +33,20 @@ const PHONE_SCREENS = {
   home: `
     <div class="ui-topbar dark">
       <span><i class="fas fa-tractor"></i> Rasyon Mobil</span>
-      <span class="ui-pill-badge" style="background:#2E7D32;color:#fff;">Aktif</span>
+      <span class="ui-pill-badge" style="background:#2E7D32;color:#fff;">AI Aktif</span>
     </div>
     <div class="ui-body">
       <div class="ui-grid-2">
+        <div class="ui-tile" style="background:#0a7ea4;"><i class="fas fa-calculator"></i><strong>AI Rasyon</strong><span>Bilimsel Reçete</span></div>
+        <div class="ui-tile" style="background:#2E7D32;"><i class="fas fa-camera"></i><strong>AI Bitki Tanı</strong><span>Fotoğraftan Teşhis</span></div>
         <div class="ui-tile" style="background:#4CAF50;"><i class="fas fa-paw"></i><strong>Hayvan Yönetimi</strong><span>48 Baş Sürü</span></div>
         <div class="ui-tile" style="background:#FF9800;"><i class="fas fa-leaf"></i><strong>Yem Stok</strong><span>14 Yem Çeşidi</span></div>
-        <div class="ui-tile" style="background:#2196F3;"><i class="fas fa-calculator"></i><strong>Rasyon Hesapla</strong><span>Akıllı Formül</span></div>
         <div class="ui-tile" style="background:#9C27B0;"><i class="fas fa-chart-line"></i><strong>Raporlar</strong><span>Verim Analizi</span></div>
         <div class="ui-tile" style="background:#E91E63;"><i class="fas fa-clock"></i><strong>Yem Saati</strong><span>3 Aktif Alarm</span></div>
-        <div class="ui-tile" style="background:#388E3C;"><i class="fas fa-seedling"></i><strong>Bitki Alanı</strong><span>Tarla &amp; Bakım</span></div>
       </div>
       <div class="ui-card">
-        <h4>Hızlı Stok Özeti</h4>
-        <div class="ui-muted">48 Hayvan · 14 Yem · 6 Aktif Rasyon</div>
+        <h4>Hızlı Çiftlik Özeti</h4>
+        <div class="ui-muted">48 Hayvan · 14 Yem · 12 AI Analiz &amp; Rasyon</div>
       </div>
     </div>
   `,
@@ -82,57 +82,100 @@ const PHONE_SCREENS = {
       <div class="ui-btn" style="background:#E91E63;">+ Yeni Hatırlatıcı Ekle</div>
     </div>
   `,
-  rationChoice: `
-    <div class="ui-topbar" style="border-bottom-color:#0a7ea4;">
-      <span style="color:#0a7ea4;"><i class="fas fa-cow"></i> Rasyon Seçimi</span>
-      <span class="ui-pill-badge">2 Mod</span>
+  rationAi: `
+    <div class="ui-topbar dark">
+      <span><i class="fas fa-wand-magic-sparkles"></i> AI Rasyon Reçetesi</span>
+      <span class="ui-pill-badge" style="background:#2E7D32;color:#fff;">Dengeli</span>
     </div>
     <div class="ui-body">
       <div class="ui-card" style="border-left:4px solid #0a7ea4;">
-        <h4><i class="fas fa-calculator" style="color:#0a7ea4;"></i> Hayvan Türüne Göre</h4>
-        <div class="ui-muted">Buzağı, Süt İneği veya Besi Danası ağırlık &amp; verim değerlerine göre KM, HP, NE hesabı.</div>
-      </div>
-      <div class="ui-card" style="border-left:4px solid #2E7D32;">
-        <h4><i class="fas fa-wheat-awn" style="color:#2E7D32;"></i> Eldeki Yeme Göre</h4>
-        <div class="ui-muted">Mevcut ambar stoğunuzdaki yemlere göre optimum karışım oranı.</div>
-      </div>
-      <div class="ui-card">
         <h4>Süt İneği (600 kg · 35 kg Süt)</h4>
         <div class="ui-chip-row">
           <span class="ui-chip">KM: 18.5 kg</span>
-          <span class="ui-chip">HP: 70g</span>
+          <span class="ui-chip">HP: 2850g</span>
           <span class="ui-chip">NE: 33.5 Mcal</span>
         </div>
       </div>
+      <div class="ui-card">
+        <h4>Günlük Reçete</h4>
+        <div class="ui-muted">• Mısır Silajı (Kaba): 22 kg (7.7 kg KM)<br/>• Yonca Kuru Otu (Kaba): 4.5 kg<br/>• Süt Yemi %19 HP (Kesif): 7.5 kg<br/>• Ca:P Oranı: 1.8:1 (İdeal)</div>
+      </div>
+      <div class="ui-btn" style="background:#0a7ea4;">Reçeteyi Kaydet</div>
     </div>
   `,
   rationFeed: `
     <div class="ui-topbar" style="border-bottom-color:#FF9800;">
-      <span style="color:#b45309;"><i class="fas fa-balance-scale"></i> Eldeki Yeme Göre</span>
-      <span class="ui-pill-badge">Stok Bağlı</span>
+      <span style="color:#b45309;"><i class="fas fa-balance-scale"></i> Eldeki Yem Analizi</span>
+      <span class="ui-pill-badge">Eksik / Fazla</span>
     </div>
     <div class="ui-body">
-      <div class="ui-card"><h4>Seçili Ambar Yemleri</h4><div class="ui-muted">Mısır Silajı (12 kg) + Yonca (4 kg) + Süt Yemi (7 kg) + Arpa (2.5 kg)</div></div>
-      <div class="ui-card">
-        <h4>Karışım Besin Analizi</h4>
-        <div class="ui-chip-row">
-          <span class="ui-chip">Ca: Dengeli</span>
-          <span class="ui-chip">P: Dengeli</span>
-          <span class="ui-chip">Rasyon Maliyeti: Hesaplandı</span>
-        </div>
+      <div class="ui-card"><h4>Girilen Günlük Yemler</h4><div class="ui-muted">Mısır Silajı 18 kg + Arpa 3 kg + Saman 4 kg</div></div>
+      <div class="ui-card" style="border-left:4px solid #FB8C00;">
+        <h4>Besin Farkı &amp; Düzeltme</h4>
+        <div class="ui-muted">• Ham Protein: -320g Eksik<br/>• Öneri: 1.5 kg Soya / Pamuk Küspesi ekleyin</div>
       </div>
-      <div class="ui-btn" style="background:#0a7ea4;">Rasyonu Kaydet &amp; Uygula</div>
+      <div class="ui-btn" style="background:#FF9800;">Karışımı Güncelle</div>
     </div>
   `,
-  rationAi: `
-    <div class="ui-topbar dark">
-      <span><i class="fas fa-wand-magic-sparkles"></i> Gemini AI Rasyon</span>
-      <span class="ui-pill-badge" style="background:#2E7D32;color:#fff;">@google/genai</span>
+  rationChoice: `
+    <div class="ui-topbar" style="border-bottom-color:#0a7ea4;">
+      <span style="color:#0a7ea4;"><i class="fas fa-cow"></i> Hayvan Türü &amp; Mod</span>
+      <span class="ui-pill-badge">2 Tür</span>
     </div>
     <div class="ui-body">
-      <div class="ui-chat-bubble user">600 kg süt ineğim için kış dönemi süt verimini artıracak rasyon önerir misin?</div>
-      <div class="ui-chat-bubble bot"><strong>AI Önerisi:</strong> Günlük 18.5 kg kuru madde içinde %16.5 ham protein hedefleyerek mısır silajını arpa ezmesi ve pamuk küspesiyle dengeleyin.</div>
-      <div class="ui-btn" style="background:#0a7ea4;">Rasyon Tablosuna Aktar</div>
+      <div class="ui-card" style="border-left:4px solid #0a7ea4;">
+        <h4><i class="fas fa-cow" style="color:#0a7ea4;"></i> Büyükbaş Rasyonu</h4>
+        <div class="ui-muted">Buzağı, Düve, Süt İneği, Besi Danası · Yaş, ağırlık ve gebelik ayı hesabı.</div>
+      </div>
+      <div class="ui-card" style="border-left:4px solid #2E7D32;">
+        <h4><i class="fas fa-paw" style="color:#2E7D32;"></i> Küçükbaş Rasyonu</h4>
+        <div class="ui-muted">Koyun, Kuzu, Keçi · Kaba/kesif oranı ve mineral dengesi.</div>
+      </div>
+      <div class="ui-btn" style="background:#0a7ea4;">Yapay Zekâ ile Hesapla</div>
+    </div>
+  `,
+  plantAiResult: `
+    <div class="ui-topbar" style="border-bottom-color:#2E7D32;">
+      <span style="color:#2E7D32;"><i class="fas fa-wand-magic-sparkles"></i> AI Bitki Tanıma</span>
+      <span class="ui-pill-badge">Güven: Yüksek</span>
+    </div>
+    <div class="ui-body">
+      <div class="ui-card" style="border-left:4px solid #2E7D32;">
+        <h4>🌿 Domates (Solanum lycopersicum)</h4>
+        <div class="ui-muted">Sebze • Patlıcangiller · Yaprak ve gövde formu sağlıklı.</div>
+      </div>
+      <div class="ui-card" style="border-left:4px solid #43A047;">
+        <h4>Sağlıklı Gelişim · Yaprak Kontrolü</h4>
+        <div class="ui-muted">Koruyucu Bakım: Alt yapraklarda sabah sulaması ve hava sirkülasyonu önerilir.</div>
+      </div>
+      <div class="ui-btn" style="background:#2E7D32;">Bitki Kartını Kaydet</div>
+    </div>
+  `,
+  plantSoilEnv: `
+    <div class="ui-topbar" style="border-bottom-color:#795548;">
+      <span style="color:#795548;"><i class="fas fa-layer-group"></i> Toprak &amp; Ortam</span>
+      <span class="ui-pill-badge">pH 6.0–6.8</span>
+    </div>
+    <div class="ui-body">
+      <div class="ui-card">
+        <h4>🪴 Nasıl Toprakta Yetişir?</h4>
+        <div class="ui-muted">• Toprak Tipi: Organik maddece zengin tınlı toprak<br/>• İdeal pH: 6.0 – 6.8 · İyi drenajlı yapı<br/>• Gübre: Potasyum ve kalsiyum dengeli</div>
+      </div>
+      <div class="ui-card">
+        <h4>☀️ Ortam &amp; Sulama Düzeni</h4>
+        <div class="ui-muted">• Işık: Günde 6–8 saat doğrudan güneş<br/>• Sıcaklık: 20–26°C · Nem: %55–70<br/>• Sulama: Kökten, toprak yüzeyi kurudukça</div>
+      </div>
+    </div>
+  `,
+  plantArea: `
+    <div class="ui-topbar" style="border-bottom-color:#388E3C;">
+      <span style="color:#166534;"><i class="fas fa-seedling"></i> Bitki Yaşam Alanı</span>
+      <span class="ui-pill-badge">3 Parsel</span>
+    </div>
+    <div class="ui-body">
+      <div class="ui-card"><h4>Parsel A · Silajlık Mısır (45 Dönüm)</h4><div class="ui-muted">Vejetatif Gelişim · Damla Sulama Aktif</div></div>
+      <div class="ui-card"><h4>Parsel B · Yonca (30 Dönüm)</h4><div class="ui-muted">2. Biçim Hazır · Nem %62</div></div>
+      <div class="ui-card"><h4>Parsel C · Arpa (25 Dönüm)</h4><div class="ui-muted">Sağlıklı · Hasat Planı Yaklaşıyor</div></div>
     </div>
   `,
   animals: `
@@ -157,27 +200,6 @@ const PHONE_SCREENS = {
       <div class="ui-card" style="border-left:4px solid #ef4444;"><h4>Süt Yemi (%19 HP) · Kritik!</h4><div class="ui-muted">420 kg kaldı · Yeniden sipariş önerilir</div></div>
     </div>
   `,
-  plantArea: `
-    <div class="ui-topbar" style="border-bottom-color:#388E3C;">
-      <span style="color:#166534;"><i class="fas fa-seedling"></i> Bitki Yaşam Alanı</span>
-      <span class="ui-pill-badge">3 Parsel</span>
-    </div>
-    <div class="ui-body">
-      <div class="ui-card"><h4>Parsel A · Silajlık Mısır (45 Dönüm)</h4><div class="ui-muted">Vejetatif Gelişim · Damla Sulama Aktif</div></div>
-      <div class="ui-card"><h4>Parsel B · Yonca (30 Dönüm)</h4><div class="ui-muted">2. Biçim Hazır · Nem %62</div></div>
-      <div class="ui-card"><h4>Parsel C · Arpa (25 Dönüm)</h4><div class="ui-muted">Sağlıklı · Hasat Planı Yaklaşıyor</div></div>
-    </div>
-  `,
-  plantHealth: `
-    <div class="ui-topbar" style="border-bottom-color:#558B2F;">
-      <span style="color:#365314;"><i class="fas fa-leaf"></i> Bitki Sağlığı</span>
-      <span class="ui-pill-badge">İyi Durum</span>
-    </div>
-    <div class="ui-body">
-      <div class="ui-card"><h4>Sulama &amp; Toprak Nemi</h4><div class="ui-muted">Son sulama: 2 gün önce · Toprak pH: 6.8 (İdeal)</div></div>
-      <div class="ui-card"><h4>Bakım &amp; Gübreleme Kaydı</h4><div class="ui-muted">Organik azot takviyesi tamamlandı · Zararlı riski düşük</div></div>
-    </div>
-  `,
   reports: `
     <div class="ui-topbar" style="border-bottom-color:#9C27B0;">
       <span style="color:#7e22ce;"><i class="fas fa-chart-line"></i> Raporlar &amp; Analiz</span>
@@ -188,14 +210,25 @@ const PHONE_SCREENS = {
       <div class="ui-card"><h4>En Çok Tüketilen Yemler</h4><div class="ui-muted">1. Mısır Silajı · 2. Süt Yemi · 3. Yonca Kuru Otu</div></div>
     </div>
   `,
+  proQuota: `
+    <div class="ui-topbar dark">
+      <span><i class="fas fa-crown" style="color:#fbbf24;"></i> AI Kota &amp; Pro</span>
+      <span class="ui-pill-badge" style="background:#fbbf24;color:#142438;">Ücretsiz / Pro</span>
+    </div>
+    <div class="ui-body">
+      <div class="ui-card"><h4>Ücretsiz AI Analiz Kotası</h4><div class="ui-muted">2 / 2 Ücretsiz Bitki &amp; Rasyon Analizi · Gerçek zamanlı Firestore senkronizasyonu.</div></div>
+      <div class="ui-card" style="border-left:4px solid #9C27B0;"><h4>Pro Üyelik Avantajları</h4><div class="ui-muted">• Sınırsız Gemini AI Bitki &amp; Hastalık Teşhisi<br/>• Sınırsız AI Hayvan Rasyon Reçetesi</div></div>
+      <div class="ui-btn" style="background:linear-gradient(135deg,#7e22ce,#4f46e5);">Tek Tıkla Pro Talep Gönder</div>
+    </div>
+  `,
   supportChat: `
     <div class="ui-topbar dark">
       <span><i class="fas fa-headset"></i> Canlı Destek</span>
       <span class="ui-pill-badge" style="background:#22c55e;color:#fff;">Çevrimiçi</span>
     </div>
     <div class="ui-body">
-      <div class="ui-chat-bubble user">Merhaba, 600 kg süt ineğim için rasyon oranlarını nasıl kaydedebilirim?</div>
-      <div class="ui-chat-bubble bot">Merhaba! Rasyon Hesapla &gt; Kaydet dediğinizde otomatik olarak aktif rasyonlara eklenir ve stoktan düşüm başlar.</div>
+      <div class="ui-chat-bubble user">Merhaba, Pro üyelik talebimi gönderdim, ne zaman aktif olur?</div>
+      <div class="ui-chat-bubble bot">Merhaba! Talebiniz Süper Admin paneline düştü, onaylandığı anda bildirim alacaksınız.</div>
       <div class="ui-card" style="margin-top:auto;"><div class="ui-muted">Destek ekibine mesaj yazın...</div></div>
     </div>
   `,
@@ -206,7 +239,7 @@ const PHONE_SCREENS = {
     </div>
     <div class="ui-body">
       <div class="ui-grid-2">
-        <div class="ui-card"><h4>Kullanıcılar</h4><div class="ui-muted">Aktif hesap yönetimi</div></div>
+        <div class="ui-card"><h4>Kullanıcılar</h4><div class="ui-muted">Pro onay &amp; kota yönetimi</div></div>
         <div class="ui-card"><h4>Destek Talepleri</h4><div class="ui-muted">Anlık chat yanıtları</div></div>
         <div class="ui-card"><h4>Admin Raporlar</h4><div class="ui-muted">Sistem kullanım analizi</div></div>
         <div class="ui-card"><h4>Bildirimler</h4><div class="ui-muted">Toplu duyuru gönder</div></div>
@@ -220,17 +253,17 @@ const PHONE_SCREENS = {
 // ============================================
 const TAB_CONTENT = {
   'overview-home': {
-    title: 'Tek Ekranda Tüm Çiftlik Yönetimi',
-    desc: 'Rasyon Mobil ana sayfası; hayvan yönetimi, yem stok, rasyon hesaplama, bitki sağlığı, raporlar ve yem verme saati hatırlatıcılarını renk kodlu hızlı erişim kartlarıyla sunar.',
+    title: 'Çiftliğinizin Dijital Beyni Tek Ekranda',
+    desc: 'Tek tıkla bitki bilgilerine, hastalık teşhisine ve bilimsel hayvan beslenme reçetelerine ulaşın. Rasyon Mobil; sürü, ambar, tarla ve yapay zekâ gücünü tek bir modern arayüzde buluşturur.',
     points: [
-      ['Hızlı İstatistikler', 'Toplam hayvan, yem çeşidi ve aktif rasyon sayısını anlık gösterir.'],
-      ['Çoklu Giriş & Tema', 'Aydınlık / karanlık tema ve çoklu dil tercihlerini kalıcı tutar.'],
-      ['Anlık Bildirimler', 'Yem saatleri ve sistem bildirimlerini tek çan ikonunda toplar.']
+      ['Tek Dokunuşla Erişim', 'Hayvan besleme, AI bitki teşhisi, yem stok ve analiz tek menüde.'],
+      ['Canlı Çiftlik Nabzı', 'Toplam hayvan, yem çeşidi ve aktif rasyon sayısını anlık izleyin.'],
+      ['Akıllı Yem Saatleri', 'Sabah, öğle ve akşam öğünlerini bildirim alarmlarıyla asla kaçırmayın.']
     ]
   },
   'overview-login': {
     title: 'Firebase Güvenli & Sosyal Giriş Sistemi',
-    desc: 'E-posta/şifre girişinin yanı sıra Google, Apple ve Facebook OAuth seçenekleriyle hızlı giriş sağlar; kullanıcı verilerini Firebase Firestore üzerinde senkronize eder.',
+    desc: 'E-posta/şifre girişinin yanı sıra Google, Apple ve Facebook OAuth seçenekleriyle hızlı giriş sağlar; kullanıcı verilerini ve AI kotasını Firebase Firestore üzerinde senkronize eder.',
     points: [
       ['Çoklu OAuth Desteği', 'Expo AuthSession ile Google, Apple ve Facebook giriş entegrasyonu.'],
       ['Rol Bazlı Yönlendirme', 'Normal kullanıcı ve Süper Admin hesaplarını otomatik ayırt eder.'],
@@ -246,40 +279,67 @@ const TAB_CONTENT = {
       ['Aktif Alarm Sayacı', 'Ana menüde kaç aktif yem saati hatırlatıcısı olduğunu gösterir.']
     ]
   },
-  'ration-choice': {
-    title: 'İki Farklı Modda Hassas Rasyon Hesabı',
-    desc: 'İster hayvan türü ve verim bilgilerini girerek sıfırdan rasyon oluşturun, ister elinizdeki mevcut yem stokuna göre en verimli karışım oranlarını hesaplayın.',
+  'ration-ai': {
+    title: 'Saniyeler İçinde Bilimsel Hayvan Beslenme Reçetesi',
+    desc: 'Büyükbaş veya küçükbaş hayvanınızın türünü, ağırlığını ve verimini seçin; yapay zekâ tek tıkla günlük KM, HP, NE, Kalsiyum ve Fosfor ihtiyacını çıkarıp size özel reçete yazsın.',
     points: [
-      ['Buzağı, Süt İneği & Besi Danası', 'Ağırlık, günlük artış ve süt verimine göre KM, HP, NE hesabı.'],
-      ['Mineral Dengesi', 'Kalsiyum (Ca) ve Fosfor (P) oranlarını bilimsel aralıklarda kontrol eder.'],
-      ['Aktif Rasyon Kaydı', 'Hesaplanan rasyonu kaydedip ana sayfa istatistiklerine ekler.']
+      ['Büyükbaş & Küçükbaş', 'Buzağı, süt ineği, besi danası, koyun ve keçi için ayrı hesap.'],
+      ['Kaba/Kesif & Ca:P Analizi', 'Rasyonun dengeli, dikkat veya eksik durumunu anında raporlar.'],
+      ['Eldeki Yem Kontrolü', 'Kendi verdiğiniz yem miktarlarındaki eksik ve fazlayı tespit eder.']
     ]
   },
   'ration-feed': {
-    title: 'Eldeki Yeme Göre Rasyon Planlama',
-    desc: 'Ambarınızda halihazırda bulunan mısır silajı, yonca, arpa ve kesif yem miktarlarını seçerek eldeki stoğa en uygun dengeli karışımı oluşturun.',
+    title: 'Eldeki Yem Miktarına Göre Eksik/Fazla Analizi',
+    desc: 'Hayvanınıza verdiğiniz mevcut kaba ve kesif yemleri kg bazında girin; yapay zekâ rasyonun protein, enerji, kalsiyum ve fosfor açığını tespit edip düzeltme önerileri sunsun.',
     points: [
-      ['Stok Entegreli Seçim', 'Yem Stok Yönetimi ekranındaki gerçek kg verilerini kullanır.'],
-      ['Maliyet Optimizasyonu', 'Ekstra yem almadan mevcut kaynaklarla maksimum verim hedefler.'],
-      ['Anında Analiz', 'Karışımın toplam protein, enerji ve kuru madde değerini gösterir.']
+      ['Yem Bazlı Hesaplama', 'Her yemin sağladığı KM, HP, NE, Ca ve P değerini tek tek döker.'],
+      ['Eksik/Fazla Tespiti', 'İhtiyaca göre fazla veya eksik kalan besin öğelerini net gösterir.'],
+      ['Pratik Düzeltme', 'Açığı kapatmak için hangi yemden ne kadar ekleneceğini önerir.']
     ]
   },
-  'ration-ai': {
-    title: 'Google Gemini AI Destekli Akıllı Rasyon',
-    desc: '@google/genai altyapısıyla hayvanınızın yaşına, verim hedeflerine ve mevsime göre kişiselleştirilmiş rasyon tavsiyeleri alın.',
+  'ration-choice': {
+    title: 'Tür, Yaş, Süt Verimi ve Gebelik Ayı Seçimi',
+    desc: 'Büyükbaş ve küçükbaş hayvanların tüm alt türleri için yaş (ay), canlı ağırlık, günlük süt verimi, ağırlık artışı ve gebelik ayı parametrelerine göre hassas rasyon kurgular.',
     points: [
-      ['Akıllı Yem Önerisi', 'Eksik besin değerlerini tamamlamak için uygun yem alternatifleri sunar.'],
-      ['Doğal Dil Desteği', 'Karmaşık formüller yerine anlaşılır, uygulanabilir öneriler üretir.'],
-      ['Hızlı Uygulama', 'Önerilen oranları tek dokunuşla rasyon listenize aktarabilirsiniz.']
+      ['Esnek Parametreler', 'Süt verimi, canlı ağırlık artışı ve gebelik dönemi otomatik hesaba katılır.'],
+      ['Ambar Bağlantısı', 'Stoktaki mevcut yemleriniz doğrudan AI rasyon reçetesine dahil edilir.'],
+      ['Tek Tıkla Kayıt', 'Oluşturulan reçeteyi kaydedip çiftlik istatistiklerine ekleyebilirsiniz.']
+    ]
+  },
+  'plants-ai': {
+    title: 'Fotoğrafını Çek, Bitkinin Tüm Sırlarını Öğren',
+    desc: 'Tek bir fotoğrafla bitkinin Türkçe ve Latince adını, sağlık durumunu, olası hastalık nedenlerini ve pratik tedavi adımlarını tek tıkla ekrana getirin.',
+    points: [
+      ['Anında Bitki Tanıma', 'Türkçe yaygın ad, Latince bilimsel ad, aile bilgisi ve güven skoru.'],
+      ['Hastalık & Zararlı Teşhisi', 'Sağlıklı, Dikkat Gerekli veya Hastalıklı/Zararlı durumunu renkli kartla gösterir.'],
+      ['Tedavi & Koruma', 'Tespit edilen sorun için uygulanabilir bakım ve tedavi adımlarını listeler.']
+    ]
+  },
+  'plants-soil': {
+    title: 'Nasıl Toprakta Yetişir? İklim & Sulama Rehberi',
+    desc: 'Tanınan bitkinin ihtiyaç duyduğu toprak tipini, ideal pH aralığını, drenaj yapısını, gübre önerisini, ışık, sıcaklık, nem ve sulama düzenini tek dokunuşla öğrenin.',
+    points: [
+      ['Toprak & İdeal pH', 'Tınlı, humuslu toprak yapısı ve ideal pH aralığı bilgisini verir.'],
+      ['Işık, Sıcaklık & Nem', 'Yetişme ortamı, güneş ihtiyacı ve ideal °C / nem yüzdesini listeler.'],
+      ['Sulama & Uyarılar', 'Doğru sulama sıklığını ve bitkiye özel kritik uyarıları sunar.']
+    ]
+  },
+  'plants-area': {
+    title: 'Bitki Yaşam Alanı & Tarla Yönetimi',
+    desc: 'Silajlık mısır, yonca ve arpa gibi yem bitkilerini yetiştirdiğiniz parselleri dönüm, konum, sulama ve gelişim evrelerine göre dijital ortamda yönetin.',
+    points: [
+      ['Parsel Kartları', 'Her yaşam alanının dönüm bilgisi ve ekili bitki türünü listeler.'],
+      ['Sulama & Bakım Takibi', 'Damla sulama ve gübreleme periyotlarını kayıt altına alır.'],
+      ['Hasat Planlaması', 'Biçim ve hasat dönemine yaklaşan tarlaları önceden planlar.']
     ]
   },
   'stock-animals': {
-    title: 'Kapsamlı Hayvan & Sürü Yönetimi',
-    desc: 'Küpe numarası, tür, yaş, canlı ağırlık ve günlük verim bilgileriyle sürünüzdeki her hayvanı ayrı ayrı takip edin.',
+    title: 'Sürünüzün ve Ambarınızın Her Gramına Hâkim Olun',
+    desc: 'Küpe numarası, ağırlık ve verim gruplarıyla tüm sürünüzü yönetin; silaj, yonca ve kesif yem stoklarınız azaldığında kritik uyarılarla önceden önlem alın.',
     points: [
-      ['Grup Bazlı Filtreleme', 'Buzağı, Süt İneği ve Besi Danası gruplarını kolayca ayırın.'],
-      ['Büyüme & Verim Takibi', 'Canlı ağırlık artışı ve günlük süt verimi geçmişini kaydedin.'],
-      ['Rasyon Eşleştirme', 'Her hayvana veya gruba özel aktif rasyon atayın.']
+      ['Detaylı Hayvan Kayıtları', 'Buzağı, süt ineği ve besi gruplarının gelişimini izler.'],
+      ['Akıllı Yem Ambarı', 'Mevcut yem tonajını ve kaç günlük stok kaldığını gösterir.'],
+      ['Verim & Maliyet Grafikleri', 'Haftalık yem verimliliğini ve tasarruf oranını analiz eder.']
     ]
   },
   'stock-feed': {
@@ -291,36 +351,27 @@ const TAB_CONTENT = {
       ['Tüketim Tahmini', 'Mevcut stoğun sürüye kaç gün yeteceğini hesaplar.']
     ]
   },
-  'plants-area': {
-    title: 'Bitki Yaşam Alanı & Tarla Yönetimi',
-    desc: 'Silajlık mısır, yonca ve arpa gibi yem bitkilerini yetiştirdiğiniz parselleri dönüm, konum ve ekim tarihine göre dijital ortamda yönetin.',
-    points: [
-      ['Parsel Kartları', 'Her yaşam alanının dönüm bilgisi ve ekili bitki türünü listeler.'],
-      ['Sulama Sistemi Takibi', 'Damla sulama ve bakım periyotlarını kayıt altına alır.'],
-      ['Hasat Planlaması', 'Biçim ve hasat dönemine yaklaşan tarlaları önceden planlar.']
-    ]
-  },
-  'plants-health': {
-    title: 'Bitki Sağlığı & Gelişim Takibi',
-    desc: 'Yem bitkilerinizin gelişim evrelerini, toprak nemi / pH durumunu ve gübreleme kayıtlarını takip ederek kaliteli kaba yem elde edin.',
-    points: [
-      ['Gelişim Durumu', 'Çimlenme, vejetatif büyüme ve hasat olgunluğu aşamalarını izler.'],
-      ['Bakım Geçmişi', 'Sulama ve organik takviye işlemlerini tarih sırasıyla kaydeder.'],
-      ['Verim Kalitesi', 'Sağlıklı yem bitkisi üretimiyle dışa bağımlılığı azaltır.']
-    ]
-  },
-  'plants-reports': {
+  'stock-reports': {
     title: 'Detaylı Raporlar & Verim Analizi',
     desc: 'Sürü performansını, aylık yem tüketim trendlerini ve rasyon maliyet dağılımlarını görsel grafiklerle inceleyip daha kârlı kararlar alın.',
     points: [
       ['Tüketim Grafikleri', 'En çok tüketilen yemleri ve haftalık/aylık değişimleri gösterir.'],
       ['Maliyet & Verim Oranı', 'Süt ve besi artışının yem maliyetine oranını analiz eder.'],
-      ['PDF / Özet Görünüm', 'Çiftlik performans özetini tek ekranda karşılaştırır.']
+      ['Karşılaştırmalı Özet', 'Çiftlik performansını tek ekranda netleştirir.']
+    ]
+  },
+  'admin-pro': {
+    title: 'Gerçek Zamanlı Kota, Canlı Destek & Admin Gücü',
+    desc: 'Kullanıcılar ücretsiz AI analiz haklarını canlı kota çubuğundan izlerken dilediklerinde tek tıkla Pro Üyelik talebi gönderebilir; yöneticiler ise Süper Admin Panelinden tüm sistemi yönetir.',
+    points: [
+      ['Canlı AI Kota & Pro Akışı', 'Firestore anlık dinleme ile ücretsiz hak ve Pro durumu.'],
+      ['Tek Tıkla Pro Talebi', 'Destek sohbeti ve admin bildirim sistemine otomatik talep iletir.'],
+      ['Adil Kullanım Kontrolü', 'Her kullanıcı için şeffaf kota sayacı ve bilgilendirme kartı.']
     ]
   },
   'admin-chat': {
     title: 'Firebase Firestore Canlı Destek Hattı',
-    desc: 'Kullanıcılar uygulama içinden ayrılmadan yöneticiyle gerçek zamanlı mesajlaşabilir; rasyon ve teknik konularda hızlı destek alabilir.',
+    desc: 'Kullanıcılar uygulama içinden ayrılmadan yöneticiyle gerçek zamanlı mesajlaşabilir; rasyon, bitki analizi ve Pro üyelik konularında hızlı destek alabilir.',
     points: [
       ['Gerçek Zamanlı İletişim', 'Firestore üzerinden anlık mesaj gönderme ve okundu takibi.'],
       ['Talep Geçmişi', 'Geçmiş destek konuşmalarını kullanıcı hesabına bağlı saklar.'],
@@ -329,9 +380,9 @@ const TAB_CONTENT = {
   },
   'admin-panel': {
     title: 'Süper Admin Kontrol & Bildirim Paneli',
-    desc: 'Yetkili yöneticiler için özel tasarlanmış Süper Admin Paneli üzerinden kullanıcı yönetimi, sistem raporları ve toplu bildirim gönderimi yapılır.',
+    desc: 'Yetkili yöneticiler için özel tasarlanmış Süper Admin Paneli üzerinden kullanıcı yönetimi, Pro onayları, sistem raporları ve toplu bildirim gönderimi yapılır.',
     points: [
-      ['Kullanıcı Yönetimi', 'Kayıtlı çiftlik hesaplarını görüntüleme ve rol düzenleme.'],
+      ['Kullanıcı & Kota Yönetimi', 'Kayıtlı hesapların Pro planını ve AI limitlerini yönetme.'],
       ['Destek & Rapor Merkezi', 'Bekleyen destek mesajlarını tek panelden yanıtlayıp kapatma.'],
       ['Sistem Bildirimleri', 'Tüm kullanıcılara duyuru ve güncelleme bildirimi yayınlama.']
     ]
@@ -379,10 +430,10 @@ function updateCopyBlock(copyEl, data) {
 
 // İlk ekranları doldur
 renderPhoneScreen('overviewPhoneScreen', 'home');
-renderPhoneScreen('rationPhoneScreen', 'rationChoice');
+renderPhoneScreen('rationPhoneScreen', 'rationAi');
+renderPhoneScreen('plantsPhoneScreen', 'plantAiResult');
 renderPhoneScreen('livestockPhoneScreen', 'animals');
-renderPhoneScreen('plantsPhoneScreen', 'plantArea');
-renderPhoneScreen('adminPhoneScreen', 'supportChat');
+renderPhoneScreen('adminPhoneScreen', 'proQuota');
 
 document.querySelectorAll('.screen-tabs').forEach(group => {
   const targetId = group.dataset.target;
@@ -432,9 +483,6 @@ function activateSectionAnimations(sectionEl) {
   sectionEl.querySelectorAll('.meter-fill').forEach(bar => {
     bar.style.width = (bar.dataset.width || 0) + '%';
   });
-  sectionEl.querySelectorAll('.vbar-fill').forEach(bar => {
-    bar.style.height = (bar.dataset.height || 0) + '%';
-  });
   animateCounters(sectionEl);
 
   if (sectionEl.id === 'admin' && !supportTypingStarted) {
@@ -466,11 +514,10 @@ function triggerInitialReveals() {
   }
 }
 
-// Canlı destek yazım simülasyonu
 const supportMessages = [
-  'Destek: Süt ineğiniz için rasyon kaydı yaptığınızda yem stoğundan otomatik düşüm ayarlayabilirsiniz.',
-  'Admin: Tüm çiftlik hesaplarına saat 18:00 yemleme hatırlatma bildirimi gönderildi.',
-  'AI Rasyon: Kış dönemi için mısır silajı ve arpa oranı %16.5 ham protein hedefine göre optimize edildi.'
+  'AI Bitki: Fotoğraf analiz edildi — Domates (Solanum lycopersicum), ideal pH 6.0–6.8, Güven: Yüksek.',
+  'AI Rasyon: 600 kg Süt İneği için 18.5 kg KM ve Ca:P 1.8:1 dengeli reçete oluşturuldu.',
+  'Pro Kota: Pro üyelik talebiniz admin onayına iletildi; onaylandığında sınırsız AI açılır.'
 ];
 let supportTypingStarted = false;
 let sMsgIdx = 0, sCharIdx = 0, sDel = false;
@@ -482,15 +529,14 @@ function startSupportTyping() {
   if (!sDel) {
     supportTypedEl.textContent = cur.slice(0, ++sCharIdx);
     if (sCharIdx === cur.length) { sDel = true; setTimeout(startSupportTyping, 2200); return; }
-    setTimeout(startSupportTyping, 26);
+    setTimeout(startSupportTyping, 24);
   } else {
     supportTypedEl.textContent = cur.slice(0, --sCharIdx);
     if (sCharIdx === 0) { sDel = false; sMsgIdx = (sMsgIdx + 1) % supportMessages.length; setTimeout(startSupportTyping, 350); return; }
-    setTimeout(startSupportTyping, 14);
+    setTimeout(startSupportTyping, 12);
   }
 }
 
-// Aktif menü vurgusu
 const navLinks = document.querySelectorAll('.section-nav a');
 window.addEventListener('scroll', () => {
   let current = '';

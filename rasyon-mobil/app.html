@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rasyon Mobil | İnteraktif Uygulama Tanıtımı</title>
-  <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen Rasyon Mobil: Hayvancılık, rasyon hesaplama, yem stok, bitki yaşam alanı ve yapay zeka destekli mobil uygulama vitrini." />
+  <title>Rasyon Mobil | Tek Tıkla Bitki &amp; Hayvan Beslenme Zekâsı</title>
+  <meta name="description" content="Rasyon Mobil: Tek tıkla fotoğraftan bitki bilgilerini, toprak ve hastalık analizini öğrenin; büyükbaş ve küçükbaş hayvanlar için yapay zekâ destekli bilimsel rasyon reçeteleri oluşturun." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="app.css?v=20261207" />
+  <link rel="stylesheet" href="app.css?v=20261208" />
 </head>
 <body class="portal-locked">
 
@@ -25,18 +25,17 @@
       <a href="../index.html#projects" class="portal-back">
         <i class="fas fa-arrow-left"></i> Portföye Dön
       </a>
-      <span class="portal-badge"><i class="fas fa-seedling"></i> React Native · Expo · Firebase · Gemini AI</span>
+      <span class="portal-badge"><i class="fas fa-wand-magic-sparkles"></i> Gemini AI · Bitki Tanıma · Akıllı Rasyon</span>
     </div>
 
     <div class="portal-stage">
       <div class="portal-header-copy">
         <span class="app-pill"><i class="fas fa-tractor"></i> Rasyon Mobil</span>
-        <h1>Akıllı Rasyon, Sürü &amp; Yem Stok Yönetimi</h1>
+        <h1>Tek Tıkla Bitki Bilgilerini ve Hayvan Beslenme Reçetelerini Keşfedin</h1>
       </div>
 
       <button type="button" class="phone-3d-trigger" id="phone3dTrigger" aria-label="Uygulamayı tanımak için telefona dokun">
         <div class="phone-3d" id="phone3d">
-          <!-- Ön Yüz -->
           <div class="phone-face phone-front">
             <div class="phone-island"><span></span></div>
             <div class="phone-screen portal-screen-preview">
@@ -44,11 +43,11 @@
                 <img src="assets/logo.jpg" alt="Rasyon Mobil Logo" class="portal-logo-img" />
               </div>
               <div class="portal-mini-grid">
-                <div class="mini-tile" style="background:#4CAF50;"><i class="fas fa-paw"></i><span>Hayvanlar</span></div>
+                <div class="mini-tile" style="background:#0a7ea4;"><i class="fas fa-calculator"></i><span>AI Rasyon</span></div>
+                <div class="mini-tile" style="background:#2E7D32;"><i class="fas fa-camera"></i><span>AI Bitki Tanı</span></div>
+                <div class="mini-tile" style="background:#4CAF50;"><i class="fas fa-paw"></i><span>Sürü Yönetimi</span></div>
                 <div class="mini-tile" style="background:#FF9800;"><i class="fas fa-warehouse"></i><span>Yem Stok</span></div>
-                <div class="mini-tile" style="background:#2196F3;"><i class="fas fa-calculator"></i><span>Rasyon</span></div>
-                <div class="mini-tile" style="background:#9C27B0;"><i class="fas fa-chart-bar"></i><span>Analiz</span></div>
-                <div class="mini-tile" style="background:#388E3C;"><i class="fas fa-seedling"></i><span>Bitki Alanı</span></div>
+                <div class="mini-tile" style="background:#9C27B0;"><i class="fas fa-chart-line"></i><span>Analiz</span></div>
                 <div class="mini-tile" style="background:#E91E63;"><i class="fas fa-clock"></i><span>Yem Saati</span></div>
               </div>
               <div class="phone-tap-overlay">
@@ -60,18 +59,16 @@
               </div>
             </div>
           </div>
-          <!-- Arka Yüz -->
           <div class="phone-face phone-back">
             <img src="assets/logo.jpg" alt="Rasyon Mobil" class="back-logo-img" />
           </div>
-          <!-- Yan Kenarlar -->
           <div class="phone-side phone-left"></div>
           <div class="phone-side phone-right"></div>
         </div>
       </button>
 
       <p class="portal-hint">
-        <i class="fas fa-cube"></i> Uygulamanın içine girmek için 3D telefona dokunun
+        <i class="fas fa-cube"></i> Uygulamanın içine girip yapay zekâ modüllerini keşfetmek için telefona dokunun
       </p>
     </div>
   </div>
@@ -81,7 +78,6 @@
        ================================================= -->
   <div class="showcase-shell" id="showcaseShell">
 
-    <!-- Sticky Navbar -->
     <header class="app-nav" id="appNav">
       <div class="nav-inner">
         <a href="../index.html#projects" class="back-link">
@@ -92,11 +88,11 @@
           <span class="brand-name">Rasyon Mobil</span>
         </div>
         <nav class="section-nav" aria-label="Bölümler">
-          <a href="#overview">Ana Sayfa</a>
-          <a href="#ration">Rasyon</a>
+          <a href="#overview">Ana Merkez</a>
+          <a href="#ration">AI Beslenme</a>
+          <a href="#plants">AI Bitki Tanı</a>
           <a href="#livestock">Sürü &amp; Stok</a>
-          <a href="#plants">Bitki &amp; Analiz</a>
-          <a href="#admin">Destek &amp; Admin</a>
+          <a href="#admin">Pro &amp; Admin</a>
         </nav>
         <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Girişi Tekrar İzle">
           <i class="fas fa-cube"></i> <span>3D Giriş</span>
@@ -104,38 +100,37 @@
       </div>
     </header>
 
-    <!-- BÖLÜM 1: ANA SAYFA & GİRİŞ -->
+    <!-- BÖLÜM 1: ÇİFTLİĞİN DİJİTAL BEYNİ -->
     <section class="section section-overview" id="overview">
       <div class="floating-particles" aria-hidden="true">
         <i class="fas fa-tractor p-item p1"></i>
-        <i class="fas fa-leaf p-item p2"></i>
+        <i class="fas fa-wand-magic-sparkles p-item p2"></i>
         <i class="fas fa-clock p-item p3"></i>
         <i class="fas fa-shield-alt p-item p4"></i>
       </div>
       <div class="container split-grid">
         <div class="copy-col reveal-up">
           <div class="eyebrow eyebrow-green">
-            <i class="fas fa-home"></i> Çiftlik Kontrol Merkezi
+            <i class="fas fa-wand-magic-sparkles"></i> Doğanın Zekâsı Cebinizde
           </div>
           <div class="dynamic-copy" id="overviewCopy">
-            <h2>Tek Ekranda Tüm Çiftlik Yönetimi</h2>
+            <h2>Çiftliğinizin Dijital Beyni Tek Ekranda</h2>
             <p class="lead">
-              Rasyon Mobil ana sayfası; hayvan yönetimi, yem stok, rasyon hesaplama, bitki sağlığı, raporlar ve yem verme saati hatırlatıcılarını renk kodlu hızlı erişim kartlarıyla sunar.
+              Tek tıkla bitki bilgilerine, hastalık teşhisine ve bilimsel hayvan beslenme reçetelerine ulaşın. Rasyon Mobil; sürü, ambar, tarla ve yapay zekâ gücünü tek bir modern arayüzde buluşturur.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Hızlı İstatistikler:</strong> Toplam hayvan, yem çeşidi ve aktif rasyon sayısını anlık gösterir.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Çoklu Giriş &amp; Tema:</strong> Aydınlık / karanlık tema ve çoklu dil tercihlerini kalıcı tutar.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Anlık Bildirimler:</strong> Yem saatleri ve sistem bildirimlerini tek çan ikonunda toplar.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Tek Dokunuşla Erişim:</strong> Hayvan besleme, AI bitki teşhisi, yem stok ve analiz tek menüde.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Canlı Çiftlik Nabzı:</strong> Toplam hayvan, yem çeşidi ve aktif rasyon sayısını anlık izleyin.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Akıllı Yem Saatleri:</strong> Sabah, öğle ve akşam öğünlerini bildirim alarmlarıyla asla kaçırmayın.</span></li>
             </ul>
           </div>
 
-          <!-- Canlı Çiftlik İstatistik & Yem Saati Widget -->
           <div class="anim-widget overview-widget">
             <div class="farm-stats-row">
               <div class="farm-stat">
                 <i class="fas fa-paw" style="color:#2E7D32;"></i>
                 <strong><span class="count-num" data-target="48">0</span></strong>
-                <small>Toplam Hayvan</small>
+                <small>Kayıtlı Hayvan</small>
               </div>
               <div class="farm-stat">
                 <i class="fas fa-wheat-awn" style="color:#FF9800;"></i>
@@ -143,13 +138,13 @@
                 <small>Yem Çeşidi</small>
               </div>
               <div class="farm-stat">
-                <i class="fas fa-calculator" style="color:#0a7ea4;"></i>
-                <strong><span class="count-num" data-target="6">0</span></strong>
-                <small>Aktif Rasyon</small>
+                <i class="fas fa-brain" style="color:#0a7ea4;"></i>
+                <strong><span class="count-num" data-target="12">0</span></strong>
+                <small>AI Analiz &amp; Rasyon</small>
               </div>
             </div>
             <div class="feeding-times-bar">
-              <span class="bell-pulse"><i class="fas fa-bell"></i> Yem Saatleri:</span>
+              <span class="bell-pulse"><i class="fas fa-bell"></i> Yemleme Alarmları:</span>
               <span class="time-chip">08:00 Sabah</span>
               <span class="time-chip">12:00 Öğle</span>
               <span class="time-chip">18:00 Akşam</span>
@@ -157,8 +152,8 @@
           </div>
 
           <div class="screen-tabs" data-target="overviewPhone" data-copy="overviewCopy">
-            <button type="button" class="tab-btn active" data-key="overview-home" data-screen="home" data-caption="Renk Kodlu Ana Menü ve Hızlı İstatistikler">Ana Menü</button>
-            <button type="button" class="tab-btn" data-key="overview-login" data-screen="login" data-caption="Firebase + Google / Apple / Facebook Sosyal Giriş">Giriş Ekranı</button>
+            <button type="button" class="tab-btn active" data-key="overview-home" data-screen="home" data-caption="Renk Kodlu Ana Menü ve Canlı Çiftlik Özeti">Ana Merkez</button>
+            <button type="button" class="tab-btn" data-key="overview-login" data-screen="login" data-caption="Firebase + Google / Apple / Facebook Hızlı Giriş">Güvenli Giriş</button>
             <button type="button" class="tab-btn" data-key="overview-feeding" data-screen="feeding" data-caption="Sabah, Öğle, Akşam Yem Verme Saati Hatırlatıcıları">Yem Saati</button>
           </div>
         </div>
@@ -167,13 +162,13 @@
           <div class="phone-frame" id="overviewPhone">
             <div class="phone-notch"></div>
             <div class="phone-viewport live-ui" id="overviewPhoneScreen"></div>
-            <div class="phone-caption">Renk Kodlu Ana Menü ve Hızlı İstatistikler</div>
+            <div class="phone-caption">Renk Kodlu Ana Menü ve Canlı Çiftlik Özeti</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BÖLÜM 2: AKILLI RASYON HESAPLAMA -->
+    <!-- BÖLÜM 2: TEK TIKLA HAYVAN BESLENME & AI RASYON -->
     <section class="section section-ration" id="ration">
       <div class="floating-particles" aria-hidden="true">
         <i class="fas fa-calculator p-item p1"></i>
@@ -186,83 +181,152 @@
           <div class="phone-frame" id="rationPhone">
             <div class="phone-notch"></div>
             <div class="phone-viewport live-ui" id="rationPhoneScreen"></div>
-            <div class="phone-caption">Hayvan Türüne veya Eldeki Yeme Göre Rasyon Seçimi</div>
+            <div class="phone-caption">Tek Tıkla Bilimsel Hayvan Beslenme Reçetesi</div>
           </div>
         </div>
 
         <div class="copy-col reveal-up">
           <div class="eyebrow eyebrow-cyan">
-            <i class="fas fa-calculator"></i> Bilimsel &amp; AI Rasyon Hesaplama
+            <i class="fas fa-wand-magic-sparkles"></i> Tek Tıkla Hayvan Beslenme Bilgisi
           </div>
           <div class="dynamic-copy" id="rationCopy">
-            <h2>İki Farklı Modda Hassas Rasyon Hesabı</h2>
+            <h2>Saniyeler İçinde Bilimsel Hayvan Beslenme Reçetesi</h2>
             <p class="lead">
-              İster hayvan türü ve verim bilgilerini girerek sıfırdan rasyon oluşturun, ister elinizdeki mevcut yem stokuna göre en verimli karışım oranlarını hesaplayın.
+              Büyükbaş veya küçükbaş hayvanınızın türünü, ağırlığını ve verimini seçin; yapay zekâ <strong>tek tıkla</strong> günlük KM, HP, NE, Kalsiyum ve Fosfor ihtiyacını çıkarıp size özel reçete yazsın.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Buzağı, Süt İneği &amp; Besi Danası:</strong> Ağırlık, günlük artış ve süt verimine göre hesaplar.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Besin Dengesi:</strong> KM (Kuru Madde), HP (Ham Protein), NE (Net Enerji), Ca ve P analizi.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Gemini AI Desteği:</strong> @google/genai ile rasyon optimizasyonu ve akıllı yem önerileri.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Büyükbaş &amp; Küçükbaş:</strong> Buzağı, süt ineği, besi danası, koyun ve keçi için ayrı hesap.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Kaba/Kesif &amp; Ca:P Analizi:</strong> Rasyonun dengeli, dikkat veya eksik durumunu anında raporlar.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Eldeki Yem Kontrolü:</strong> Kendi verdiğiniz yem miktarlarındaki eksik ve fazlayı tespit eder.</span></li>
             </ul>
           </div>
 
-          <!-- Rasyon Besin Analiz Barları Animasyonu -->
           <div class="anim-widget ration-widget">
             <div class="ration-head">
-              <span><i class="fas fa-cow"></i> Örnek: Yüksek Verimli Süt İneği (600 kg · 35 kg süt)</span>
-              <span class="ration-ok"><i class="fas fa-check"></i> Dengeli</span>
+              <span><i class="fas fa-flask"></i> Canlı Besin Profili · Süt İneği (600 kg · 35 kg süt)</span>
+              <span class="ration-ok"><i class="fas fa-check"></i> Ca:P 1.8:1 · Dengeli</span>
             </div>
             <div class="nutrient-bars">
               <div class="nutrient-row">
-                <span>KM (Kuru Madde)</span><strong>18.5 kg</strong>
+                <span>KM (Kuru Madde · %3.1 Canlı Ağırlık)</span><strong>18.5 kg/gün</strong>
                 <div class="meter-track"><div class="meter-fill" data-width="92" style="background:#0a7ea4;"></div></div>
               </div>
               <div class="nutrient-row">
-                <span>HP (Ham Protein)</span><strong>70 g/kg</strong>
-                <div class="meter-track"><div class="meter-fill" data-width="85" style="background:#2E7D32;"></div></div>
+                <span>HP (Ham Protein · %62 Kaba / %38 Kesif)</span><strong>2.850 g/gün</strong>
+                <div class="meter-track"><div class="meter-fill" data-width="86" style="background:#2E7D32;"></div></div>
               </div>
               <div class="nutrient-row">
-                <span>NE (Net Enerji)</span><strong>33.5 Mcal</strong>
-                <div class="meter-track"><div class="meter-fill" data-width="88" style="background:#FF9800;"></div></div>
+                <span>NE (Net Enerji Laktasyon)</span><strong>33.5 Mcal</strong>
+                <div class="meter-track"><div class="meter-fill" data-width="89" style="background:#FF9800;"></div></div>
               </div>
             </div>
           </div>
 
           <div class="screen-tabs" data-target="rationPhone" data-copy="rationCopy">
-            <button type="button" class="tab-btn active" data-key="ration-choice" data-screen="rationChoice" data-caption="Hayvan Türüne veya Eldeki Yeme Göre Rasyon Seçimi">Rasyon Seçimi</button>
-            <button type="button" class="tab-btn" data-key="ration-feed" data-screen="rationFeed" data-caption="Eldeki Yem Miktarına Göre Karışım Hesaplama">Eldeki Yeme Göre</button>
-            <button type="button" class="tab-btn" data-key="ration-ai" data-screen="rationAi" data-caption="Google Gemini AI ile Akıllı Rasyon Optimizasyonu">Gemini AI Öneri</button>
+            <button type="button" class="tab-btn active" data-key="ration-ai" data-screen="rationAi" data-caption="Tek Tıkla AI Hayvan Beslenme Reçetesi ve Denge Analizi">AI Rasyon Reçetesi</button>
+            <button type="button" class="tab-btn" data-key="ration-feed" data-screen="rationFeed" data-caption="Eldeki Yem Miktarına Göre Eksik/Fazla Besin Analizi">Eldeki Yem Analizi</button>
+            <button type="button" class="tab-btn" data-key="ration-choice" data-screen="rationChoice" data-caption="Büyükbaş ve Küçükbaş Rasyon Seçim Ekranı">Tür &amp; Mod Seçimi</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BÖLÜM 3: HAYVAN & YEM STOK YÖNETİMİ -->
+    <!-- BÖLÜM 3: TEK TIKLA FOTOĞRAFTAN BİTKİ TANIMA & TEŞHİS -->
+    <section class="section section-plants" id="plants">
+      <div class="floating-particles" aria-hidden="true">
+        <i class="fas fa-seedling p-item p1"></i>
+        <i class="fas fa-camera p-item p2"></i>
+        <i class="fas fa-sun p-item p3"></i>
+        <i class="fas fa-tint p-item p4"></i>
+      </div>
+      <div class="container split-grid">
+        <div class="copy-col reveal-up">
+          <div class="eyebrow eyebrow-leaf">
+            <i class="fas fa-camera"></i> Tek Tıkla Bitki Bilgilerini Bul
+          </div>
+          <div class="dynamic-copy" id="plantsCopy">
+            <h2>Fotoğrafını Çek, Bitkinin Tüm Sırlarını Öğren</h2>
+            <p class="lead">
+              Tek bir fotoğrafla bitkinin <strong>Türkçe ve Latince adını</strong>, sağlık durumunu, olası hastalık nedenlerini, tedavi adımlarını, ideal toprak pH’ını, ışık, sıcaklık ve sulama düzenini <strong>tek tıkla</strong> keşfedin.
+            </p>
+            <ul class="feature-points">
+              <li><i class="fas fa-check-circle"></i> <span><strong>Anında Teşhis &amp; Güven Skoru:</strong> Yaprak ve gövdeden türü tanır, hastalıkları işaretler.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Toprak &amp; pH Rehberi:</strong> Toprak tipi, drenaj ve en uygun gübreleme önerisini listeler.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>İklim &amp; Sulama Düzeni:</strong> Işık ihtiyacı, ideal sıcaklık, nem ve sulama sıklığını açıklar.</span></li>
+            </ul>
+          </div>
+
+          <div class="anim-widget plant-scan-widget">
+            <div class="scan-stage">
+              <div class="scan-leaf-box">
+                <i class="fas fa-leaf"></i>
+                <div class="scan-laser"></div>
+              </div>
+              <div class="scan-readout">
+                <div class="scan-badge-top">
+                  <span class="scan-pill"><i class="fas fa-wand-magic-sparkles"></i> AI Bitki Analizi</span>
+                  <span class="conf-pill">Güven: Yüksek</span>
+                </div>
+                <strong>Domates · <em>Solanum lycopersicum</em></strong>
+                <div class="scan-chips">
+                  <span><i class="fas fa-layer-group"></i> pH 6.0 – 6.8</span>
+                  <span><i class="fas fa-sun"></i> Tam Güneş</span>
+                  <span><i class="fas fa-tint"></i> Düzenli Nem</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-tabs" data-target="plantsPhone" data-copy="plantsCopy">
+            <button type="button" class="tab-btn active" data-key="plants-ai" data-screen="plantAiResult" data-caption="Fotoğraftan Yapay Zeka Bitki Tanıma, Hastalık & Bakım Sonucu">AI Bitki Teşhisi</button>
+            <button type="button" class="tab-btn" data-key="plants-soil" data-screen="plantSoilEnv" data-caption="Nasıl Toprakta Yetişir? İdeal pH, Işık, Sıcaklık ve Sulama">Toprak &amp; Ortam</button>
+            <button type="button" class="tab-btn" data-key="plants-area" data-screen="plantArea" data-caption="Bitki Yaşam Alanı, Parsel ve Gelişim Kayıtları">Yaşam Alanları</button>
+          </div>
+        </div>
+
+        <div class="device-col reveal-scale">
+          <div class="phone-frame" id="plantsPhone">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport live-ui" id="plantsPhoneScreen"></div>
+            <div class="phone-caption">Fotoğraftan Yapay Zeka Bitki Tanıma, Hastalık &amp; Bakım Sonucu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 4: SÜRÜ, YEM STOK & VERİM ANALİZİ -->
     <section class="section section-livestock" id="livestock">
       <div class="floating-particles" aria-hidden="true">
         <i class="fas fa-paw p-item p1"></i>
         <i class="fas fa-warehouse p-item p2"></i>
-        <i class="fas fa-boxes p-item p3"></i>
-        <i class="fas fa-seedling p-item p4"></i>
+        <i class="fas fa-chart-line p-item p3"></i>
+        <i class="fas fa-boxes p-item p4"></i>
       </div>
-      <div class="container split-grid">
+      <div class="container split-grid reverse">
+        <div class="device-col reveal-scale">
+          <div class="phone-frame" id="livestockPhone">
+            <div class="phone-notch"></div>
+            <div class="phone-viewport live-ui" id="livestockPhoneScreen"></div>
+            <div class="phone-caption">Hayvan Grupları, Canlı Ağırlık ve Verim Takibi</div>
+          </div>
+        </div>
+
         <div class="copy-col reveal-up">
           <div class="eyebrow eyebrow-amber">
-            <i class="fas fa-warehouse"></i> Sürü &amp; Yem Ambarı Takibi
+            <i class="fas fa-warehouse"></i> Akıllı Ambar &amp; Sürü Yönetimi
           </div>
           <div class="dynamic-copy" id="livestockCopy">
-            <h2>Sürünüzü ve Yem Stoğunuzu Kontrol Altında Tutun</h2>
+            <h2>Sürünüzün ve Ambarınızın Her Gramına Hâkim Olun</h2>
             <p class="lead">
-              Küpe numarası, yaş, ağırlık ve verim gruplarıyla tüm hayvanlarınızı kaydedin; yem ambarınızdaki tonaj ve kritik stok uyarılarını anlık takip edin.
+              Küpe numarası, ağırlık ve verim gruplarıyla tüm sürünüzü yönetin; silaj, yonca ve kesif yem stoklarınız azaldığında kritik uyarılarla önceden önlem alın.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Detaylı Hayvan Kartları:</strong> Buzağı, süt ineği ve besi gruplarını ayrı ayrı yönetir.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Yem Stok Takibi:</strong> Silaj, yonca, arpa ve kesif yem miktarlarını kg/ton bazında izler.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Kritik Uyarılar:</strong> Azalan yemler için renkli uyarı rozetleriyle önceden haber verir.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Detaylı Hayvan Kayıtları:</strong> Buzağı, süt ineği ve besi gruplarının gelişimini izler.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Akıllı Yem Ambarı:</strong> Mevcut yem tonajını ve kaç günlük stok kaldığını gösterir.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Verim &amp; Maliyet Grafikleri:</strong> Haftalık yem verimliliğini ve tasarruf oranını analiz eder.</span></li>
             </ul>
           </div>
 
-          <!-- Yem Stok Doluluk Animasyonu -->
           <div class="anim-widget stock-widget">
             <div class="stock-item">
               <div class="stock-top"><span>Mısır Silajı</span><strong>4.200 kg (%84)</strong></div>
@@ -279,114 +343,49 @@
           </div>
 
           <div class="screen-tabs" data-target="livestockPhone" data-copy="livestockCopy">
-            <button type="button" class="tab-btn active" data-key="stock-animals" data-screen="animals" data-caption="Hayvan Grupları, Ağırlık ve Verim Takibi">Hayvan Yönetimi</button>
+            <button type="button" class="tab-btn active" data-key="stock-animals" data-screen="animals" data-caption="Hayvan Grupları, Canlı Ağırlık ve Verim Takibi">Hayvan Yönetimi</button>
             <button type="button" class="tab-btn" data-key="stock-feed" data-screen="feedStock" data-caption="Ambar Yem Stok Miktarları ve Kritik Uyarılar">Yem Stokları</button>
-          </div>
-        </div>
-
-        <div class="device-col reveal-scale">
-          <div class="phone-frame" id="livestockPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport live-ui" id="livestockPhoneScreen"></div>
-            <div class="phone-caption">Hayvan Grupları, Ağırlık ve Verim Takibi</div>
+            <button type="button" class="tab-btn" data-key="stock-reports" data-screen="reports" data-caption="Aylık Yem Maliyeti ve Sürü Verim Analizi">Raporlar &amp; Analiz</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- BÖLÜM 4: BİTKİ YAŞAM ALANI & RAPORLAR -->
-    <section class="section section-plants" id="plants">
-      <div class="floating-particles" aria-hidden="true">
-        <i class="fas fa-seedling p-item p1"></i>
-        <i class="fas fa-sun p-item p2"></i>
-        <i class="fas fa-chart-line p-item p3"></i>
-        <i class="fas fa-tint p-item p4"></i>
-      </div>
-      <div class="container split-grid reverse">
-        <div class="device-col reveal-scale">
-          <div class="phone-frame" id="plantsPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport live-ui" id="plantsPhoneScreen"></div>
-            <div class="phone-caption">Bitki Yaşam Alanı, Toprak ve Büyüme Takibi</div>
-          </div>
-        </div>
-
-        <div class="copy-col reveal-up">
-          <div class="eyebrow eyebrow-leaf">
-            <i class="fas fa-seedling"></i> Bitki Yaşam Alanı &amp; Analiz Raporları
-          </div>
-          <div class="dynamic-copy" id="plantsCopy">
-            <h2>Yem Bitkileri ve Çiftlik Verim Analizi</h2>
-            <p class="lead">
-              Kendi yem bitkilerinizi yetiştirdiğiniz tarla ve yaşam alanlarını tanımlayın; sulama/bakım durumlarını izleyip aylık maliyet ve verim raporları alın.
-            </p>
-            <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Bitki Yaşam Alanı:</strong> Parsel, ekili yem bitkisi türü ve alan bilgilerini düzenler.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Bitki Sağlık Durumu:</strong> Gelişim evreleri, sulama ve gübreleme takibini yapar.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Raporlar &amp; Analiz:</strong> Yem tüketim trendlerini ve rasyon maliyetlerini görselleştirir.</span></li>
-            </ul>
-          </div>
-
-          <!-- Büyüyen Çubuk Grafik Animasyonu -->
-          <div class="anim-widget chart-widget">
-            <div class="chart-title-row">
-              <span><i class="fas fa-chart-bar"></i> Haftalık Yem &amp; Verim Dengesi</span>
-              <strong>+%18 Verim</strong>
-            </div>
-            <div class="vchart-bars">
-              <div class="vbar-col"><div class="vbar-track"><div class="vbar-fill" data-height="55"></div></div><span>Pzt</span></div>
-              <div class="vbar-col"><div class="vbar-track"><div class="vbar-fill" data-height="72"></div></div><span>Sal</span></div>
-              <div class="vbar-col"><div class="vbar-track"><div class="vbar-fill" data-height="64"></div></div><span>Çar</span></div>
-              <div class="vbar-col"><div class="vbar-track"><div class="vbar-fill" data-height="84"></div></div><span>Per</span></div>
-              <div class="vbar-col"><div class="vbar-track"><div class="vbar-fill" data-height="78"></div></div><span>Cum</span></div>
-              <div class="vbar-col"><div class="vbar-track"><div class="vbar-fill" data-height="94"></div></div><span>Cmt</span></div>
-            </div>
-          </div>
-
-          <div class="screen-tabs" data-target="plantsPhone" data-copy="plantsCopy">
-            <button type="button" class="tab-btn active" data-key="plants-area" data-screen="plantArea" data-caption="Bitki Yaşam Alanı, Parsel ve Büyüme Takibi">Bitki Yaşam Alanı</button>
-            <button type="button" class="tab-btn" data-key="plants-health" data-screen="plantHealth" data-caption="Bitki Sağlığı, Nem ve Bakım Kayıtları">Bitki Durumu</button>
-            <button type="button" class="tab-btn" data-key="plants-reports" data-screen="reports" data-caption="Yem Maliyet ve Verim Analiz Raporları">Raporlar &amp; Analiz</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BÖLÜM 5: CANLI DESTEK & SÜPER ADMİN PANELİ -->
+    <!-- BÖLÜM 5: PRO KOTA, CANLI DESTEK & SÜPER ADMİN -->
     <section class="section section-admin" id="admin">
       <div class="floating-particles" aria-hidden="true">
-        <i class="fas fa-headset p-item p1"></i>
-        <i class="fas fa-user-shield p-item p2"></i>
-        <i class="fas fa-bell p-item p3"></i>
-        <i class="fas fa-comments p-item p4"></i>
+        <i class="fas fa-crown p-item p1"></i>
+        <i class="fas fa-headset p-item p2"></i>
+        <i class="fas fa-user-shield p-item p3"></i>
+        <i class="fas fa-bell p-item p4"></i>
       </div>
       <div class="container split-grid">
         <div class="copy-col reveal-up">
           <div class="eyebrow eyebrow-purple">
-            <i class="fas fa-user-shield"></i> Canlı Destek &amp; Süper Admin Altyapısı
+            <i class="fas fa-crown"></i> Pro Üyelik, Canlı Destek &amp; Admin
           </div>
           <div class="dynamic-copy" id="adminCopy">
-            <h2>Gerçek Zamanlı Destek &amp; Yönetim Paneli</h2>
+            <h2>Gerçek Zamanlı Kota, Canlı Destek &amp; Admin Gücü</h2>
             <p class="lead">
-              Kullanıcılar uygulama içinden doğrudan destek sohbeti başlatabilir; yöneticiler ise Süper Admin Paneli üzerinden kullanıcıları, raporları ve toplu bildirimleri yönetebilir.
+              Kullanıcılar ücretsiz AI analiz haklarını canlı kota çubuğundan izlerken dilediklerinde tek tıkla <strong>Pro Üyelik</strong> talebi gönderebilir; yöneticiler ise Süper Admin Panelinden tüm sistemi yönetir.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Canlı Destek Sohbeti:</strong> Firebase Firestore üzerinden anlık soru-cevap desteği.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Süper Admin Paneli:</strong> Kullanıcı yönetimi, destek talepleri ve sistem ayarları.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Bildirim Yönetimi:</strong> Tüm kullanıcılara veya gruplara anında duyuru gönderme.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Canlı AI Kota &amp; Pro Akışı:</strong> Firestore anlık dinleme ile ücretsiz hak ve Pro durumu.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Firestore Canlı Destek:</strong> Kullanıcı ve yönetici arasında anlık sohbet ve talep geçmişi.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Süper Admin Paneli:</strong> Kullanıcı onayları, raporlar ve toplu bildirim yönetimi.</span></li>
             </ul>
           </div>
 
-          <!-- Canlı Destek Simülasyonu -->
           <div class="anim-widget support-sim-widget">
             <div class="support-badge-row">
-              <span class="live-dot"></span> Firestore Canlı Destek Hattı
+              <span class="live-dot"></span> Firestore Gerçek Zamanlı Akış &amp; AI Asistan
             </div>
             <p class="support-typed" id="supportTypedLine"></p>
           </div>
 
           <div class="screen-tabs" data-target="adminPhone" data-copy="adminCopy">
-            <button type="button" class="tab-btn active" data-key="admin-chat" data-screen="supportChat" data-caption="Firebase Firestore Canlı Destek Sohbeti">Canlı Destek</button>
+            <button type="button" class="tab-btn active" data-key="admin-pro" data-screen="proQuota" data-caption="Canlı AI Kullanım Kotası ve Pro Üyelik Talebi">AI Kota &amp; Pro</button>
+            <button type="button" class="tab-btn" data-key="admin-chat" data-screen="supportChat" data-caption="Firebase Firestore Canlı Destek Sohbeti">Canlı Destek</button>
             <button type="button" class="tab-btn" data-key="admin-panel" data-screen="adminPanel" data-caption="Kullanıcı, Rapor ve Bildirim Yönetimi (Süper Admin)">Admin Paneli</button>
           </div>
         </div>
@@ -395,13 +394,12 @@
           <div class="phone-frame" id="adminPhone">
             <div class="phone-notch"></div>
             <div class="phone-viewport live-ui" id="adminPhoneScreen"></div>
-            <div class="phone-caption">Firebase Firestore Canlı Destek Sohbeti</div>
+            <div class="phone-caption">Canlı AI Kullanım Kotası ve Pro Üyelik Talebi</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="app-footer">
       <div class="container footer-inner">
         <p><strong>Rasyon Mobil</strong> · Muhammed Hattab Güneş</p>
@@ -413,6 +411,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=20261207"></script>
+  <script src="app.js?v=20261208"></script>
 </body>
 </html>
