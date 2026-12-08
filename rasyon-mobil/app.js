@@ -32,7 +32,7 @@ replayBtn.addEventListener('click', replayPortal);
 const PHONE_SCREENS = {
   home: `
     <div class="ui-topbar dark">
-      <span><i class="fas fa-tractor"></i> Rasyon Mobil</span>
+      <span><i class="fas fa-tractor"></i> FarmAsistan</span>
       <span class="ui-pill-badge" style="background:#2E7D32;color:#fff;">AI Aktif</span>
     </div>
     <div class="ui-body">
@@ -57,7 +57,7 @@ const PHONE_SCREENS = {
     </div>
     <div class="ui-body" style="justify-content:center;">
       <div style="text-align:center;margin-bottom:4px;">
-        <img src="assets/logo.jpg" alt="RM" style="width:90px;height:52px;object-fit:cover;border-radius:10px;margin:0 auto 4px;display:block;"/>
+        <img src="assets/logo.png" alt="RM" style="width:64px;height:64px;object-fit:cover;border-radius:16px;margin:0 auto 4px;display:block;"/>
         <strong style="font-size:0.84rem;color:#142438;">Hesabınıza Giriş Yapın</strong>
       </div>
       <div class="ui-card"><div class="ui-muted"><i class="fas fa-envelope"></i> ornek@ciftlik.com</div></div>
@@ -254,7 +254,7 @@ const PHONE_SCREENS = {
 const TAB_CONTENT = {
   'overview-home': {
     title: 'Çiftliğinizin Dijital Beyni Tek Ekranda',
-    desc: 'Tek tıkla bitki bilgilerine, hastalık teşhisine ve bilimsel hayvan beslenme reçetelerine ulaşın. Rasyon Mobil; sürü, ambar, tarla ve yapay zekâ gücünü tek bir modern arayüzde buluşturur.',
+    desc: 'Tek tıkla bitki bilgilerine, hastalık teşhisine ve bilimsel hayvan beslenme reçetelerine ulaşın. FarmAsistan; sürü, ambar, tarla ve yapay zekâ gücünü tek bir modern arayüzde buluşturur.',
     points: [
       ['Tek Dokunuşla Erişim', 'Hayvan besleme, AI bitki teşhisi, yem stok ve analiz tek menüde.'],
       ['Canlı Çiftlik Nabzı', 'Toplam hayvan, yem çeşidi ve aktif rasyon sayısını anlık izleyin.'],
