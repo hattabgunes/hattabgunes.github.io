@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sağlıklı Yaşam Koçu | İnteraktif Uygulama Tanıtımı</title>
-  <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen Sağlıklı Yaşam Koçu mobil uygulamasının etkileşimli 3D tanıtım ve özellik vitrini." />
+  <title>FitLab | AI Fitness, Fotoğrafla Kalori &amp; Sağlık Asistanı</title>
+  <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen FitLab mobil uygulamasının etkileşimli 3D tanıtım ve özellik vitrini: Fotoğrafla Kalori Analizi, Ağrı Dostu AI Koçu, Adım ve Rutin Takibi." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="app.css?v=20261206_2" />
+  <link rel="stylesheet" href="app.css?v=20261209" />
 </head>
 <body class="portal-locked">
 
   <!-- =================================================
        1. 3D DÖNEN TELEFON GİRİŞ PORTALI
        ================================================= -->
-  <div class="portal-overlay" id="portalOverlay" role="dialog" aria-label="Sağlıklı Yaşam Koçu 3D Giriş">
+  <div class="portal-overlay" id="portalOverlay" role="dialog" aria-label="FitLab 3D Giriş">
     <div class="portal-ambient">
       <span class="orb orb-green"></span>
       <span class="orb orb-indigo"></span>
@@ -25,22 +25,22 @@
       <a href="../index.html#projects" class="portal-back">
         <i class="fas fa-arrow-left"></i> Portföye Dön
       </a>
-      <span class="portal-badge"><i class="fas fa-lock"></i> Özel Repo · Mobil Uygulama Vitrini</span>
+      <span class="portal-badge"><i class="fas fa-lock"></i> Özel Repo · FitLab Mobil Vitrini</span>
     </div>
 
     <div class="portal-stage">
       <div class="portal-header-copy">
-        <span class="app-pill"><i class="fas fa-heartbeat"></i> Sağlıklı Yaşam Koçu</span>
-        <h1>Akıllı Sağlık, Beslenme &amp; Antrenman Asistanın</h1>
+        <span class="app-pill">
+          <img src="assets/fitlab-icon.png" alt="FitLab" class="pill-icon" /> FitLab · AI Fitness &amp; Kalori Asistanı
+        </span>
+        <h1>Adım, Yemek Kalori Analizi, Egzersiz ve Kişisel AI Koçun</h1>
       </div>
 
       <button type="button" class="phone-3d-trigger" id="phone3dTrigger" aria-label="Uygulamayı tanımak için telefona dokun">
         <div class="phone-3d" id="phone3d">
-          <!-- Ön Yüz -->
           <div class="phone-face phone-front">
-            <div class="phone-island"><span></span></div>
             <div class="phone-screen">
-              <img src="assets/giris.png" alt="Sağlıklı Yaşam Koçu Giriş Ekranı" />
+              <img src="assets/fitlab-giris.png" alt="FitLab Giriş Sayfası" />
               <div class="phone-tap-overlay">
                 <div class="tap-ripple"></div>
                 <div class="tap-cta">
@@ -50,21 +50,19 @@
               </div>
             </div>
           </div>
-          <!-- Arka Yüz -->
           <div class="phone-face phone-back">
             <div class="phone-back-logo">
-              <i class="fas fa-heartbeat"></i>
-              <span>Sağlıklı Yaşam Koçu</span>
+              <img src="assets/fitlab-icon.png" alt="FitLab Logo" />
+              <span>FitLab</span>
             </div>
           </div>
-          <!-- Yan Kenarlar -->
           <div class="phone-side phone-left"></div>
           <div class="phone-side phone-right"></div>
         </div>
       </button>
 
       <p class="portal-hint">
-        <i class="fas fa-cube"></i> 3D telefonu keşfetmek için üzerine tıklayın veya dokunun
+        <i class="fas fa-cube"></i> FitLab’in içine girip özellikleri keşfetmek için 3D telefona dokunun
       </p>
     </div>
   </div>
@@ -74,23 +72,22 @@
        ================================================= -->
   <div class="showcase-shell" id="showcaseShell">
 
-    <!-- Sticky Navbar -->
     <header class="app-nav" id="appNav">
       <div class="nav-inner">
         <a href="../index.html#projects" class="back-link">
           <i class="fas fa-arrow-left"></i> <span>Portföy</span>
         </a>
         <div class="brand">
-          <span class="brand-icon"><i class="fas fa-heartbeat"></i></span>
-          <span class="brand-name">Sağlıklı Yaşam Koçu</span>
+          <img src="assets/fitlab-icon.png" alt="FitLab" class="brand-logo" />
+          <span class="brand-name">FitLab</span>
         </div>
         <nav class="section-nav" aria-label="Bölümler">
-          <a href="#overview">Ana Ekran</a>
-          <a href="#exercise">Spor</a>
-          <a href="#nutrition">Beslenme</a>
-          <a href="#routine">Rutin</a>
-          <a href="#ai-coach">Yapay Zeka</a>
-          <a href="#gallery">Ekranlar</a>
+          <a href="#overview">Ana Sayfa</a>
+          <a href="#nutrition">Kalori &amp; AI Vision</a>
+          <a href="#exercise">Egzersiz</a>
+          <a href="#routine">Rutin &amp; Seri</a>
+          <a href="#ai-coach">AI Koç</a>
+          <a href="#gallery">Tüm Görseller</a>
         </nav>
         <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Girişi Tekrar İzle">
           <i class="fas fa-cube"></i> <span>3D Giriş</span>
@@ -98,7 +95,7 @@
       </div>
     </header>
 
-    <!-- HERO / OVERVIEW -->
+    <!-- BÖLÜM 1: GÜNLÜK SAĞLIK ÖZETİ & GİRİŞ -->
     <section class="section section-overview" id="overview">
       <div class="floating-particles" aria-hidden="true">
         <i class="fas fa-shoe-prints p-item p1"></i>
@@ -108,78 +105,141 @@
       </div>
       <div class="container split-grid">
         <div class="copy-col reveal-up">
-          <div class="eyebrow eyebrow-indigo">
-            <i class="fas fa-mobile-alt"></i> Günlük Takip &amp; Motivasyon
+          <div class="eyebrow eyebrow-green">
+            <i class="fas fa-mobile-alt"></i> FitLab · Kişisel Sağlık Merkezi
           </div>
           <div class="dynamic-copy" id="overviewCopy">
-            <h2>İstikrar Mükemmellikten Güçlüdür</h2>
+            <h2>Günlük Sağlık Özeti Tek Ekranda</h2>
             <p class="lead">
-              Uygulama açılışında sizi günlük motivasyon kartı karşılar. Üstteki özet kutularından günlük öğün (0/4), egzersiz dakikası (0/90) ve rutin durumunuzu tek bakışta takip edersiniz.
+              <strong>FitLab</strong>; günlük kalori dengesi (1.480 / 2.000 kcal), canlı adım sayar (8.420 / 10.000), su tüketimi, egzersiz süresi ve AI araçlarını tek ve ferah bir ana ekranda birleştirir.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Günlük İlerleme Halkaları:</strong> Genel, Su ve Adım yüzdelerini canlı dairesel grafiklerle gösterir.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Günün Motivasyonu:</strong> Her güne özel ilham mesajları ve tarih bilgisini sunar.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Tek Bakışta Özet:</strong> Öğün, spor dakikası ve tamamlanan rutin sayısını anlık günceller.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Canlı İlerleme Kartı:</strong> Günlük kalori yayı, adım yüzdesi, su, spor ve rutin özeti.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Hızlı AI Kısayolları:</strong> Ana sayfadan tek dokunuşla Fotoğrafla Kalori ve AI Antrenman Koçu.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Günlük Motivasyon:</strong> Her güne özel değişen motive edici mesajlar ve hedef yüzdesi.</span></li>
             </ul>
           </div>
 
-          <!-- Canlı İlerleme Widget Animasyonu -->
           <div class="anim-widget overview-widget">
             <div class="ring-row">
-              <div class="mini-ring" data-ring="88" style="--ring-color:#6366f1;">
-                <svg viewBox="0 0 80 80">
-                  <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
-                  <circle class="ring-fg" cx="40" cy="40" r="34"></circle>
-                </svg>
-                <span class="ring-val"><strong class="count-num" data-target="88">0</strong>%</span>
-                <small>Genel</small>
-              </div>
-              <div class="mini-ring" data-ring="85" style="--ring-color:#0891b2;">
+              <div class="mini-ring" data-ring="85" style="--ring-color:#17a464;">
                 <svg viewBox="0 0 80 80">
                   <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
                   <circle class="ring-fg" cx="40" cy="40" r="34"></circle>
                 </svg>
                 <span class="ring-val"><strong class="count-num" data-target="85">0</strong>%</span>
-                <small>Su</small>
+                <small>Hedef</small>
               </div>
-              <div class="mini-ring" data-ring="100" style="--ring-color:#f97316;">
+              <div class="mini-ring" data-ring="84" style="--ring-color:#f97316;">
+                <svg viewBox="0 0 80 80">
+                  <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
+                  <circle class="ring-fg" cx="40" cy="40" r="34"></circle>
+                </svg>
+                <span class="ring-val"><strong class="count-num" data-target="84">0</strong>%</span>
+                <small>Adım</small>
+              </div>
+              <div class="mini-ring" data-ring="100" style="--ring-color:#0891b2;">
                 <svg viewBox="0 0 80 80">
                   <circle class="ring-bg" cx="40" cy="40" r="34"></circle>
                   <circle class="ring-fg" cx="40" cy="40" r="34"></circle>
                 </svg>
                 <span class="ring-val"><strong class="count-num" data-target="100">0</strong>%</span>
-                <small>Adım</small>
+                <small>Su</small>
               </div>
             </div>
             <div class="step-meter">
               <div class="step-meter-top">
-                <span><i class="fas fa-walking"></i> Canlı Adım Sayacı</span>
-                <strong><span class="count-num" data-target="10000">0</span> adım</strong>
+                <span><i class="fas fa-walking"></i> Bugünkü Adım Sayacı</span>
+                <strong><span class="count-num" data-target="8420">0</span> / 10.000 adım</strong>
               </div>
-              <div class="meter-track"><div class="meter-fill" data-width="100" style="background:linear-gradient(90deg,#f97316,#fbbf24);"></div></div>
+              <div class="meter-track"><div class="meter-fill" data-width="84" style="background:linear-gradient(90deg,#17a464,#22c55e);"></div></div>
             </div>
           </div>
 
           <div class="screen-tabs" data-target="overviewPhone" data-copy="overviewCopy">
-            <button type="button" class="tab-btn active" data-key="overview-home" data-img="assets/ana-sayfa.png" data-caption="Günün Motivasyonu ve Günlük İlerleme">Ana Sayfa</button>
-            <button type="button" class="tab-btn" data-key="overview-step" data-img="assets/adim-ai.png" data-caption="Canlı Adım Sayacı ve Yapay Zeka Koçu Bannerı">Adım &amp; AI</button>
-            <button type="button" class="tab-btn" data-key="overview-login" data-img="assets/giris.png" data-caption="E-posta ve Şifre ile Güvenli Giriş Ekranı">Giriş Ekranı</button>
+            <button type="button" class="tab-btn active" data-key="overview-home" data-img="assets/fitlab-anasayfa.png" data-caption="Günlük Sağlık Özeti, Kalori Dengesi & AI Kısayolları">Ana Sayfa</button>
+            <button type="button" class="tab-btn" data-key="overview-login" data-img="assets/fitlab-giris.png" data-caption="Tek Dokunuşla Google ile Giriş & E-posta Senkronizasyonu">Google ile Giriş</button>
           </div>
         </div>
 
         <div class="device-col reveal-scale">
-          <div class="phone-frame theme-indigo" id="overviewPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport">
-              <img src="assets/ana-sayfa.png" alt="Sağlıklı Yaşam Koçu Ana Sayfa" class="active-screen" />
+          <div class="poster-frame" id="overviewPhone">
+            <div class="poster-viewport">
+              <img src="assets/fitlab-anasayfa.png" alt="FitLab Ana Sayfa" />
             </div>
-            <div class="phone-caption">Günün Motivasyonu ve Günlük İlerleme</div>
+            <div class="phone-caption">Günlük Sağlık Özeti, Kalori Dengesi &amp; AI Kısayolları</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EXERCISE / SPOR -->
+    <!-- BÖLÜM 2: FOTOĞRAFTAN KALORİ ANALİZİ & BESLENME -->
+    <section class="section section-nutrition" id="nutrition">
+      <div class="floating-particles" aria-hidden="true">
+        <i class="fas fa-camera p-item p1"></i>
+        <i class="fas fa-utensils p-item p2"></i>
+        <i class="fas fa-drumstick-bite p-item p3"></i>
+        <i class="fas fa-apple-alt p-item p4"></i>
+      </div>
+      <div class="container split-grid reverse">
+        <div class="device-col reveal-scale">
+          <div class="poster-frame" id="nutritionPhone">
+            <div class="poster-viewport">
+              <img src="assets/fitlab-kalori-foto.png" alt="FitLab Fotoğrafla Kalori Analizi" />
+            </div>
+            <div class="phone-caption">AI Vision: Fotoğraf Çek, Kalori ve Makroları Saniyede Öğren</div>
+          </div>
+        </div>
+
+        <div class="copy-col reveal-up">
+          <div class="eyebrow eyebrow-orange">
+            <i class="fas fa-camera"></i> Akıllı Kalori Tarayıcı &amp; Tarif Defteri
+          </div>
+          <div class="dynamic-copy" id="nutritionCopy">
+            <h2>Fotoğraf Çek, Kaloriyi ve Makroları Anında Öğren</h2>
+            <p class="lead">
+              Tabağınızın fotoğrafını çekin veya seçin; <strong>AI Vision</strong> yemeği tanısın, porsiyon puanını, kalorisini (520 kcal), protein, karbonhidrat, yağ ve lif değerlerini hesaplayıp tek tıkla öğüne eklesin.
+            </p>
+            <ul class="feature-points">
+              <li><i class="fas fa-check-circle"></i> <span><strong>AI Vision Yemek Tanıma:</strong> Örn. Izgara Tavuk &amp; Kinoa — 42g Protein, 44g Karb, 14g Yağ, 7g Lif.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Koç Puanı &amp; Özet:</strong> Öğününüzün hedefinize uygunluğunu 10 üzerinden puanlar.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Tek Tıkla Ekleme:</strong> Hesaplanan kaloriyi anında bugünkü öğle/akşam öğününe ekler.</span></li>
+            </ul>
+          </div>
+
+          <div class="anim-widget nutrition-widget">
+            <div class="kcal-counter-row">
+              <div>
+                <small>Günlük Beslenme Özeti (3/4 Öğün)</small>
+                <div class="big-kcal"><span class="count-num" data-target="1560">0</span> <small>/ 2.000 kcal</small></div>
+              </div>
+              <span class="macro-tag"><i class="fas fa-seedling"></i> Dengeli</span>
+            </div>
+            <div class="macro-grid">
+              <div class="macro-card">
+                <div class="macro-head"><span><i class="fas fa-heart"></i> Protein</span><strong><span class="count-num" data-target="105">0</span>g</strong></div>
+                <div class="meter-track"><div class="meter-fill" data-width="88" style="background:linear-gradient(90deg,#ef4444,#f97316);"></div></div>
+              </div>
+              <div class="macro-card">
+                <div class="macro-head"><span><i class="fas fa-leaf"></i> Karbonhidrat</span><strong><span class="count-num" data-target="160">0</span>g</strong></div>
+                <div class="meter-track"><div class="meter-fill" data-width="76" style="background:linear-gradient(90deg,#f59e0b,#eab308);"></div></div>
+              </div>
+              <div class="macro-card">
+                <div class="macro-head"><span><i class="fas fa-tint"></i> Sağlıklı Yağ</span><strong><span class="count-num" data-target="48">0</span>g</strong></div>
+                <div class="meter-track"><div class="meter-fill" data-width="64" style="background:linear-gradient(90deg,#16a34a,#22c55e);"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-tabs" data-target="nutritionPhone" data-copy="nutritionCopy">
+            <button type="button" class="tab-btn active" data-key="nutrition-photo" data-img="assets/fitlab-kalori-foto.png" data-caption="AI Vision: Fotoğraf Çek, Kalori ve Makroları Saniyede Öğren">Fotoğrafla Kalori</button>
+            <button type="button" class="tab-btn" data-key="nutrition-recipes" data-img="assets/fitlab-beslenme.png" data-caption="Öğün Takibi, + Tarif Ekle ve Sağlıklı Menü Planları">Beslenme &amp; Tarifler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: EGZERSİZ PLANLAYICI & PREMIUM -->
     <section class="section section-exercise" id="exercise">
       <div class="floating-particles" aria-hidden="true">
         <i class="fas fa-dumbbell p-item p1"></i>
@@ -187,34 +247,23 @@
         <i class="fas fa-fire p-item p3"></i>
         <i class="fas fa-stopwatch p-item p4"></i>
       </div>
-      <div class="container split-grid reverse">
-        <div class="device-col reveal-scale">
-          <div class="phone-frame theme-orange" id="exercisePhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport">
-              <img src="assets/egzersiz-ust.png" alt="Günün Egzersizi Ekranı" class="active-screen" />
-            </div>
-            <div class="phone-caption">Günün Egzersizi, Zamanlayıcı &amp; AI Antrenman Koçu</div>
-          </div>
-        </div>
-
+      <div class="container split-grid">
         <div class="copy-col reveal-up">
-          <div class="eyebrow eyebrow-orange">
-            <i class="fas fa-dumbbell"></i> Spor &amp; Antrenman Takibi
+          <div class="eyebrow eyebrow-blue">
+            <i class="fas fa-dumbbell"></i> Egzersiz, Zamanlayıcı &amp; FitLab Premium
           </div>
           <div class="dynamic-copy" id="exerciseCopy">
-            <h2>Her Dakika Seni Güçlendirir</h2>
+            <h2>Antrenmanını Planla, Serini Koru</h2>
             <p class="lead">
-              Günlük <strong>90 dakika</strong> hareket hedefinizi dakika ve kalori kartlarıyla takip edin. Yerleşik zamanlayıcı, özel egzersiz ekleme ve AI Antrenman Koçu bu ekranda elinizin altındadır.
+              Günlük <strong>60 dk</strong> egzersiz hedefinizi canlı zamanlayıcı (Başlat / Bitir) ile takip edin, yakılan kaloriyi görün ve <strong>FitLab Premium</strong> ile sınırsız AI Koç &amp; Yemek Tarama deneyimine geçin.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Zamanlayıcı (Timer):</strong> Antrenman sürenizi anlık başlatıp durdurun ve hedefe ekleyin.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Özel Egzersiz &amp; Listelerim:</strong> Kendi antrenman listelerinizi oluşturup paylaşın.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>AI Antrenman Koçu:</strong> Hedef ve ekipmanınıza uygun özel programı tek dokunuşla açın.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Canlı Egzersiz Özeti:</strong> Tamamlanan hareket (4/6), süre (45 dk) ve yakılan kalori (~225 kcal).</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Yerleşik Zamanlayıcı:</strong> Ağırlık, yürüyüş ve kardiyo setlerinde tek dokunuşla kronometre.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>FitLab Premium (PRO):</strong> Reklamsız deneyim, sınırsız AI Koç ve sınırsız Yemek Tarama.</span></li>
             </ul>
           </div>
 
-          <!-- Spor Nabız & Antrenman Animasyonu -->
           <div class="anim-widget sport-widget">
             <div class="ecg-row">
               <span class="pulse-badge"><i class="fas fa-heartbeat"></i> Aktif Nabız &amp; Tempo</span>
@@ -225,158 +274,85 @@
             <div class="sport-bars">
               <div class="sport-bar-item">
                 <span><i class="fas fa-walking"></i> Hızlı Yürüyüş · 30 dk</span>
-                <strong>150 kcal</strong>
-                <div class="meter-track"><div class="meter-fill" data-width="70" style="background:#16a34a;"></div></div>
+                <strong>~150 kcal</strong>
+                <div class="meter-track"><div class="meter-fill" data-width="75" style="background:#16a34a;"></div></div>
               </div>
               <div class="sport-bar-item">
-                <span><i class="fas fa-running"></i> Koşu · 20 dk</span>
-                <strong>200 kcal</strong>
-                <div class="meter-track"><div class="meter-fill" data-width="85" style="background:#0284c7;"></div></div>
-              </div>
-              <div class="sport-bar-item">
-                <span><i class="fas fa-dumbbell"></i> Ağırlık · 45 dk</span>
-                <strong>300 kcal</strong>
-                <div class="meter-track"><div class="meter-fill" data-width="95" style="background:#ea580c;"></div></div>
+                <span><i class="fas fa-dumbbell"></i> Ağırlık Antrenmanı · 45 dk</span>
+                <strong>~300 kcal</strong>
+                <div class="meter-track"><div class="meter-fill" data-width="92" style="background:#2563eb;"></div></div>
               </div>
             </div>
           </div>
 
           <div class="screen-tabs" data-target="exercisePhone" data-copy="exerciseCopy">
-            <button type="button" class="tab-btn active" data-key="exercise-summary" data-img="assets/egzersiz-ust.png" data-caption="Günün Egzersizi, Zamanlayıcı & AI Antrenman Koçu">Egzersiz Özeti</button>
-            <button type="button" class="tab-btn" data-key="exercise-all" data-img="assets/tum-egzersizler.png" data-caption="Yürüyüş, Koşu, Ağırlık ve Yoga Kartları">Tüm Egzersizler</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NUTRITION / BESLENME & PROTEIN -->
-    <section class="section section-nutrition" id="nutrition">
-      <div class="floating-particles" aria-hidden="true">
-        <i class="fas fa-apple-alt p-item p1"></i>
-        <i class="fas fa-utensils p-item p2"></i>
-        <i class="fas fa-drumstick-bite p-item p3"></i>
-        <i class="fas fa-carrot p-item p4"></i>
-      </div>
-      <div class="container split-grid">
-        <div class="copy-col reveal-up">
-          <div class="eyebrow eyebrow-green">
-            <i class="fas fa-utensils"></i> Beslenme, Protein &amp; Kalori
-          </div>
-          <div class="dynamic-copy" id="nutritionCopy">
-            <h2>Bedenini Doğal Yakıtla Besle</h2>
-            <p class="lead">
-              Günlük <strong>2000 kcal</strong> hedefinizi ve Protein, Karbonhidrat, Yağ dağılımınızı anlık izleyin. Günün Beslenmesi skoruyla sağlıklı beslenme alışkanlığınızı ölçün.
-            </p>
-            <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Makro Dengesi:</strong> Protein, karbonhidrat ve yağ gramajları öğün ekledikçe otomatik güncellenir.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Kalori İlerleme Çubuğu:</strong> Günlük hedefinize kaç kcal kaldığını net olarak gösterir.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Beslenme Skoru:</strong> Öğün tamamlama oranınıza göre anlık skor hesaplar.</span></li>
-            </ul>
-          </div>
-
-          <!-- Protein & Besin Değerleri Animasyonu -->
-          <div class="anim-widget nutrition-widget">
-            <div class="kcal-counter-row">
-              <div>
-                <small>Günlük Kalori Hedefi</small>
-                <div class="big-kcal"><span class="count-num" data-target="2000">0</span> <small>kcal</small></div>
-              </div>
-              <span class="macro-tag"><i class="fas fa-seedling"></i> Dengeli Makro</span>
-            </div>
-            <div class="macro-grid">
-              <div class="macro-card">
-                <div class="macro-head"><span><i class="fas fa-heart"></i> Protein</span><strong><span class="count-num" data-target="95">0</span>g</strong></div>
-                <div class="meter-track"><div class="meter-fill" data-width="88" style="background:linear-gradient(90deg,#ef4444,#f97316);"></div></div>
-              </div>
-              <div class="macro-card">
-                <div class="macro-head"><span><i class="fas fa-leaf"></i> Karbonhidrat</span><strong><span class="count-num" data-target="120">0</span>g</strong></div>
-                <div class="meter-track"><div class="meter-fill" data-width="75" style="background:linear-gradient(90deg,#f59e0b,#eab308);"></div></div>
-              </div>
-              <div class="macro-card">
-                <div class="macro-head"><span><i class="fas fa-tint"></i> Sağlıklı Yağ</span><strong><span class="count-num" data-target="45">0</span>g</strong></div>
-                <div class="meter-track"><div class="meter-fill" data-width="62" style="background:linear-gradient(90deg,#16a34a,#22c55e);"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="screen-tabs wrap" data-target="nutritionPhone" data-copy="nutritionCopy">
-            <button type="button" class="tab-btn active" data-key="nutrition-overview" data-img="assets/beslenme-ust.png" data-caption="Günlük Kalori ve Protein/Karb/Yağ Takibi">Genel Beslenme</button>
-            <button type="button" class="tab-btn" data-key="nutrition-menus" data-img="assets/gunluk-menuler.png" data-caption="Zayıflama ve Kilo Alma Hedef Menüler">Hedef Menüler</button>
-            <button type="button" class="tab-btn" data-key="nutrition-actions" data-img="assets/hizli-aksiyonlar.png" data-caption="Menü Planlayıcı, Market Listesi ve Haftalık Rapor">Hızlı Aksiyonlar</button>
-            <button type="button" class="tab-btn" data-key="nutrition-meals" data-img="assets/gunluk-ogunler.png" data-caption="Kahvaltı, Öğle, Ara Öğün ve Akşam Yemeği">Günlük Öğünler</button>
-            <button type="button" class="tab-btn" data-key="nutrition-recipes" data-img="assets/populer-tarifler.png" data-caption="Popüler Fit Tarifler ve Haftalık Plan">Tarifler &amp; Plan</button>
+            <button type="button" class="tab-btn active" data-key="exercise-summary" data-img="assets/fitlab-egzersiz.png" data-caption="Günlük Egzersiz Özeti, Zamanlayıcı & FitLab Premium">Egzersiz &amp; PRO</button>
+            <button type="button" class="tab-btn" data-key="exercise-planner" data-img="assets/fitlab-planlayici.png" data-caption="Ağrı / Hassasiyet Seçimine Göre AI Antrenman Planlayıcı">AI Planlayıcı</button>
           </div>
         </div>
 
         <div class="device-col reveal-scale">
-          <div class="phone-frame theme-green" id="nutritionPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport">
-              <img src="assets/beslenme-ust.png" alt="Beslenme ve Kalori Ekranı" class="active-screen" />
+          <div class="poster-frame" id="exercisePhone">
+            <div class="poster-viewport">
+              <img src="assets/fitlab-egzersiz.png" alt="FitLab Egzersiz ve Premium" />
             </div>
-            <div class="phone-caption">Günlük Kalori ve Protein/Karb/Yağ Takibi</div>
+            <div class="phone-caption">Günlük Egzersiz Özeti, Zamanlayıcı &amp; FitLab Premium</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ROUTINE / SU İÇME & UYKU -->
+    <!-- BÖLÜM 4: GÜNLÜK RUTİN & SERİ -->
     <section class="section section-routine" id="routine">
       <div class="floating-particles" aria-hidden="true">
         <i class="fas fa-tint p-item p1"></i>
         <i class="fas fa-moon p-item p2"></i>
-        <i class="fas fa-star p-item p3"></i>
+        <i class="fas fa-fire p-item p3"></i>
         <i class="fas fa-check-circle p-item p4"></i>
       </div>
       <div class="container split-grid reverse">
         <div class="device-col reveal-scale">
-          <div class="phone-frame theme-teal" id="routinePhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport">
-              <img src="assets/rutin.png" alt="Günlük Rutinler Ekranı" class="active-screen" />
+          <div class="poster-frame" id="routinePhone">
+            <div class="poster-viewport">
+              <img src="assets/fitlab-rutin.png" alt="FitLab Günlük Rutin ve Seri" />
             </div>
-            <div class="phone-caption">Su İçme, Kaliteli Uyku ve Streak Rutin Takibi</div>
+            <div class="phone-caption">Su İçme, Kaliteli Uyku, Meditasyon ve 14 Günlük Seri</div>
           </div>
         </div>
 
         <div class="copy-col reveal-up">
-          <div class="eyebrow eyebrow-teal">
-            <i class="fas fa-tint"></i> Günlük Rutin, Su &amp; Uyku
+          <div class="eyebrow eyebrow-purple">
+            <i class="fas fa-fire"></i> Sağlıklı Alışkanlıklar &amp; Günlük Seri
           </div>
           <div class="dynamic-copy" id="routineCopy">
-            <h2>Günü Planla, Zihnini Rahatlat</h2>
+            <h2>Su, Uyku ve Meditasyonla Zinciri Kırma</h2>
             <p class="lead">
-              Günlük <strong>2000 ml su</strong> tüketimi ve <strong>en az 7 saat kaliteli uyku</strong> gibi temel sağlık alışkanlıklarını tek dokunuşla takip edin, isteğe bağlı akıllı bildirimlerle unutmayın.
+              Günlük <strong>2.000 ml su</strong>, en az <strong>7 saat kaliteli uyku</strong> ve zamanlayıcılı <strong>10 dk meditasyon</strong> rutinlerini tamamlayarak günlük skorunu (%83) ve <strong>14 Gün Seri</strong> zincirini koru.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Su İçme Takibi:</strong> Günlük 2000 ml hedefini adım adım tamamlayıp ilerlemeyi görün.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Kaliteli Uyku &amp; Skor:</strong> Düzenli uyku ve mental rutinlerle günlük skorunuzu yükseltin.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Streak Serisi:</strong> Üst üste tamamlanan günlerde seri puanı (Streak) kazanın.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>14 Günlük Seri (Streak):</strong> Üst üste tamamlanan her gün motivasyon zincirini uzatır.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Odaklanma Zamanlayıcısı:</strong> Meditasyon ve okuma rutinleri için yerleşik oynat/duraklat sayacı.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Su &amp; Uyku Takibi:</strong> Günlük hedefler tamamlandığında otomatik yeşil onay işareti.</span></li>
             </ul>
           </div>
 
-          <!-- Su Dalga & Uyku Gece Animasyonu -->
           <div class="anim-widget routine-widget">
             <div class="routine-duet">
-              <!-- Su Doluş Animasyonu -->
               <div class="water-card">
                 <div class="water-bottle">
                   <div class="water-fill" id="waterFill">
                     <div class="wave wave1"></div>
                     <div class="wave wave2"></div>
                   </div>
-                  <div class="water-bubbles">
-                    <span></span><span></span><span></span>
-                  </div>
+                  <div class="water-bubbles"><span></span><span></span><span></span></div>
                   <div class="water-label"><span class="count-num" data-target="2000">0</span> ml</div>
                 </div>
                 <div class="water-info">
                   <strong><i class="fas fa-tint"></i> Su İç Hedefi</strong>
-                  <span>Günlük 2.0 Litre · Aktif Hatırlatıcı</span>
+                  <span>2.000 / 2.000 ml Tamamlandı</span>
                 </div>
               </div>
 
-              <!-- Uyku Animasyonu -->
               <div class="sleep-card">
                 <div class="sleep-sky">
                   <i class="fas fa-moon moon-float"></i>
@@ -386,46 +362,45 @@
                 </div>
                 <div class="sleep-info">
                   <strong><i class="fas fa-bed"></i> Kaliteli Uyku</strong>
-                  <span>En az <b class="count-num" data-target="7">0</b> saat kesintisiz dinlenme</span>
+                  <span>En az <b class="count-num" data-target="7">0</b> saat + 14 Gün Seri</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="screen-tabs" data-target="routinePhone" data-copy="routineCopy">
-            <button type="button" class="tab-btn active" data-key="routine-water" data-img="assets/rutin.png" data-caption="Su İçme, Kaliteli Uyku ve Streak Rutin Takibi">Su &amp; Uyku Takibi</button>
-            <button type="button" class="tab-btn" data-key="routine-templates" data-img="assets/rutin.png" data-caption="Temel, Sağlık, Mental Kategorileri & 12 Hazır Şablon">Şablonlar &amp; Streak</button>
+            <button type="button" class="tab-btn active" data-key="routine-streak" data-img="assets/fitlab-rutin.png" data-caption="Su İçme, Kaliteli Uyku, Meditasyon ve 14 Günlük Seri">Rutin &amp; Seri</button>
+            <button type="button" class="tab-btn" data-key="routine-home" data-img="assets/fitlab-anasayfa.png" data-caption="Ana Sayfa Üzerinden Hızlı Rutin ve Su (+250ml) Takibi">Ana Ekran Özeti</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- AI COACH & PROFILE -->
+    <!-- BÖLÜM 5: AKILLI HAFIZALI AI KOÇ & AĞRI DOSTU PLANLAYICI -->
     <section class="section section-ai" id="ai-coach">
       <div class="floating-particles" aria-hidden="true">
         <i class="fas fa-brain p-item p1"></i>
         <i class="fas fa-wand-magic-sparkles p-item p2"></i>
         <i class="fas fa-robot p-item p3"></i>
-        <i class="fas fa-chart-line p-item p4"></i>
+        <i class="fas fa-heart-pulse p-item p4"></i>
       </div>
       <div class="container split-grid">
         <div class="copy-col reveal-up">
           <div class="eyebrow eyebrow-purple">
-            <i class="fas fa-wand-magic-sparkles"></i> Google Gemini &amp; Firebase Altyapısı
+            <i class="fas fa-wand-magic-sparkles"></i> FitLab · Akıllı Hafızalı Kişisel AI Koçun
           </div>
           <div class="dynamic-copy" id="aiCopy">
-            <h2>Hafızalı Kişisel AI Antrenman Koçu</h2>
+            <h2>Ağrına, Öğünlerine ve Hedefine Özel AI Koç</h2>
             <p class="lead">
-              <strong>Koç Hafızası Aktif</strong> özelliği sayesinde önceki konuşmalarınızı ve hedeflerinizi hatırlar. Hazır hızlı sorulara dokunarak veya kendi sorunuzu yazarak anında öneri alabilirsiniz.
+              <strong>Akıllı Hafıza</strong> sayesinde profilini, bugünkü öğünlerini ve sakatlık/ağrı hassasiyetlerini (Diz/Bacak, Bel/Sırt, Omuz/Kol) bilen AI Koç; saniyeler içinde güvenli program ve beslenme yorumu üretir.
             </p>
             <ul class="feature-points">
-              <li><i class="fas fa-check-circle"></i> <span><strong>Sohbet Hafızası:</strong> "En son ne konuştuk?" gibi sorularda geçmiş konuşmayı hatırlar.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Hızlı Öneri Balonları:</strong> "Bugün ne yapabilirim?" gibi tek dokunuşluk pratik sorular sunar.</span></li>
-              <li><i class="fas fa-check-circle"></i> <span><strong>Kişiye Özel Yanıt:</strong> İsminize, hedeflerinize ve son antrenmanınıza göre yanıt üretir.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Ağrı Dostu Program:</strong> Örneğin "Dizim ağrıyor" dediğinizde dizleri zorlamayan üst vücut listesi hazırlar.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Canlı Beslenme Yorumu:</strong> Günlük aldığınız kaloriye (1.120 / 2.000 kcal) göre akşam öğünü önerir.</span></li>
+              <li><i class="fas fa-check-circle"></i> <span><strong>Listelerime Kaydet:</strong> Üretilen antrenman ve beslenme planlarını tek tıkla kaydedin.</span></li>
             </ul>
           </div>
 
-          <!-- AI Orbit & Canlı Mesaj Animasyonu -->
           <div class="anim-widget ai-widget">
             <div class="ai-core">
               <div class="ai-orbit orbit-1"></div>
@@ -434,110 +409,84 @@
             </div>
             <div class="ai-chat-sim">
               <div class="ai-bubble-header">
-                <span class="ai-dot"></span> Gemini Yapay Zeka Koçu · Canlı Öneri
+                <span class="ai-dot"></span> FitLab AI Koç · Akıllı Hafıza Aktif
               </div>
               <p class="ai-typed-line" id="aiTypedLine"></p>
             </div>
           </div>
 
           <div class="screen-tabs" data-target="aiPhone" data-copy="aiCopy">
-            <button type="button" class="tab-btn active" data-key="ai-chat" data-img="assets/ai-sohbet.png" data-caption="Koç Hafızası Aktif · Kişisel AI Antrenman Koçu Sohbeti">Koç ile Sohbet</button>
-            <button type="button" class="tab-btn" data-key="ai-plan" data-img="assets/ai-plan.png" data-caption="Hedef, Seviye, Ekipman ve Süreye Göre Özel Plan Oluştur">Özel Plan Oluştur</button>
-            <button type="button" class="tab-btn" data-key="ai-api" data-img="assets/ai-api-rehber.png" data-caption="4 Adımda Ücretsiz Gemini API & Anahtarsız Çevrimdışı Koç">Gemini API Rehberi</button>
-            <button type="button" class="tab-btn" data-key="ai-profile" data-img="assets/profil.png" data-caption="Kişisel Bilgiler, Fiziksel Özellikler ve Bugünkü İlerleme">Profil &amp; Hedefler</button>
+            <button type="button" class="tab-btn active" data-key="ai-chat" data-img="assets/fitlab-ai-koc.png" data-caption="Akıllı Hafızalı AI Antrenman & Beslenme Koçu Sohbeti">Koç ile Sohbet</button>
+            <button type="button" class="tab-btn" data-key="ai-planner" data-img="assets/fitlab-planlayici.png" data-caption="Ağrı / Hassasiyet Seçimli Kişisel Antrenman Planlayıcı">Ağrı Dostu Plan</button>
           </div>
         </div>
 
         <div class="device-col reveal-scale">
-          <div class="phone-frame theme-purple" id="aiPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport">
-              <img src="assets/ai-sohbet.png" alt="AI Antrenman Koçu ile Sohbet" class="active-screen" />
+          <div class="poster-frame" id="aiPhone">
+            <div class="poster-viewport">
+              <img src="assets/fitlab-ai-koc.png" alt="FitLab AI Koç Sohbeti" />
             </div>
-            <div class="phone-caption">Koç Hafızası Aktif · Kişisel AI Antrenman Koçu Sohbeti</div>
+            <div class="phone-caption">Akıllı Hafızalı AI Antrenman &amp; Beslenme Koçu Sohbeti</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ALL SCREENS GALLERY -->
+    <!-- BÖLÜM 6: GOOGLE PLAY VİTRİN GALERİSİ -->
     <section class="section section-gallery" id="gallery">
       <div class="container">
         <div class="gallery-head reveal-up">
-          <div class="eyebrow eyebrow-green"><i class="fas fa-images"></i> Tüm Uygulama Ekranları (15 Ekran)</div>
-          <h2>Arayüzü Yakından İnceleyin</h2>
-          <p class="lead">Herhangi bir ekrana tıklayarak büyük önizlemede detaylı inceleyebilirsiniz.</p>
+          <div class="eyebrow eyebrow-green"><i class="fas fa-images"></i> FitLab Google Play Görselleri</div>
+          <h2>Tüm Arayüz ve Özellik Vitrini</h2>
+          <p class="lead">Herhangi bir görsele tıklayarak tam boy inceleyebilirsiniz.</p>
+        </div>
+
+        <div class="feature-banner-wrap reveal-up">
+          <button type="button" class="feature-banner-btn" data-full="assets/fitlab-banner.png" data-title="FitLab · AI Fitness & Kalori Asistanı Özellik Grafiği">
+            <img src="assets/fitlab-banner.png" alt="FitLab Özellik Grafiği" />
+          </button>
         </div>
 
         <div class="screens-grid">
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/giris.png" data-title="Giriş Sayfası · Hesabınıza Giriş Yapın">
-            <img src="assets/giris.png" alt="Giriş Sayfası" loading="lazy" />
-            <span>Giriş Sayfası</span>
-          </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/ana-sayfa.png" data-title="Ana Sayfa · Motivasyon & İlerleme">
-            <img src="assets/ana-sayfa.png" alt="Ana Sayfa" loading="lazy" />
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-anasayfa.png" data-title="FitLab · Günlük Sağlık Özeti Tek Ekranda">
+            <img src="assets/fitlab-anasayfa.png" alt="Ana Sayfa" loading="lazy" />
             <span>Ana Sayfa</span>
           </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/adim-ai.png" data-title="Adım Sayacı & Yapay Zeka Koçu">
-            <img src="assets/adim-ai.png" alt="Adım ve AI Koçu" loading="lazy" />
-            <span>Adım &amp; AI</span>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-kalori-foto.png" data-title="FitLab · Fotoğraf Çek, Kaloriyi Öğren">
+            <img src="assets/fitlab-kalori-foto.png" alt="Fotoğrafla Kalori" loading="lazy" />
+            <span>Fotoğrafla Kalori</span>
           </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/egzersiz-ust.png" data-title="Günün Egzersizi & Zamanlayıcı">
-            <img src="assets/egzersiz-ust.png" alt="Egzersiz Özeti" loading="lazy" />
-            <span>Egzersiz</span>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-ai-koc.png" data-title="FitLab · Kişisel AI Antrenman & Beslenme Koçu">
+            <img src="assets/fitlab-ai-koc.png" alt="AI Koç" loading="lazy" />
+            <span>AI Koç</span>
           </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/tum-egzersizler.png" data-title="Tüm Egzersizler (Yürüyüş, Koşu, Ağırlık, Yoga)">
-            <img src="assets/tum-egzersizler.png" alt="Tüm Egzersizler" loading="lazy" />
-            <span>Antrenmanlar</span>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-beslenme.png" data-title="FitLab · Öğün Takibi ve Kendi Tariflerin">
+            <img src="assets/fitlab-beslenme.png" alt="Beslenme ve Tarifler" loading="lazy" />
+            <span>Beslenme &amp; Tarif</span>
           </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/beslenme-ust.png" data-title="Beslenme & Kalori / Makro Takibi">
-            <img src="assets/beslenme-ust.png" alt="Beslenme" loading="lazy" />
-            <span>Beslenme</span>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-egzersiz.png" data-title="FitLab · Antrenmanını Planla, Premium'a Geç">
+            <img src="assets/fitlab-egzersiz.png" alt="Egzersiz ve Premium" loading="lazy" />
+            <span>Egzersiz &amp; PRO</span>
           </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/gunluk-menuler.png" data-title="Hedef Odaklı Günlük Menüler">
-            <img src="assets/gunluk-menuler.png" alt="Hedef Menüler" loading="lazy" />
-            <span>Hedef Menüler</span>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-planlayici.png" data-title="FitLab · Ağrına ve Hedefine Özel Antrenman">
+            <img src="assets/fitlab-planlayici.png" alt="Antrenman Planlayıcı" loading="lazy" />
+            <span>AI Planlayıcı</span>
           </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/hizli-aksiyonlar.png" data-title="Menü Planlayıcı, Market Listesi & Rapor">
-            <img src="assets/hizli-aksiyonlar.png" alt="Hızlı Aksiyonlar" loading="lazy" />
-            <span>Planlayıcı</span>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-rutin.png" data-title="FitLab · Sağlıklı Alışkanlıklar ve 14 Gün Seri">
+            <img src="assets/fitlab-rutin.png" alt="Rutin ve Seri" loading="lazy" />
+            <span>Rutin &amp; Seri</span>
           </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/gunluk-ogunler.png" data-title="Günlük Öğün Kayıtları">
-            <img src="assets/gunluk-ogunler.png" alt="Günlük Öğünler" loading="lazy" />
-            <span>Öğünler</span>
-          </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/populer-tarifler.png" data-title="Popüler Fit Tarifler & Haftalık Plan">
-            <img src="assets/populer-tarifler.png" alt="Popüler Tarifler" loading="lazy" />
-            <span>Tarifler</span>
-          </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/rutin.png" data-title="Günlük Rutinler (Su İç & Kaliteli Uyku)">
-            <img src="assets/rutin.png" alt="Rutinler" loading="lazy" />
-            <span>Rutinler</span>
-          </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/ai-plan.png" data-title="AI Koçu · Özel Antrenman Planı Oluştur">
-            <img src="assets/ai-plan.png" alt="AI Özel Plan" loading="lazy" />
-            <span>AI Plan</span>
-          </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/ai-sohbet.png" data-title="AI Koçu · Hafızalı Sohbet Ekranı">
-            <img src="assets/ai-sohbet.png" alt="AI Koç Sohbeti" loading="lazy" />
-            <span>AI Sohbet</span>
-          </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/ai-api-rehber.png" data-title="Gemini API Kurulum Rehberi & Çevrimdışı Koç">
-            <img src="assets/ai-api-rehber.png" alt="Gemini API Kurulumu" loading="lazy" />
-            <span>API Rehberi</span>
-          </button>
-          <button type="button" class="screen-thumb reveal-up" data-full="assets/profil.png" data-title="Profil, Fiziksel Özellikler & İlerleme">
-            <img src="assets/profil.png" alt="Profil" loading="lazy" />
-            <span>Profil</span>
+          <button type="button" class="screen-thumb reveal-up" data-full="assets/fitlab-giris.png" data-title="FitLab · Tek Dokunuşla Google ile Giriş">
+            <img src="assets/fitlab-giris.png" alt="Giriş Sayfası" loading="lazy" />
+            <span>Giriş Sayfası</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="app-footer">
       <div class="container footer-inner">
-        <p><strong>Sağlıklı Yaşam Koçu</strong> · Muhammed Hattab Güneş</p>
+        <p><strong>FitLab</strong> · Muhammed Hattab Güneş</p>
         <div class="footer-links">
           <a href="../index.html#projects"><i class="fas fa-arrow-left"></i> Portföye Dön</a>
           <a href="index.html"><i class="fas fa-shield-alt"></i> Gizlilik Politikası</a>
@@ -557,6 +506,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261206_2"></script>
+  <script src="app.js?v=20261209"></script>
 </body>
 </html>

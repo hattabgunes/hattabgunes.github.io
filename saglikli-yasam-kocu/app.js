@@ -37,22 +37,20 @@ function animateCounters(container) {
     if (el.dataset.counted) return;
     el.dataset.counted = '1';
     const target = Number(el.dataset.target || 0);
-    const duration = 1200;
     const start = performance.now();
 
     function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const p = Math.min((now - start) / 1200, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
       const val = Math.round(target * eased);
       el.textContent = target >= 1000 ? val.toLocaleString('tr-TR') : String(val);
-      if (progress < 1) requestAnimationFrame(step);
+      if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   });
 }
 
 function activateSectionAnimations(sectionEl) {
-  // Halka grafikleri
   sectionEl.querySelectorAll('.mini-ring').forEach(ring => {
     const pct = Number(ring.dataset.ring || 0);
     const fg = ring.querySelector('.ring-fg');
@@ -60,19 +58,15 @@ function activateSectionAnimations(sectionEl) {
     if (fg) fg.style.strokeDashoffset = String(circ * (1 - pct / 100));
   });
 
-  // İlerleme çubukları
   sectionEl.querySelectorAll('.meter-fill').forEach(bar => {
     bar.style.width = (bar.dataset.width || 0) + '%';
   });
 
-  // Su şişesi animasyonu
   const waterFill = sectionEl.querySelector('#waterFill');
-  if (waterFill) waterFill.style.height = '82%';
+  if (waterFill) waterFill.style.height = '88%';
 
-  // Sayı sayaçları
   animateCounters(sectionEl);
 
-  // Yapay zeka yazma animasyonu
   if (sectionEl.id === 'ai-coach' && !aiTypingStarted) {
     aiTypingStarted = true;
     startAiTyping();
@@ -81,17 +75,13 @@ function activateSectionAnimations(sectionEl) {
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in-view');
-    }
+    if (entry.isIntersecting) entry.target.classList.add('in-view');
   });
 }, { threshold: 0.08 });
 
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      activateSectionAnimations(entry.target);
-    }
+    if (entry.isIntersecting) activateSectionAnimations(entry.target);
   });
 }, { threshold: 0.22 });
 
@@ -107,17 +97,15 @@ function triggerInitialReveals() {
 }
 
 // ============================================
-//  3. YAPAY ZEKA KOÇU CANLI YAZIM SİMÜLASYONU
+//  3. FITLAB AI KOÇU CANLI YAZIM SİMÜLASYONU
 // ============================================
 const aiMessages = [
-  'Bugün 95g protein ve 2000 ml su hedefine ulaşman için öğle öğününe ızgara tavuk + salata ekleyelim.',
-  '45 dk ağırlık antrenmanından sonra esneme rutini ve 7+ saat uyku toparlanmanı hızlandıracaktır!',
-  'Günlük 10.000 adım hedefine yaklaşmak için akşam 20 dakikalık tempolu yürüyüş öneriyorum.'
+  'Diz ağrını dikkate aldım: Dizlerini zorlamadan 30 Dk Üst Vücut & Core antrenmanı listene eklendi!',
+  'Fotoğrafla Kalori Analizi: Izgara Tavuk & Kinoa tabağı 520 kcal (42g Protein · Puan 9/10) olarak öğüne eklendi.',
+  'Bugün kahvaltı ve öğleni tamamladın (1.120 / 2.000 kcal). Akşam için ızgara balık ve bol yeşil salata harika olur!'
 ];
 let aiTypingStarted = false;
-let aiMsgIdx = 0;
-let aiCharIdx = 0;
-let aiDeleting = false;
+let aiMsgIdx = 0, aiCharIdx = 0, aiDeleting = false;
 const aiTypedEl = document.getElementById('aiTypedLine');
 
 function startAiTyping() {
@@ -131,7 +119,7 @@ function startAiTyping() {
       setTimeout(startAiTyping, 2200);
       return;
     }
-    setTimeout(startAiTyping, 28);
+    setTimeout(startAiTyping, 26);
   } else {
     aiTypedEl.textContent = current.slice(0, --aiCharIdx);
     if (aiCharIdx === 0) {
@@ -145,151 +133,97 @@ function startAiTyping() {
 }
 
 // ============================================
-//  4. TELEFON EKRAN SEKMELERİ & DİNAMİK ANLATIM
+//  4. DİNAMİK SEKME ANLATIMI & GÖRSEL GEÇİŞİ
 // ============================================
 const TAB_CONTENT = {
   'overview-home': {
-    title: 'İstikrar Mükemmellikten Güçlüdür',
-    desc: 'Uygulama açılışında sizi günlük motivasyon kartı karşılar. Üstteki özet kutularından günlük öğün (0/4), egzersiz dakikası (0/90) ve rutin durumunuzu tek bakışta takip edersiniz.',
+    title: 'Günlük Sağlık Özeti Tek Ekranda',
+    desc: 'FitLab; günlük kalori dengesi (1.480 / 2.000 kcal), canlı adım sayar (8.420 / 10.000), su tüketimi, egzersiz süresi ve AI araçlarını tek ve ferah bir ana ekranda birleştirir.',
     points: [
-      ['Günlük İlerleme Halkaları', 'Genel, Su ve Adım yüzdelerini canlı dairesel grafiklerle gösterir.'],
-      ['Günün Motivasyonu', 'Her güne özel ilham mesajları ve tarih bilgisini sunar.'],
-      ['Tek Bakışta Özet', 'Öğün, spor dakikası ve tamamlanan rutin sayısını anlık günceller.']
-    ]
-  },
-  'overview-step': {
-    title: 'Sensör Tabanlı Adım Sayacı & AI Kısayolu',
-    desc: 'Telefonun gerçek hareket sensörleriyle (Pedometer) adımlarınızı otomatik sayar; kat edilen mesafeyi (km) ve yakılan kaloriyi anlık hesaplar. Hemen altında Yapay Zeka Koçu kısayolu bulunur.',
-    points: [
-      ['Canlı Adım Takibi', '10.000 adım hedef çubuğu, Durdur/Başlat kontrolü ve hedef kutlaması.'],
-      ['Mesafe & Kalori', 'Adım sayınıza göre kat edilen kilometre ve yakılan kcal hesabı.'],
-      ['Yapay Zeka Koçu Butonu', 'Tek dokunuşla kişisel beslenme ve antrenman asistanını açar.']
+      ['Canlı İlerleme Kartı', 'Günlük kalori yayı, adım yüzdesi, su, spor ve rutin özeti.'],
+      ['Hızlı AI Kısayolları', 'Ana sayfadan tek dokunuşla Fotoğrafla Kalori ve AI Antrenman Koçu.'],
+      ['Günlük Motivasyon', 'Her güne özel değişen motive edici mesajlar ve hedef yüzdesi.']
     ]
   },
   'overview-login': {
-    title: 'Firebase Güvenli Giriş & Kalıcı Oturum',
-    desc: 'E-posta ve şifreyle güvenli giriş, şifremi unuttum desteği ve 30 günlük kalıcı oturum yönetimi sunar. Verileriniz Firebase Firestore üzerinde şifreli şekilde korunur.',
+    title: 'Tek Dokunuşla Google ile Güvenli Giriş',
+    desc: 'E-posta/şifre girişi veya tek dokunuşla Google hesabıyla hızlı başlangıç yapın; tüm adımlarınız, öğünleriniz ve hedefleriniz cihazlar arasında güvenle senkronize edilsin.',
     points: [
-      ['Çift Katmanlı Güvenlik', 'Firebase Auth ve yerel AsyncStorage senkronizasyonu ile oturum korunur.'],
-      ['Şifre Sıfırlama', 'E-posta doğrulamasıyla uygulama içinden veya web üzerinden hızlı sıfırlama.'],
-      ['Anında Açılış', 'Aktif oturumlarda tekrar şifre sormadan doğrudan panele geçer.']
+      ['Google ile Devam Et', 'Şifre hatırlama derdi olmadan tek dokunuşla hızlı oturum açma.'],
+      ['Şifremi Unuttum & Kayıt', 'Sade ve güvenli hesap oluşturma ve şifre yenileme akışı.'],
+      ['Kalıcı Senkronizasyon', 'Firebase altyapısıyla tüm verileriniz her cihazda güncel kalır.']
     ]
   },
-  'exercise-summary': {
-    title: 'Her Dakika Seni Güçlendirir',
-    desc: 'Günlük 90 dakika hareket hedefinizi dakika ve kalori kartlarıyla takip edin. Yerleşik zamanlayıcı, özel egzersiz ekleme ve AI Antrenman Koçu bu ekranda elinizin altındadır.',
+  'nutrition-photo': {
+    title: 'Fotoğraf Çek, Kaloriyi ve Makroları Anında Öğren',
+    desc: 'Tabağınızın fotoğrafını çekin veya seçin; AI Vision yemeği tanısın, porsiyon puanını, kalorisini (520 kcal), protein, karbonhidrat, yağ ve lif değerlerini hesaplayıp tek tıkla öğüne eklesin.',
     points: [
-      ['Zamanlayıcı (Timer)', 'Antrenman sürenizi anlık başlatıp durdurun ve hedefe ekleyin.'],
-      ['Özel Egzersiz & Listelerim', 'Kendi antrenman listelerinizi oluşturup arkadaşlarınızla paylaşın.'],
-      ['AI Antrenman Koçu', 'Hedef ve ekipmanınıza uygun özel programı tek dokunuşla açın.']
-    ]
-  },
-  'exercise-all': {
-    title: 'Hazır Antrenman Kartları & Zorluk Seviyeleri',
-    desc: 'Hızlı Yürüyüş, Koşu, Ağırlık ve Yoga gibi hazır egzersizler süre, tahmini kalori ve zorluk derecesiyle (Kolay / Orta / Zor) listelenir; tek dokunuşla tamamlanır.',
-    points: [
-      ['Net Süre & Kalori', 'Örneğin Hızlı Yürüyüş 30 dk (150 kcal), Ağırlık 45 dk (300 kcal).'],
-      ['Zorluk Etiketleri', 'Kolay, Orta ve Zor seviyelerine göre kolayca antrenman seçimi.'],
-      ['Anında Hedefe Ekleme', 'Tamamlandı butonuna basıldığında günlük dakika hedefinize otomatik işlenir.']
-    ]
-  },
-  'nutrition-overview': {
-    title: 'Bedenini Doğal Yakıtla Besle',
-    desc: 'Günlük 2000 kcal hedefinizi ve Protein, Karbonhidrat, Yağ dağılımınızı anlık izleyin. Günün Beslenmesi skoruyla sağlıklı beslenme alışkanlığınızı ölçün.',
-    points: [
-      ['Makro Dengesi', 'Protein, karbonhidrat ve yağ gramajları öğün ekledikçe otomatik güncellenir.'],
-      ['Kalori İlerleme Çubuğu', 'Günlük hedefinize kaç kcal kaldığını net olarak gösterir.'],
-      ['Beslenme Skoru', 'Öğün tamamlama oranınıza göre anlık skor hesaplar.']
-    ]
-  },
-  'nutrition-menus': {
-    title: 'Zayıflama ve Kilo Alma Menüleri',
-    desc: 'Kalori açığı (1200–1400 kcal) veya kalori fazlası (2500–2800 kcal) hedeflerine uygun, protein/karbonhidrat/yağ değerleri hesaplanmış alternatif günlük menüler sunar.',
-    points: [
-      ['Menüyü Değiştir', 'Zayıflama ve kilo alma için 3 farklı alternatif menü arasında tek tıkla geçiş.'],
-      ['Hazır Makro Özeti', 'Her menünün toplam protein, karb ve yağ miktarı kart altında listelenir.'],
-      ['Anında Yansıma', 'Seçilen menü doğrudan günlük öğün kartlarınıza otomatik uygulanır.']
-    ]
-  },
-  'nutrition-actions': {
-    title: 'Planlayıcı, Market Listesi & Haftalık Rapor',
-    desc: 'Haftalık menü planlayıcıdan otomatik alışveriş listesi çıkarabilir, haftalık beslenme analiz raporunu inceleyebilir ve kişisel listelerinizi paylaşabilirsiniz.',
-    points: [
-      ['Otomatik Market Listesi', 'Seçtiğiniz menülerin malzemelerini alışveriş listesine dönüştürür.'],
-      ['Haftalık Rapor', 'Hafta boyunca kalori ve makro düzeninizi grafiklerle analiz eder.'],
-      ['Paylaşılan Listeler', 'Kişisel beslenme listelerinizi kaydedip arkadaşlarınızla paylaşma desteği.']
-    ]
-  },
-  'nutrition-meals': {
-    title: '4 Öğünlük Akıllı Öğün Takibi',
-    desc: 'Kahvaltı (440 kcal), Öğle Yemeği (660 kcal), Ara Öğün (300 kcal) ve Akşam Yemeği (600 kcal) kartlarıyla her öğünü takip edip tek dokunuşla tamamlayın.',
-    points: [
-      ['Öğün Bazlı İlerleme', 'Her öğünün ayrı kalori hedef çubuğu ve içerik önerisi bulunur.'],
-      ['Tek Dokunuşla Tamamlama', 'Tamamla butonuna basıldığında günlük kalori ve skor güncellenir.'],
-      ['Öğün Hatırlatıcıları', 'İsteğe bağlı bildirimlerle öğün saatlerinizi kaçırmazsınız.']
+      ['AI Vision Yemek Tanıma', 'Örn. Izgara Tavuk & Kinoa — 42g Protein, 44g Karb, 14g Yağ, 7g Lif.'],
+      ['Koç Puanı & Özet', 'Öğününüzün hedefinize uygunluğunu 10 üzerinden puanlar ve yorumlar.'],
+      ['Tek Tıkla Ekleme', 'Hesaplanan kaloriyi anında bugünkü öğün toplamınıza ekler.']
     ]
   },
   'nutrition-recipes': {
-    title: 'Fit Tarifler ve Haftalık Menü Takvimi',
-    desc: 'Hazırlama süresi, kalori ve protein değeri belirtilmiş pratik fit tarifleri inceleyin; Pazartesi\'den itibaren haftalık öğün planınızı takip edin.',
+    title: 'Öğün Takibi ve Kendi Özel Tarif Defterin',
+    desc: 'Günlük kalori ve makro (Protein, Karb, Yağ) dengenizi izleyin; FitLab’in hazır fit tariflerini keşfedin veya "+ Tarif Ekle" ile kendi özel tariflerinizi kaydedin.',
     points: [
-      ['Protein Odaklı Tarifler', 'Protein Smoothie (5 dk · 25g protein), Izgara Tavuk (25 dk · 35g protein) ve fazlası.'],
-      ['Adım Adım Tarif Görünümü', 'Tarifi Gör butonuna basıldığında malzeme ve yapılış detayları açılır.'],
-      ['Haftalık Menü Planı', 'Gün gün kahvaltı, öğle ve akşam öğünlerini toplam kalorisiyle listeler.']
+      ['Dengeli Makro Takibi', 'Tamamlanan öğün oranı ve hedef yüzdesi anlık güncellenir.'],
+      ['Kendi Tarif Defterin', 'Yulaflı Pankek, Avokadolu Salata ve kendi özel tariflerini sakla.'],
+      ['Menü & Plan Sekmeleri', 'Bugün, Tarifler, Menü & Plan ve Öneriler arasında akıcı geçiş.']
     ]
   },
-  'routine-water': {
-    title: 'Günü Planla, Zihnini Rahatlat',
-    desc: 'Günlük 2000 ml su tüketimi ve en az 7 saat kaliteli uyku gibi temel sağlık alışkanlıklarını tek dokunuşla takip edin, akıllı hatırlatıcılarla düzeninizi koruyun.',
+  'exercise-summary': {
+    title: 'Antrenmanını Planla, Serini Koru',
+    desc: 'Günlük 60 dk egzersiz hedefinizi canlı zamanlayıcı (Başlat / Bitir) ile takip edin, yakılan kaloriyi görün ve FitLab Premium ile sınırsız AI Koç & Yemek Tarama deneyimine geçin.',
     points: [
-      ['Su İçme Takibi', 'Günlük 2000 ml hedefini adım adım tamamlayıp ilerlemeyi görün.'],
-      ['Kaliteli Uyku & Skor', 'Düzenli uyku ve mental rutinlerle günlük skorunuzu yükseltin.'],
-      ['Streak Serisi', 'Üst üste tamamlanan günlerde seri puanı (Streak) kazanın.']
+      ['Canlı Egzersiz Özeti', 'Tamamlanan hareket (4/6), süre (45 dk) ve yakılan kalori (~225 kcal).'],
+      ['Yerleşik Zamanlayıcı', 'Ağırlık, yürüyüş ve kardiyo setlerinde tek dokunuşla kronometre.'],
+      ['FitLab Premium (PRO)', 'Reklamsız deneyim, sınırsız AI Koç ve sınırsız Yemek Tarama.']
     ]
   },
-  'routine-templates': {
-    title: '12 Hazır Şablon, Zamanlayıcı & Özel Rutinler',
-    desc: 'Temel, Sağlık ve Mental kategorilerinde sabah, akşam, fitness, öğrenci veya çalışma rutinlerinden oluşan 12 hazır paket seçin ya da kendi rutininizi oluşturun.',
+  'exercise-planner': {
+    title: 'Ağrına ve Hedefine Özel Antrenman Planlayıcı',
+    desc: 'Hedef (Kilo Ver / Kas Kazan), ortam (Evde / Spor Salonu), süre ve varsa ağrı/hassasiyet bölgeni (Diz / Bacak, Bel / Sırt, Omuz / Kol) seç; yapay zeka güvenli programını saniyeler içinde çıkarsın.',
     points: [
-      ['12 Hazır Rutin Paketi', 'Sabah, Akşam, Detoks, Mental Sağlık, Kitap Okuma ve Odak rutinleri.'],
-      ['Rutin Zamanlayıcısı', 'Meditasyon ve 30 dk kitap okuma gibi rutinler için yerleşik sayaç.'],
-      ['Kalıcı Kayıt', 'Tüm özel rutinleriniz ve streak geçmişiniz güvenle saklanır.']
+      ['Ağrı Dostu Seçim', 'Diz veya bel hassasiyetine göre eklemleri koruyan güvenli egzersizler.'],
+      ['Anında Kişisel Liste', 'Set, tekrar ve tahmini yakılan kalori (~210 kcal) detaylarıyla plan üretir.'],
+      ['Listelerime Kaydet', 'Oluşturulan özel programı tek dokunuşla egzersiz listelerine kaydeder.']
+    ]
+  },
+  'routine-streak': {
+    title: 'Su, Uyku ve Meditasyonla Zinciri Kırma',
+    desc: 'Günlük 2.000 ml su, en az 7 saat kaliteli uyku ve zamanlayıcılı 10 dk meditasyon rutinlerini tamamlayarak günlük skorunu (%83) ve 14 Gün Seri zincirini koru.',
+    points: [
+      ['14 Günlük Seri (Streak)', 'Üst üste tamamlanan her gün motivasyon zincirini uzatır.'],
+      ['Odaklanma Zamanlayıcısı', 'Meditasyon ve okuma rutinleri için yerleşik oynat/duraklat sayacı.'],
+      ['Su & Uyku Takibi', 'Günlük hedefler tamamlandığında otomatik yeşil onay işareti.']
+    ]
+  },
+  'routine-home': {
+    title: 'Ana Sayfa Üzerinden Hızlı Rutin & Su Kontrolü',
+    desc: 'Rutinler sekmesine geçmeden bile ana ekrandaki özet kutucuklarından su (+250 ml), adım, egzersiz ve rutin ilerlemesini tek bakışta kontrol edebilirsiniz.',
+    points: [
+      ['Tek Dokunuşla Su Ekleme', '2.000 ml hedefine doğru her bardakta hızlı güncelleme.'],
+      ['Tüm Hedefler Senkron', 'Beslenme, spor ve rutin ilerlemeleri tek bir günlük puanda birleşir.'],
+      ['Yüksek Görsel Netlik', 'Temiz kart tasarımıyla hangi hedefe ne kadar kaldığı anında görülür.']
     ]
   },
   'ai-chat': {
-    title: 'Hafızalı Kişisel AI Antrenman Koçu',
-    desc: 'Koç Hafızası Aktif özelliği sayesinde önceki konuşmalarınızı ve hedeflerinizi hatırlar. Hazır hızlı sorulara dokunarak veya kendi sorunuzu yazarak anında öneri alabilirsiniz.',
+    title: 'Ağrına, Öğünlerine ve Hedefine Özel AI Koç',
+    desc: 'Akıllı Hafıza sayesinde profilini, bugünkü öğünlerini ve sakatlık/ağrı hassasiyetlerini bilen AI Koç; saniyeler içinde güvenli program ve beslenme yorumu üretir.',
     points: [
-      ['Sohbet Hafızası', '"En son ne konuştuk?" gibi sorularda geçmiş konuşmayı hatırlar.'],
-      ['Hızlı Öneri Balonları', '"Bugün ne yapabilirim?" gibi tek dokunuşluk pratik sorular sunar.'],
-      ['Kişiye Özel Yanıt', 'İsminize, hedeflerinize ve son antrenmanınıza göre yanıt üretir.']
+      ['Ağrı Dostu Program', '"Dizim ağrıyor" dediğinizde dizleri zorlamayan üst vücut listesi hazırlar.'],
+      ['Canlı Beslenme Yorumu', 'Günlük aldığınız kaloriye (1.120 / 2.000 kcal) göre akşam öğünü önerir.'],
+      ['Listelerime Kaydet', 'Üretilen antrenman ve beslenme planlarını tek tıkla kaydedin.']
     ]
   },
-  'ai-plan': {
-    title: '4 Adımda Kişiye Özel Antrenman Planı',
-    desc: 'Hedefinizi (Kilo Ver / Kas Kazanımı / Kondisyon / Esneklik), fitness seviyenizi, ekipman durumunuzu ve sürenizi seçerek size özel program oluşturun.',
+  'ai-planner': {
+    title: 'Tek Tıkla Özel Plan Oluştur & Listelere Kaydet',
+    desc: 'Hedef, süre, ekipman ve ağrı hassasiyeti filtreleriyle kişiselleştirilmiş 30 dakikalık antrenman planları oluşturun ve egzersiz veya beslenme listenize ekleyin.',
     points: [
-      ['Ekipmana Göre Uyarlama', 'Evde ekipmansız, dambıl/lastik veya spor salonuna özel program.'],
-      ['Seviye Kontrolü', 'Başlangıç, Orta ve İleri Düzey seçenekleriyle güvenli yoğunluk.'],
-      ['Esnek Süre Seçimi', '15, 30, 45 veya 60 dakikalık antrenman planları üretir.']
-    ]
-  },
-  'ai-api': {
-    title: 'Ücretsiz Google Gemini & Çevrimdışı Akıllı Koç',
-    desc: '4 adımlı rehberle kendi ücretsiz Google AI Studio anahtarınızı 1 dakikada bağlayabilir ya da hiçbir anahtar girmeden yerleşik çevrimdışı akıllı koçu kullanmaya devam edebilirsiniz.',
-    points: [
-      ['Anahtar Gizliliği', 'Girilen Gemini API anahtarı yalnızca kullanıcının kendi cihazında saklanır.'],
-      ['1 Dakikada Kurulum', 'Adım adım rehber ve doğrudan Google AI Studio bağlantısı içerir.'],
-      ['Anahtarsız Kullanım', 'API anahtarı olmadan da yerleşik çevrimdışı akıllı koç kesintisiz çalışır.']
-    ]
-  },
-  'ai-profile': {
-    title: 'Kişisel Profil, BMI ve Günlük Hedefler',
-    desc: 'Adım, su, spor ve kalori yüzdelerinizi bugünkü ilerleme panelinde görün; yaş, boy, kilo gibi fiziksel özelliklerinizi ve günlük hedeflerinizi istediğiniz an güncelleyin.',
-    points: [
-      ['4\'lü İlerleme Özeti', 'Adım, Su, Spor ve Kalori hedeflerinin anlık yüzdesel dağılımı.'],
-      ['Fiziksel Özellikler & BMI', 'Boy, kilo ve yaş bilgilerinize göre kişiselleştirilmiş hedef hesabı.'],
-      ['Hesap & Tercihler', 'Tema, bildirim izinleri ve güvenli kalıcı hesap yönetimi.']
+      ['Süre & Ortam Filtresi', 'Evde ekipmansız 30 dakikada tamamlanabilen güvenli setler.'],
+      ['Kalori Tahmini', 'Her oluşturulan programın tahmini kalori yakımını hesaplar.'],
+      ['Çift Sekmeli Yapı', 'Özel Plan Oluştur ve Koç ile Sohbet arasında anında geçiş.']
     ]
   }
 };
@@ -320,17 +254,17 @@ function updateCopyBlock(copyEl, data) {
       });
     }
     copyEl.classList.remove('is-switching');
-  }, 150);
+  }, 140);
 }
 
 document.querySelectorAll('.screen-tabs').forEach(group => {
   const targetId = group.dataset.target;
   const copyId   = group.dataset.copy;
-  const phone    = document.getElementById(targetId);
+  const frame    = document.getElementById(targetId);
   const copyEl   = copyId ? document.getElementById(copyId) : null;
-  if (!phone) return;
-  const img = phone.querySelector('.phone-viewport img');
-  const caption = phone.querySelector('.phone-caption');
+  if (!frame) return;
+  const img = frame.querySelector('.poster-viewport img');
+  const caption = frame.querySelector('.phone-caption');
 
   group.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -375,15 +309,14 @@ function closeLightbox() {
   lightbox.setAttribute('aria-hidden', 'true');
 }
 
-document.querySelectorAll('.screen-thumb').forEach(thumb => {
-  thumb.addEventListener('click', () => openLightbox(thumb.dataset.full, thumb.dataset.title));
+document.querySelectorAll('.screen-thumb, .feature-banner-btn').forEach(el => {
+  el.addEventListener('click', () => openLightbox(el.dataset.full, el.dataset.title));
 });
 
-document.querySelectorAll('.phone-frame .phone-viewport img').forEach(phoneImg => {
-  phoneImg.style.cursor = 'zoom-in';
-  phoneImg.addEventListener('click', () => {
-    const cap = phoneImg.closest('.phone-frame')?.querySelector('.phone-caption')?.textContent || '';
-    openLightbox(phoneImg.src, cap);
+document.querySelectorAll('.poster-frame .poster-viewport img').forEach(posterImg => {
+  posterImg.addEventListener('click', () => {
+    const cap = posterImg.closest('.poster-frame')?.querySelector('.phone-caption')?.textContent || '';
+    openLightbox(posterImg.src, cap);
   });
 });
 
@@ -404,7 +337,5 @@ window.addEventListener('scroll', () => {
   sections.forEach(sec => {
     if (window.scrollY >= sec.offsetTop - 160) current = sec.id;
   });
-  navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
 });
