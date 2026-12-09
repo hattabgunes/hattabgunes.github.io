@@ -1,5 +1,6 @@
 /**
- * Gercek zamanli Web Audio API alkis algilayici ve ses seviyesi analizoru.
+ * Gercek zamanli Web Audio API alkis algilayici (1, 2 veya 3 alkis) ve ses seviyesi analizoru.
+ * Pencere alt sekmeye alindiginda da calismaya devam etmesi icin setInterval kullanir.
  */
 export class ClapDetector {
   constructor({ onClap, onPendingClap, onLevel, onStatusChange } = {}) {
@@ -11,20 +12,21 @@ export class ClapDetector {
     this.audioContext = null;
     this.analyser = null;
     this.stream = null;
-    this.rafId = null;
+    this.timerId = null;
 
     this.timeData = null;
     this.freqData = null;
 
     // Ayarlar
-    this.sensitivity = 0.55; // 0.1 (cok hassas degil) - 1.0 (cok hassas)
-    this.mode = 'double';    // Varsayilan: 'double' (2 alkis ile ac/kapa)
+    this.sensitivity = 0.55; // 0.1 - 1.0
+    this.mode = 'double';    // 'single' | 'double' | 'triple'
 
     // Algilama durumu
     this.noiseFloor = 0.02;
     this.lastPeakTime = 0;
     this.lastTriggerTime = 0;
     this.pendingClapTime = 0;
+    this.clapStreak = 0;
     this.wasAboveThreshold = false;
     this.smoothedVoice = 0;
     this.speakingGuard = false;
@@ -32,6 +34,12 @@ export class ClapDetector {
 
   getStream() {
     return this.stream;
+  }
+
+  getRequiredCount() {
+    if (this.mode === 'triple') return 3;
+    if (this.mode === 'double') return 2;
+    return 1;
   }
 
   setSpeakingGuard(active) {
@@ -43,8 +51,14 @@ export class ClapDetector {
   }
 
   setMode(mode) {
-    this.mode = mode === 'double' ? 'double' : 'single';
+    if (mode === 'triple' || mode === 'double' || mode === 'single') {
+      this.mode = mode;
+    } else {
+      this.mode = 'double';
+    }
     this.pendingClapTime = 0;
+    this.clapStreak = 0;
+    this.onPendingClap(0, this.getRequiredCount());
   }
 
   async start() {
@@ -73,8 +87,11 @@ export class ClapDetector {
       this.timeData = new Float32Array(this.analyser.fftSize);
       this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
 
-      this.onStatusChange('listening', 'Mikrofon açık • 2 alkış bekleniyor');
-      this._loop();
+      const req = this.getRequiredCount();
+      this.onStatusChange('listening', `Mikrofon açık • Açmak için ${req} alkış bekleniyor`);
+
+      if (this.timerId) clearInterval(this.timerId);
+      this.timerId = setInterval(() => this._loop(), 28);
     } catch (err) {
       this.onStatusChange('error', `Mikrofon hatası: ${err.message}`);
       throw err;
@@ -82,9 +99,9 @@ export class ClapDetector {
   }
 
   stop() {
-    if (this.rafId) {
-      cancelAnimationFrame(this.rafId);
-      this.rafId = null;
+    if (this.timerId) {
+      clearInterval(this.timerId);
+      this.timerId = null;
     }
     if (this.stream) {
       this.stream.getTracks().forEach((t) => t.stop());
@@ -113,11 +130,11 @@ export class ClapDetector {
     }
     const rms = Math.sqrt(sumSq / this.timeData.length);
 
-    // Yumusatilmis ses seviyesi (3D animasyon tepkisi icin)
+    // Yumusatilmis ses seviyesi
     this.smoothedVoice = this.smoothedVoice * 0.78 + Math.min(1, rms * 8.5) * 0.22;
     this.onLevel(this.smoothedVoice, peak);
 
-    // Arka plan gurultusunu yavasca takip et (ani sicrama yoksa)
+    // Arka plan gurultusunu yavasca takip et
     if (peak < this.noiseFloor * 2.2) {
       this.noiseFloor = this.noiseFloor * 0.96 + rms * 0.04;
     }
@@ -134,8 +151,6 @@ export class ClapDetector {
     }
     const clapBandAvg = clapBandSum / Math.max(1, highBin - lowBin + 1) / 255;
 
-    // Hassasiyete gore dinamik esik (0.1 -> 0.48, 1.0 -> 0.12)
-    // Anka konusurken hoparlor sesini alkis sanmamak icin esik hafif yukseltilir
     const guardBoost = this.speakingGuard ? 0.18 : 0.0;
     const minPeakThreshold = 0.52 - this.sensitivity * 0.38 + guardBoost;
     const dynamicThreshold = Math.max(minPeakThreshold, this.noiseFloor * 3.4);
@@ -144,8 +159,7 @@ export class ClapDetector {
     const isImpulse = peak > dynamicThreshold && clapBandAvg > 0.14;
 
     if (isImpulse && !this.wasAboveThreshold) {
-      // Darbeler arasi minimum 120ms (tek alkis yankisini iki saymamak icin)
-      if (now - this.lastPeakTime > 120) {
+      if (now - this.lastPeakTime > 115) {
         this.lastPeakTime = now;
         this._handleClapCandidate(now, peak);
       }
@@ -153,40 +167,51 @@ export class ClapDetector {
 
     this.wasAboveThreshold = isImpulse;
 
-    // Cift alkis zaman asimi kontrolu
-    if (this.mode === 'double' && this.pendingClapTime > 0 && now - this.pendingClapTime > 800) {
+    // Coklu alkis zaman asimi kontrolu
+    if (this.clapStreak > 0 && now - this.pendingClapTime > 850) {
+      this.clapStreak = 0;
       this.pendingClapTime = 0;
-      this.onPendingClap(false);
+      this.onPendingClap(0, this.getRequiredCount());
     }
-
-    this.rafId = requestAnimationFrame(() => this._loop());
   }
 
   _handleClapCandidate(now, strength) {
-    // Tetikleme sonrasi 900ms soguma suresi
     if (now - this.lastTriggerTime < 900) return;
 
-    if (this.mode === 'single') {
+    const required = this.getRequiredCount();
+    if (required === 1) {
       this.lastTriggerTime = now;
+      this.clapStreak = 0;
       this.onClap({ count: 1, strength });
       return;
     }
 
-    // Double clap modu: 120ms - 780ms icinde ikinci alkis
-    if (this.pendingClapTime === 0) {
+    if (this.clapStreak === 0) {
+      this.clapStreak = 1;
       this.pendingClapTime = now;
-      this.onPendingClap(true);
-    } else {
-      const delta = now - this.pendingClapTime;
-      if (delta >= 120 && delta <= 780) {
+      this.onPendingClap(1, required);
+      return;
+    }
+
+    const delta = now - this.pendingClapTime;
+    if (delta >= 110 && delta <= 820) {
+      this.clapStreak += 1;
+      this.pendingClapTime = now;
+
+      if (this.clapStreak >= required) {
+        this.clapStreak = 0;
         this.pendingClapTime = 0;
         this.lastTriggerTime = now;
-        this.onPendingClap(false);
-        this.onClap({ count: 2, strength });
+        this.onPendingClap(0, required);
+        this.onClap({ count: required, strength });
       } else {
-        this.pendingClapTime = now;
-        this.onPendingClap(true);
+        this.onPendingClap(this.clapStreak, required);
       }
+    } else {
+      // Zaman penceresi disindaysa yeni seri baslat
+      this.clapStreak = 1;
+      this.pendingClapTime = now;
+      this.onPendingClap(1, required);
     }
   }
 }

@@ -1111,3 +1111,24 @@ body.portal-locked {
   line-height: 1.55;
   color: #fef3c7;
 }
+
+
+.form-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.anka-btn.mini {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.82rem;
+  border-radius: 10px;
+}
+
+.anka-btn.mini.active-form {
+  background: rgba(14, 165, 233, 0.34);
+  border-color: #38bdf8;
+  color: #f0f9ff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
