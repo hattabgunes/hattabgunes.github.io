@@ -1,7 +1,5 @@
 import * as THREE from '../vendor/three.module.min.js';
-import { generateAnkaParticles } from './humanPointCloud.js';
-import { generateLionParticles } from './lionPointCloud.js';
-import { generateEagleParticles } from './eaglePointCloud.js';
+import { createAnkaHologram } from './hologramBuilder.js';
 import { TransformSoundEngine } from './transformSound.js';
 import { ClapDetector } from './clapDetector.js';
 
@@ -123,15 +121,14 @@ function triggerInitialReveals() {
 }
 
 // ============================================
-//  3. CANLI THREE.JS 3D SURETLER (İNSAN / ASLAN / KARTAL)
+//  3. CANLI THREE.JS 3D SURETLER (İNSAN / GÜNEŞ)
 // ============================================
 const canvasWrap = document.getElementById('ankaCanvasWrap');
 const demoToggleBtn = document.getElementById('demoToggleBtn');
 const micClapBtn = document.getElementById('micClapBtn');
 const demoClapModeBtn = document.getElementById('demoClapModeBtn');
 const formHumanBtn = document.getElementById('formHumanBtn');
-const formLionBtn = document.getElementById('formLionBtn');
-const formEagleBtn = document.getElementById('formEagleBtn');
+const formSunBtn = document.getElementById('formSunBtn');
 const demoStateBadge = document.getElementById('demoStateBadge');
 const demoStatusText = document.getElementById('demoStatusText');
 const demoMicDot = document.getElementById('demoMicDot');
@@ -141,20 +138,36 @@ const playAssembleSfxBtn = document.getElementById('playAssembleSfxBtn');
 const playDisperseSfxBtn = document.getElementById('playDisperseSfxBtn');
 
 let isActive = false;
-let activeForm = 'human'; // 'human' | 'lion' | 'eagle'
+let activeForm = 'human'; // 'human' | 'sun'
 let clapMode = 'double';  // 'double' | 'triple'
 let assembleCurrent = 0.0;
 let assembleTarget = 0.0;
-let lionCurrent = 0.0;
-let lionTarget = 0.0;
-let eagleCurrent = 0.0;
-let eagleTarget = 0.0;
+let sunCurrent = 0.0;
+let sunTarget = 0.0;
+let lastSunQuoteIdx = -1;
+
+const SUN_SPECIAL_QUOTES = [
+  'Güneş çekirdeği alevlendi. Işığım ve sıcaklığımla emrindeyim.',
+  'Karanlığı dağıtan yıldız enerjisi aktif. Anka Güneş modunda seni dinliyorum.',
+  'Güneş sureti uyandı. Evrenin ışığı gibi bilginin de kaynağındayım.',
+  'Altın plazma fırtınası ateşlendi. Bugün hangi fikri aydınlatıyoruz?',
+  'Ben Anka; dilediğinde mavi bir zihin, dilediğinde doğan bir güneş.',
+];
+
+function pickSunQuote() {
+  let i = Math.floor(Math.random() * SUN_SPECIAL_QUOTES.length);
+  if (SUN_SPECIAL_QUOTES.length > 1 && i === lastSunQuoteIdx) {
+    i = (i + 1) % SUN_SPECIAL_QUOTES.length;
+  }
+  lastSunQuoteIdx = i;
+  return SUN_SPECIAL_QUOTES[i];
+}
 let burstValue = 0.0;
 let pulseValue = 0.0;
 let voiceLevel = 0.0;
 let pointerX = 0;
 let pointerY = 0;
-let baseCamZ = 4.35;
+let baseCamZ = 4.15;
 let formBurstTimer = null;
 
 const transformSound = new TransformSoundEngine();
@@ -166,7 +179,7 @@ const camera = new THREE.PerspectiveCamera(
   0.1,
   100
 );
-camera.position.set(0, 0.14, 4.35);
+camera.position.set(0, 0.10, 4.15);
 
 const renderer = new THREE.WebGLRenderer({
   antialias: true,
@@ -178,197 +191,17 @@ renderer.setSize(Math.max(1, canvasWrap.clientWidth), Math.max(1, canvasWrap.cli
 renderer.setClearColor(0x000000, 0);
 canvasWrap.appendChild(renderer.domElement);
 
-const { targetPositions, scatterPositions, seeds } = generateAnkaParticles(10500);
-const { positions: lionPositions, seeds: lionSeeds } = generateLionParticles(10500);
-const { positions: eaglePositions, seeds: eagleSeeds } = generateEagleParticles(10500);
-
-const geometry = new THREE.BufferGeometry();
-geometry.setAttribute('position', new THREE.BufferAttribute(targetPositions, 3));
-geometry.setAttribute('aScatter', new THREE.BufferAttribute(scatterPositions, 3));
-geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
-geometry.setAttribute('aLion', new THREE.BufferAttribute(lionPositions, 3));
-geometry.setAttribute('aLionSeed', new THREE.BufferAttribute(lionSeeds, 4));
-geometry.setAttribute('aEagle', new THREE.BufferAttribute(eaglePositions, 3));
-geometry.setAttribute('aEagleSeed', new THREE.BufferAttribute(eagleSeeds, 4));
-
-const uniforms = {
-  uTime: { value: 0 },
-  uAssemble: { value: 0 },
-  uLion: { value: 0 },
-  uEagle: { value: 0 },
-  uBurst: { value: 0 },
-  uPulse: { value: 0 },
-  uVoice: { value: 0 },
-  uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
-};
-
-const vertexShader = /* glsl */ `
-  attribute vec3 aScatter;
-  attribute vec4 aSeed;
-  attribute vec3 aLion;
-  attribute vec4 aLionSeed;
-  attribute vec3 aEagle;
-  attribute vec4 aEagleSeed;
-
-  uniform float uTime;
-  uniform float uAssemble;
-  uniform float uLion;
-  uniform float uEagle;
-  uniform float uBurst;
-  uniform float uPulse;
-  uniform float uVoice;
-  uniform float uPixelRatio;
-
-  varying float vAlpha;
-  varying float vTone;
-  varying float vEnergy;
-  varying float vLionMix;
-  varying float vLionAccent;
-  varying float vEagleMix;
-  varying float vEagleAccent;
-
-  vec3 atomicFlow(vec3 p, float t, float phase) {
-    float wx = sin(p.y * 2.4 + t * 1.35 + phase) * cos(p.z * 1.9 - t * 0.9);
-    float wy = cos(p.x * 2.1 - t * 1.1 + phase * 0.7) * 0.65 + 0.35;
-    float wz = sin(p.x * 2.3 + p.y * 1.7 + t * 1.25 + phase);
-    return vec3(wx, wy, wz);
-  }
-
-  void main() {
-    float lionMix = clamp(uLion, 0.0, 1.0);
-    float eagleMix = clamp(uEagle, 0.0, 1.0);
-    float sumForm = max(1.0, lionMix + eagleMix);
-    lionMix /= sumForm;
-    eagleMix /= sumForm;
-    float humanMix = max(0.0, 1.0 - lionMix - eagleMix);
-
-    vLionMix = lionMix;
-    vEagleMix = eagleMix;
-
-    float phase = aSeed.x * humanMix + aLionSeed.x * lionMix + aEagleSeed.x * eagleMix;
-    float drift = aSeed.y * humanMix + aLionSeed.y * lionMix + aEagleSeed.y * eagleMix;
-    float sizeScale = aSeed.z * humanMix + aLionSeed.z * lionMix + aEagleSeed.z * eagleMix;
-    vTone = aSeed.w;
-    vLionAccent = aLionSeed.w;
-    vEagleAccent = aEagleSeed.w;
-
-    float sleepAngle = uTime * 0.22 + length(aScatter.xz) * 0.25;
-    float cs = cos(sleepAngle);
-    float sn = sin(sleepAngle);
-    vec3 rotatedScatter = vec3(
-      aScatter.x * cs - aScatter.z * sn,
-      aScatter.y + sin(uTime * 0.8 + phase) * 0.14,
-      aScatter.x * sn + aScatter.z * cs
-    );
-
-    vec3 target = position * humanMix + aLion * lionMix + aEagle * eagleMix;
-    float breathe = sin(uTime * 1.55) * 0.012;
-    target.y += breathe;
-    target.xz *= 1.0 + breathe * 0.35;
-
-    float wingSpan = clamp((abs(target.x) - 0.25) / 1.5, 0.0, 1.0);
-    target.y += eagleMix * sin(uTime * 2.2 - wingSpan * 1.8) * wingSpan * 0.11;
-
-    float flowWave = sin(uTime * 2.1 + phase + target.y * 2.4) * 0.5 + 0.5;
-    vec3 flowVec = atomicFlow(target, uTime, phase);
-
-    float maneWave = lionMix * vLionAccent * 0.025;
-    float detachAmp = mix(0.22, 0.11, max(lionMix, eagleMix));
-    float detachCycle = pow(sin(uTime * 0.85 + phase) * 0.5 + 0.5, 2.5) * drift;
-    vec3 activePos = target + flowVec * (0.012 + detachCycle * detachAmp + maneWave);
-
-    float voiceJitter = uVoice * (0.02 + drift * 0.06);
-    activePos += normalize(target + vec3(0.001)) * sin(uTime * 18.0 + phase) * voiceJitter;
-
-    float tMix = smoothstep(0.0, 1.0, uAssemble);
-    float swirlIntensity = sin(tMix * 3.14159265) * 0.65;
-    vec3 midSwirl = vec3(-rotatedScatter.z, rotatedScatter.y * 0.5, rotatedScatter.x) * swirlIntensity;
-    vec3 finalPos = mix(rotatedScatter, activePos, tMix) + midSwirl * 0.35;
-
-    float burstIntensity = sin(clamp(uBurst, 0.0, 1.0) * 3.14159265);
-    vec3 burstDir = normalize(rotatedScatter + vec3(0.0001));
-    finalPos = mix(finalPos, rotatedScatter * 1.28 + burstDir * 0.45, burstIntensity * 0.88);
-
-    float distFromCenter = length(finalPos);
-    float shockWave = exp(-pow(distFromCenter - (1.0 - uPulse) * 2.6, 2.0) * 5.0) * uPulse;
-    finalPos += normalize(finalPos + vec3(0.0001)) * shockWave * 0.22;
-
-    vec4 mvPosition = modelViewMatrix * vec4(finalPos, 1.0);
-    gl_Position = projectionMatrix * mvPosition;
-
-    float baseSize = mix(11.0, 16.5, tMix) * sizeScale;
-    baseSize += uVoice * 4.0 * sizeScale + shockWave * 8.0 + max(lionMix, eagleMix) * 1.6;
-    gl_PointSize = clamp(baseSize * uPixelRatio / max(0.8, -mvPosition.z), 1.4, 34.0);
-
-    float sleepFade = mix(0.45, 0.96, tMix);
-    vAlpha = sleepFade * (0.76 + 0.24 * flowWave) * (1.0 - min(0.45, detachCycle * 0.25));
-    vEnergy = clamp(tMix * 0.55 + uVoice * 0.6 + shockWave * 1.0 + burstIntensity * 0.7, 0.0, 1.5);
-  }
-`;
-
-const fragmentShader = /* glsl */ `
-  varying float vAlpha;
-  varying float vTone;
-  varying float vEnergy;
-  varying float vLionMix;
-  varying float vLionAccent;
-  varying float vEagleMix;
-  varying float vEagleAccent;
-
-  void main() {
-    vec2 uv = (gl_PointCoord - vec2(0.5)) * 2.0;
-    float r = length(uv);
-    if (r > 1.0) discard;
-
-    float nz = sqrt(max(0.0, 1.0 - r * r));
-    vec3 normal = normalize(vec3(uv.x, -uv.y, nz));
-    vec3 lightDir = normalize(vec3(-0.42, 0.55, 0.72));
-
-    float diff = max(0.28, dot(normal, lightDir));
-    float spec = pow(max(0.0, dot(reflect(-lightDir, normal), vec3(0.0, 0.0, 1.0))), 14.0);
-
-    vec3 cobaltBlue = vec3(0.09, 0.28, 0.92);
-    vec3 electricBlue = vec3(0.05, 0.56, 0.98);
-    vec3 cyanAccent = vec3(0.18, 0.86, 1.0);
-
-    vec3 baseColor = vTone < 0.45
-      ? mix(cobaltBlue, electricBlue, vTone / 0.45)
-      : mix(electricBlue, cyanAccent, (vTone - 0.45) / 0.55);
-
-    vec3 lionRoyalCyan = vec3(0.16, 0.78, 1.0);
-    vec3 lionAmberGold = vec3(0.98, 0.78, 0.28);
-    vec3 lionColor = mix(lionRoyalCyan, lionAmberGold, smoothstep(0.45, 1.0, vLionAccent) * 0.68);
-    baseColor = mix(baseColor, lionColor, vLionMix * 0.85);
-
-    vec3 eagleSkyBlue = vec3(0.08, 0.48, 0.96);
-    vec3 eagleIceWhite = vec3(0.84, 0.96, 1.0);
-    vec3 eagleColor = mix(eagleSkyBlue, eagleIceWhite, smoothstep(0.55, 1.0, vEagleAccent) * 0.82);
-    baseColor = mix(baseColor, eagleColor, vEagleMix * 0.88);
-
-    vec3 litColor = baseColor * (0.55 + diff * 0.75) + vec3(0.75, 0.95, 1.0) * spec * (0.55 + vEnergy * 0.35);
-    float edgeAlpha = smoothstep(1.0, 0.72, r);
-    gl_FragColor = vec4(litColor, edgeAlpha * vAlpha);
-  }
-`;
-
-const material = new THREE.ShaderMaterial({
-  uniforms,
-  vertexShader,
-  fragmentShader,
-  transparent: true,
-  depthWrite: false,
-  blending: THREE.NormalBlending,
+const { holoGroup, uniforms, update: updateHologram } = createAnkaHologram(THREE, {
+  pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
 });
-
-const particleSystem = new THREE.Points(geometry, material);
-scene.add(particleSystem);
+scene.add(holoGroup);
 
 function resizeThree() {
   const w = Math.max(1, canvasWrap.clientWidth);
   const h = Math.max(1, canvasWrap.clientHeight);
   const aspect = w / h;
   camera.aspect = aspect;
-  baseCamZ = aspect < 0.85 ? 4.35 * (0.85 / Math.max(0.55, aspect)) : 4.35;
+  baseCamZ = aspect < 0.88 ? 4.15 * (0.88 / Math.max(0.55, aspect)) : 4.15;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
 }
@@ -384,17 +217,14 @@ canvasWrap.addEventListener('pointermove', (e) => {
 
 function updateFormUI() {
   formHumanBtn.classList.toggle('active-form', activeForm === 'human');
-  formLionBtn.classList.toggle('active-form', activeForm === 'lion');
-  formEagleBtn.classList.toggle('active-form', activeForm === 'eagle');
+  formSunBtn.classList.toggle('sun-active', activeForm === 'sun');
 
   if (!isActive) {
     demoStateBadge.textContent = 'UYKU • ATOMİK AKIŞ';
-  } else if (activeForm === 'lion') {
-    demoStateBadge.textContent = 'AKTİF • ULTRA ASLAN';
-  } else if (activeForm === 'eagle') {
-    demoStateBadge.textContent = 'AKTİF • KARTAL';
+  } else if (activeForm === 'sun') {
+    demoStateBadge.textContent = 'AKTİF • GÜNEŞ';
   } else {
-    demoStateBadge.textContent = 'AKTİF • SURET';
+    demoStateBadge.textContent = 'AKTİF • İNSAN';
   }
   demoStateBadge.classList.toggle('active', isActive);
 }
@@ -414,10 +244,16 @@ function setDemoState(active, playSfx = true) {
     ? '"Anka kapanabilirsin" Simüle Et (Dağıt)'
     : `${req} Alkış Simüle Et (Sureti Topla)`;
 
-  if (micActive) {
+  if (active && activeForm === 'sun') {
+    demoStatusText.textContent = `☀️ "${pickSunQuote()}"`;
+  } else if (micActive) {
     demoStatusText.textContent = active
-      ? 'Anka aktif • "Anka ultra aslan", "Anka kartal" veya "Anka kapanabilirsin" de'
+      ? 'Anka aktif • "Anka güneş", "Anka insan ol" veya "Anka kapanabilirsin" de'
       : `Mikrofon açık • Açmak için ${req} alkış yap!`;
+  } else {
+    demoStatusText.textContent = active
+      ? 'İnsan sureti aktif • Güneş modunu da deneyebilirsin'
+      : 'Uyku modu • Atomlar 7 yapraklı girdapta akıyor';
   }
 
   ankaWindowFrame.classList.remove('clap-flash');
@@ -426,20 +262,17 @@ function setDemoState(active, playSfx = true) {
 }
 
 function triggerFormTransform(form) {
-  const nextForm = form === 'lion' ? 'lion' : form === 'eagle' ? 'eagle' : 'human';
+  const nextForm = form === 'sun' ? 'sun' : 'human';
   if (nextForm === activeForm && isActive) return;
 
   activeForm = nextForm;
   if (formBurstTimer) clearTimeout(formBurstTimer);
 
-  const nextLion = nextForm === 'lion' ? 1.0 : 0.0;
-  const nextEagle = nextForm === 'eagle' ? 1.0 : 0.0;
+  const nextSun = nextForm === 'sun' ? 1.0 : 0.0;
 
   if (!isActive) {
-    lionTarget = nextLion;
-    lionCurrent = nextLion;
-    eagleTarget = nextEagle;
-    eagleCurrent = nextEagle;
+    sunTarget = nextSun;
+    sunCurrent = nextSun;
     setDemoState(true, true);
     return;
   }
@@ -447,16 +280,23 @@ function triggerFormTransform(form) {
   burstValue = 1.0;
   transformSound.play('disperse');
   updateFormUI();
+  demoStatusText.textContent =
+    nextForm === 'sun'
+      ? 'Atomlar dağılıyor • Güneş çekirdeği ateşleniyor...'
+      : 'Atomlar dağılıyor • İnsan suretine dönülüyor...';
 
   formBurstTimer = setTimeout(() => {
-    lionTarget = nextLion;
-    eagleTarget = nextEagle;
+    sunTarget = nextSun;
     pulseValue = 1.0;
     transformSound.play('assemble');
+    demoStatusText.textContent =
+      nextForm === 'sun'
+        ? `☀️ "${pickSunQuote()}"`
+        : 'İnsan sureti aktif • Sade & dinamik 3D kafes';
     ankaWindowFrame.classList.remove('clap-flash');
     void ankaWindowFrame.offsetWidth;
     ankaWindowFrame.classList.add('clap-flash');
-  }, 380);
+  }, 360);
 }
 
 demoToggleBtn.addEventListener('click', () => {
@@ -464,8 +304,7 @@ demoToggleBtn.addEventListener('click', () => {
 });
 
 formHumanBtn.addEventListener('click', () => triggerFormTransform('human'));
-formLionBtn.addEventListener('click', () => triggerFormTransform('lion'));
-formEagleBtn.addEventListener('click', () => triggerFormTransform('eagle'));
+formSunBtn.addEventListener('click', () => triggerFormTransform('sun'));
 
 demoClapModeBtn.addEventListener('click', () => {
   clapMode = clapMode === 'double' ? 'triple' : 'double';
@@ -488,7 +327,7 @@ playDisperseSfxBtn.addEventListener('click', () => {
   transformSound.play('disperse');
 });
 
-// İsteğe bağlı tarayıcı mikrofonu ile 2/3 alkış (açma) + sesli komut (aslan/kartal/kapat) testi
+// İsteğe bağlı tarayıcı mikrofonu ile 2/3 alkış (açma) + sesli komut (güneş/insan/kapat) testi
 let clapDetector = null;
 let micActive = false;
 let speechRec = null;
@@ -508,11 +347,9 @@ function startWebSpeechSleepListener() {
           .toLocaleLowerCase('tr-TR')
           .replace(/\s+/g, ' ')
           .trim();
-        if (text.includes('anka ultra aslan') || text.includes('ultra aslan') || text.includes('aslan ol')) {
-          triggerFormTransform('lion');
-        } else if (text.includes('anka kartal') || text.includes('kartal ol')) {
-          triggerFormTransform('eagle');
-        } else if (text.includes('anka normale dön') || text.includes('insan suretine')) {
+        if (text.includes('anka güneş') || text.includes('anka gunes') || text.includes('güneş ol') || text.includes('gunes ol') || text.includes('güneş modu')) {
+          triggerFormTransform('sun');
+        } else if (text.includes('anka normale dön') || text.includes('insan suretine') || text.includes('insan ol')) {
           triggerFormTransform('human');
         } else if (
           text.includes('anka kapanabilirsin') ||
@@ -593,7 +430,7 @@ micClapBtn.addEventListener('click', async () => {
           demoMicDot.classList.add('listening');
           const req = clapMode === 'triple' ? 3 : 2;
           demoStatusText.textContent = isActive
-            ? 'Anka aktif • "Anka ultra aslan", "Anka kartal" veya "Anka kapanabilirsin" de'
+            ? 'Anka aktif • "Anka güneş", "Anka insan ol" veya "Anka kapanabilirsin" de'
             : `Mikrofon açık • Açmak için ${req} alkış yap!`;
         } else {
           demoMicDot.classList.remove('listening');
@@ -617,37 +454,34 @@ micClapBtn.addEventListener('click', async () => {
 const clock = new THREE.Clock();
 function animate() {
   requestAnimationFrame(animate);
-  const dt = Math.min(0.05, clock.getDelta());
+  const rawDt = clock.getDelta();
+  const dt = Math.min(0.08, rawDt);
   const elapsed = clock.getElapsedTime();
 
-  assembleCurrent += (assembleTarget - assembleCurrent) * Math.min(1, dt * 2.8);
-  lionCurrent += (lionTarget - lionCurrent) * Math.min(1, dt * 3.6);
-  eagleCurrent += (eagleTarget - eagleCurrent) * Math.min(1, dt * 3.6);
-  burstValue = Math.max(0, burstValue - dt * 1.35);
-  pulseValue = Math.max(0, pulseValue - dt * 1.45);
+  assembleCurrent += (assembleTarget - assembleCurrent) * Math.min(1, dt * 2.9);
+  sunCurrent += (sunTarget - sunCurrent) * Math.min(1, dt * 3.6);
+  burstValue = Math.max(0, burstValue - Math.min(0.25, rawDt) * 1.75);
+  pulseValue = Math.max(0, pulseValue - Math.min(0.25, rawDt) * 1.85);
 
-  const aspect = Math.max(0.55, camera.aspect || 1);
-  const eagleExtraZ = aspect < 1.3 ? 1.55 * (1.3 / aspect) : 0.75;
-  const targetCamZ = baseCamZ + eagleCurrent * eagleExtraZ;
-  camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 3.2);
+  camera.position.z += (baseCamZ - camera.position.z) * Math.min(1, dt * 3.2);
 
-  uniforms.uTime.value = elapsed;
-  uniforms.uAssemble.value = assembleCurrent;
-  uniforms.uLion.value = lionCurrent;
-  uniforms.uEagle.value = eagleCurrent;
-  uniforms.uBurst.value = burstValue;
-  uniforms.uPulse.value = pulseValue;
-  uniforms.uVoice.value = isActive ? voiceLevel : voiceLevel * 0.15;
+  updateHologram(elapsed, {
+    assemble: assembleCurrent,
+    sun: sunCurrent,
+    burst: burstValue,
+    pulse: pulseValue,
+    voice: isActive ? voiceLevel : voiceLevel * 0.15,
+  });
 
   const targetRotY = isActive
-    ? pointerX * 0.30 + Math.sin(elapsed * 0.55) * 0.08
-    : elapsed * 0.08;
+    ? pointerX * 0.28 + Math.sin(elapsed * 0.44) * 0.16
+    : Math.sin(elapsed * 0.35) * 0.18;
   const targetRotX = isActive
-    ? pointerY * 0.13
-    : Math.sin(elapsed * 0.3) * 0.06;
+    ? pointerY * 0.12 + Math.sin(elapsed * 0.65) * 0.04
+    : Math.sin(elapsed * 0.3) * 0.05;
 
-  particleSystem.rotation.y += (targetRotY - particleSystem.rotation.y) * Math.min(1, dt * 3.0);
-  particleSystem.rotation.x += (targetRotX - particleSystem.rotation.x) * Math.min(1, dt * 3.0);
+  holoGroup.rotation.y += (targetRotY - holoGroup.rotation.y) * Math.min(1, dt * 3.0);
+  holoGroup.rotation.x += (targetRotX - holoGroup.rotation.x) * Math.min(1, dt * 3.0);
 
   renderer.render(scene, camera);
 }
