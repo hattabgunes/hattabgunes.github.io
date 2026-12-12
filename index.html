@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio | Computer Engineer</title>
-  <link rel="stylesheet" href="style.css?v=20261206_4"/>
+  <link rel="stylesheet" href="style.css?v=20261212_1"/>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -159,6 +159,25 @@
         <span class="title-comment">// </span>Projeler
       </h2>
       <div class="projects-grid">
+
+        <div class="project-card featured halisaha-card">
+          <div class="project-badge halisaha-badge"><i class="fas fa-futbol"></i> 3D Multiplayer Oyun</div>
+          <div class="project-top">
+            <div class="project-icon halisaha-icon"><i class="fas fa-futbol"></i></div>
+            <div class="project-links">
+              <a href="https://github.com/hattabgunes/HaliSaha3D" target="_blank" rel="noopener noreferrer" title="GitHub Reposu"><i class="fab fa-github"></i></a>
+              <a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" title="HaliSaha 3D Vitrinini Aç"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3><a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" class="project-title-link">HaliSaha 3D — Pro Arena</a></h3>
+          <p>Godot 4 ile geliştirilen 3D stilize futbol oyunu. Kendi 3D karakterini oluşturup 14'lü (7v7) ve 10'lu (5v5) IP odalarında tek karakterle oyna ya da milli/lig takımlarıyla 11v11 maçlara çık; hedef tespitli pas kilidi, kayarak top kapma, 360° çalım, uçan kaleci ve prosedürel stadyum sesleri dahil.</p>
+          <div class="project-tags">
+            <span>Godot 4</span><span>GDScript</span><span>ENet IP Multiplayer</span><span>3D Low-Poly</span><span>Procedural Audio</span>
+          </div>
+          <a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" class="project-cta halisaha-cta">
+            <i class="fas fa-futbol"></i> Sahaya Gir · Proje Sitesini Aç <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
 
         <div class="project-card featured">
           <div class="project-badge"><i class="fas fa-lock"></i> Özel Repo</div>
@@ -342,6 +361,11 @@
     </button>
   </div>
 
-  <script src="script.js?v=20261206_4"></script>
+  <!-- BALL IMPACT TRANSITION OVERLAY (HALISAHA 3D) -->
+  <div class="ball-impact-overlay" id="ballImpactOverlay" aria-hidden="true">
+    <canvas id="ballImpactCanvas"></canvas>
+  </div>
+
+  <script src="script.js?v=20261212_1"></script>
 </body>
 </html>

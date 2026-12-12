@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaliSaha 3D — Pro Arena | Muhammed Hattab Güneş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- STADIUM AMBIENCE -->
+  <div class="stadium-glow glow-left"></div>
+  <div class="stadium-glow glow-right"></div>
+  <div class="pitch-grid-bg"></div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="../index.html#projects" class="back-pill">
+        <i class="fas fa-arrow-left"></i> Portföye Dön
+      </a>
+
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span class="brand-title">HALISAHA 3D</span>
+        <span class="brand-sub">PRO ARENA</span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#arena" class="nav-link">Canlı Saha</a>
+        <a href="#modes" class="nav-link">Modlar &amp; Odalar</a>
+        <a href="#studio" class="nav-link">3D Stüdyo</a>
+        <a href="#controls" class="nav-link">Kontroller</a>
+        <a href="https://github.com/hattabgunes/HaliSaha3D" target="_blank" rel="noopener noreferrer" class="btn-github">
+          <i class="fab fa-github"></i> GitHub Repo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + LIVE INTERACTIVE PITCH -->
+    <section class="hero-section" id="arena">
+      <div class="container">
+        <div class="hero-header">
+          <div class="eyebrow-row">
+            <span class="chip chip-emerald"><i class="fas fa-futbol"></i> Godot 4 · Stilize 3D</span>
+            <span class="chip chip-cyan"><i class="fas fa-network-wired"></i> ENet IP Multiplayer</span>
+            <span class="chip chip-gold"><i class="fas fa-users"></i> 14'lü (7v7) · 10'lu (5v5) · 11v11</span>
+          </div>
+          <h1 class="hero-title">
+            HALISAHA 3D <span class="title-accent">PRO ARENA</span>
+          </h1>
+          <p class="hero-lead">
+            Kendi 3D futbolcunu oluştur, <strong>14'lü (7v7)</strong> veya <strong>10'lu (5v5)</strong> IP odalarına katılıp sadece kendi karakterini kontrol et — ya da <strong>Türkiye, İngiltere, Brezilya</strong> ve lig takımlarıyla klasik <strong>11v11</strong> maçlara çık.
+          </p>
+        </div>
+
+        <!-- IN-GAME BROADCAST ARENA FRAME -->
+        <div class="arena-shell">
+          <!-- SCOREBOARD BAR (Matches MatchHUD.gd) -->
+          <div class="hud-top-bar">
+            <div class="scoreboard-pill">
+              <span class="team-swatch" style="background:#d6171f"></span>
+              <span class="team-code">TUR</span>
+              <span class="score-display" id="simScore">2 &nbsp;-&nbsp; 1</span>
+              <span class="team-code">ENG</span>
+              <span class="team-swatch" style="background:#f2f5fa"></span>
+              <span class="score-sep">|</span>
+              <span class="match-clock" id="simClock">02:45</span>
+            </div>
+            <div class="hud-mode-badge" id="simModeBadge">
+              ONLINE · 14'LÜ ODA (7v7 - HERKES 1 OYUNCU) · PRO 3. ŞAHIS
+            </div>
+          </div>
+
+          <!-- LIVE TOAST (Matches MatchHUD.gd event toast) -->
+          <div class="hud-toast" id="simToast">HEDEF PAS KİLİDİ AKTİF</div>
+
+          <!-- GOAL OVERLAY -->
+          <div class="goal-banner" id="simGoalBanner">
+            <div class="goal-big">GOOOOL!</div>
+            <div class="goal-sub" id="simGoalSub">Türkiye (#10 Kaptan)</div>
+          </div>
+
+          <!-- INTERACTIVE CANVAS -->
+          <div class="canvas-stage">
+            <canvas id="arenaCanvas" width="1120" height="540"></canvas>
+            <div class="stage-overlay-hint">
+              <i class="fas fa-mouse-pointer"></i> Sahada bir noktaya tıklayarak topa yön ver veya aşağıdaki oyun aksiyonlarını dene!
+            </div>
+          </div>
+
+          <!-- IN-GAME ACTION BAR -->
+          <div class="arena-controls-bar">
+            <div class="player-mini-card">
+              <div class="pmc-name">#10 Kaptan <span class="pmc-role">FWD</span></div>
+              <div class="pmc-bars">
+                <div class="pmc-bar-row">
+                  <span>Enerji</span>
+                  <div class="pmc-track"><div class="pmc-fill fill-stamina" id="simStamina" style="width:88%"></div></div>
+                </div>
+                <div class="pmc-bar-row">
+                  <span>Şut Gücü</span>
+                  <div class="pmc-track"><div class="pmc-fill fill-shot" id="simShotBar" style="width:0%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button type="button" class="sim-btn btn-pass" id="btnSimPass">
+                <kbd>E</kbd> Hedef Pas
+              </button>
+              <button type="button" class="sim-btn btn-shoot" id="btnSimShoot">
+                <kbd>SPACE</kbd> Güçlü Şut
+              </button>
+              <button type="button" class="sim-btn btn-tackle" id="btnSimTackle">
+                <kbd>F</kbd> Kayarak Kap
+              </button>
+              <button type="button" class="sim-btn btn-skill" id="btnSimSkill">
+                <kbd>V</kbd> Rulet Çalım
+              </button>
+              <button type="button" class="sim-btn btn-cam" id="btnSimCam">
+                <kbd>C</kbd> Radar / Saha
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEY METRICS STRIP -->
+        <div class="metrics-strip">
+          <div class="metric-card">
+            <div class="metric-val">14</div>
+            <div class="metric-lbl">Eşzamanlı IP Oda Oyuncusu (7v7)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">9</div>
+            <div class="metric-lbl">Milli, Süper Lig &amp; Halı Saha Takımı</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">5</div>
+            <div class="metric-lbl">3D Saç Stili &amp; 24 Yetenek Puanı</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">0 MB</div>
+            <div class="metric-lbl">Harici Asset · %100 Prosedürel 3D &amp; Ses</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME MODES & IP ROOMS -->
+    <section class="section" id="modes">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// OYUN MODLARI &amp; IP LOBİ</span>
+          <h2>Tek Oyunda İki Farklı Futbol Deneyimi</h2>
+          <p>İster 14'lü ve 10'lu IP odalarında kendi tek karakterinle Pro Clubs heyecanı yaşa, ister 11v11 milli takım derbilerine çık.</p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card mode-emerald">
+            <div class="mode-top">
+              <span class="mode-badge">EN POPÜLER</span>
+              <i class="fas fa-users mode-icon"></i>
+            </div>
+            <h3>14'lü Oda · 7v7 Halı Saha</h3>
+            <p>Herkes kendi 3D karakterini oluşturup odaya IP ile bağlanır. Maç boyunca sadece tek bir oyuncuyu kontrol edersin; boş kalan slotları akıllı yapay zekâ otomatik doldurur.</p>
+            <ul class="mode-list">
+              <li><i class="fas fa-check"></i> Pro 3. Şahıs kamera (takımına göre otomatik yönlenir)</li>
+              <li><i class="fas fa-check"></i> Yapay zekâ takım arkadaşlarından [E/Q] ile pas isteme</li>
+              <li><i class="fas fa-check"></i> Duvarlardan seken yüksek tempolu halı saha kafesi</li>
+            </ul>
+          </article>
+
+          <article class="mode-card mode-cyan">
+            <div class="mode-top">
+              <span class="mode-badge">HIZLI TEMPO</span>
+              <i class="fas fa-bolt mode-icon"></i>
+            </div>
+            <h3>10'lu Oda · 5v5 Arena</h3>
+            <p>Daha dar sahada bol gollü, sürekli aksiyon dolu 5v5 halı saha maçları. Çalım, pas üçgenleri ve hızlı refleksler için ideal.</p>
+            <ul class="mode-list">
+              <li><i class="fas fa-check"></i> 10 oyuncuya kadar gerçek zamanlı ENet senkronizasyonu</li>
+              <li><i class="fas fa-check"></i> Mevki seçimi: FWD, MID, DEF veya doğrudan Kaleci (GK)</li>
+              <li><i class="fas fa-check"></i> Tek tıkla yerel IP kopyalama ve port seçimi</li>
+            </ul>
+          </article>
+
+          <article class="mode-card mode-gold">
+            <div class="mode-top">
+              <span class="mode-badge">KLASİK DERBİ</span>
+              <i class="fas fa-trophy mode-icon"></i>
+            </div>
+            <h3>11v11 &amp; 1v1 Karşılıklı Takım Maçı</h3>
+            <p>Türkiye, İngiltere, Brezilya, İspanya milli takımları veya Galatasaray, Fenerbahçe, Beşiktaş ile 4-3-3 formasyonunda tam saha maçlar.</p>
+            <ul class="mode-list">
+              <li><i class="fas fa-check"></i> FIFA / PES tarzı geniş Broadcast TV kamerası</li>
+              <li><i class="fas fa-check"></i> [Tab] ile oyuncu değiştirme ve pas sonrası otomatik geçiş</li>
+              <li><i class="fas fa-check"></i> Hem çevrimdışı (AI'ye karşı) hem IP 1v1 arkadaşa karşı</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- IP LOBBY ARCHITECTURE PREVIEW -->
+        <div class="lobby-preview-card">
+          <div class="lobby-left">
+            <span class="chip chip-cyan"><i class="fas fa-server"></i> Server-Authoritative ENet Mimarisi</span>
+            <h3>IP İle Saniyeler İçinde Oda Kur</h3>
+            <p>
+              Host oyuncusu fizik motorunu, top hareketini, yapay zekâyı ve gol sensörlerini tek yetkili (server-authoritative) olarak simüle eder; tüm katılımcılar 30Hz anlık dünya paketleriyle akıcı enterpolasyon görür.
+            </p>
+            <div class="ip-steps">
+              <div class="ip-step">
+                <span class="step-num">1</span>
+                <div><strong>Odayı Kur:</strong> Port (7777) ve oda tipini (14'lü / 10'lu / 1v1) seç, yerel IP'ni tek tıkla kopyala.</div>
+              </div>
+              <div class="ip-step">
+                <span class="step-num">2</span>
+                <div><strong>Arkadaşların Katılsın:</strong> Aynı Wi-Fi'da yerel IP ile, uzaktan Radmin VPN / ZeroTier IP'si ile bağlan.</div>
+              </div>
+              <div class="ip-step">
+                <span class="step-num">3</span>
+                <div><strong>Takım &amp; Mevki Seç:</strong> Hazır ol butonuna bas; eksik kalan tüm mevkileri yapay zekâ tamamlasın.</div>
+              </div>
+            </div>
+          </div>
+          <div class="lobby-mock">
+            <div class="lm-header">
+              <span>[HOST] 14'LÜ ODA (7v7) · 4 / 14 OYUNCU</span>
+              <span class="lm-ip">192.168.1.24:7777</span>
+            </div>
+            <div class="lm-columns">
+              <div class="lm-col">
+                <div class="lm-col-title home-t">EV SAHİBİ: TÜRKİYE</div>
+                <div class="lm-row me">#10 Kaptan (SEN) · FWD <span class="rdy">HAZIR</span></div>
+                <div class="lm-row">#7 Arda · MID <span class="rdy">HAZIR</span></div>
+                <div class="lm-ai">+ 5 boş slot AI ile doldurulacak</div>
+              </div>
+              <div class="lm-col">
+                <div class="lm-col-title away-t">DEPLASMAN: İNGİLTERE</div>
+                <div class="lm-row">#9 Emre · FWD <span class="rdy">HAZIR</span></div>
+                <div class="lm-row">#1 Volkan · GK <span class="rdy">HAZIR</span></div>
+                <div class="lm-ai">+ 5 boş slot AI ile doldurulacak</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CHARACTER STUDIO PREVIEW -->
+    <section class="section section-alt" id="studio">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// 3D KARAKTER STÜDYOSU (İNTERAKTİF ÖNİZLEME)</span>
+          <h2>Kendi Futbolcunu Burada Test Et</h2>
+          <p>Oyun içindeki <code>CharacterCreator.tscn</code> stüdyosunun birebir web simülasyonu — forma, saç stili, krampon ve 24 puanlık yetenek dağılımını dene.</p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- LEFT: LIVE LOW-POLY AVATAR PREVIEW -->
+          <div class="studio-stage">
+            <div class="studio-ovr-badge">
+              <span class="ovr-num" id="stOvr">86</span>
+              <span class="ovr-lbl">OVR</span>
+            </div>
+            <canvas id="studioCanvas" width="380" height="390"></canvas>
+            <div class="studio-card-footer">
+              <span id="stCardTitle">#10 Kaptan · Forvet (FWD)</span>
+              <span class="studio-team-pill" id="stTeamPill">Türkiye</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: CUSTOMIZATION CONTROLS -->
+          <div class="studio-panel">
+            <div class="sp-row">
+              <label>Oyuncu Adı</label>
+              <input type="text" id="stName" value="Kaptan" maxlength="16" />
+              <label class="w-auto">No</label>
+              <input type="number" id="stNum" value="10" min="1" max="99" class="num-input" />
+            </div>
+
+            <div class="sp-row">
+              <label>Takım Forması</label>
+              <select id="stTeam">
+                <option value="turkiye">Türkiye (Milli Takım)</option>
+                <option value="ingiltere">İngiltere (Milli Takım)</option>
+                <option value="brezilya">Brezilya (Milli Takım)</option>
+                <option value="ispanya">İspanya (Milli Takım)</option>
+                <option value="galatasaray">Galatasaray (Lig)</option>
+                <option value="fenerbahce">Fenerbahçe (Lig)</option>
+                <option value="besiktas">Beşiktaş (Lig)</option>
+                <option value="halisaha_mavi">Halı Saha Mavi</option>
+              </select>
+              <label class="w-auto">Mevki</label>
+              <select id="stRole" class="role-select">
+                <option value="FWD">FWD</option>
+                <option value="MID">MID</option>
+                <option value="DEF">DEF</option>
+                <option value="GK">GK</option>
+              </select>
+            </div>
+
+            <div class="sp-row">
+              <label>3D Saç Stili</label>
+              <div class="pill-group" id="stHairGroup">
+                <button type="button" class="opt-pill active" data-hair="0">Klasik</button>
+                <button type="button" class="opt-pill" data-hair="1">Afro</button>
+                <button type="button" class="opt-pill" data-hair="2">Mohawk</button>
+                <button type="button" class="opt-pill" data-hair="3">Uzun</button>
+                <button type="button" class="opt-pill" data-hair="4">Kel</button>
+              </div>
+            </div>
+
+            <div class="sp-row">
+              <label>Krampon</label>
+              <div class="swatch-group" id="stBootGroup">
+                <button type="button" class="swatch-btn active" data-color="#1ad9f2" style="background:#1ad9f2"></button>
+                <button type="button" class="swatch-btn" data-color="#facc15" style="background:#facc15"></button>
+                <button type="button" class="swatch-btn" data-color="#ef2d33" style="background:#ef2d33"></button>
+                <button type="button" class="swatch-btn" data-color="#33eb70" style="background:#33eb70"></button>
+                <button type="button" class="swatch-btn" data-color="#b340f2" style="background:#b340f2"></button>
+                <button type="button" class="swatch-btn" data-color="#f5f7fc" style="background:#f5f7fc"></button>
+              </div>
+            </div>
+
+            <div class="sp-divider"></div>
+
+            <div class="sp-stats-head">
+              <span>Yetenek Puanları (24 Puan Bütçesi)</span>
+              <span class="rem-pts" id="stRemaining">Kalan Puan: 0</span>
+            </div>
+
+            <div class="stat-rows">
+              <div class="stat-row" data-stat="pace">
+                <span class="stat-name">Hız &amp; Depar</span>
+                <button type="button" class="st-btn minus">−</button>
+                <div class="st-track"><div class="st-fill" style="width:60%"></div></div>
+                <span class="st-val">6/10</span>
+                <button type="button" class="st-btn plus">+</button>
+              </div>
+              <div class="stat-row" data-stat="shooting">
+                <span class="stat-name">Şut Gücü</span>
+                <button type="button" class="st-btn minus">−</button>
+                <div class="st-track"><div class="st-fill" style="width:60%"></div></div>
+                <span class="st-val">6/10</span>
+                <button type="button" class="st-btn plus">+</button>
+              </div>
+              <div class="stat-row" data-stat="passing">
+                <span class="stat-name">Pas &amp; Çalım</span>
+                <button type="button" class="st-btn minus">−</button>
+                <div class="st-track"><div class="st-fill" style="width:60%"></div></div>
+                <span class="st-val">6/10</span>
+                <button type="button" class="st-btn plus">+</button>
+              </div>
+              <div class="stat-row" data-stat="stamina">
+                <span class="stat-name">Dayanıklılık</span>
+                <button type="button" class="st-btn minus">−</button>
+                <div class="st-track"><div class="st-fill" style="width:60%"></div></div>
+                <span class="st-val">6/10</span>
+                <button type="button" class="st-btn plus">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY FEATURES GRID -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// ÖNE ÇIKAN MEKANİKLER</span>
+          <h2>Arcade Akıcılığı, Gerçek Futbol Hissi</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-card">
+            <div class="feat-icon"><i class="fas fa-crosshairs"></i></div>
+            <h4>Hedef Tespitli Pas Kilidi</h4>
+            <p>Top ayağındayken en uygun takım arkadaşının altında yeşil hedef halkası ve zeminde 3D pas yön çizgisi belirir; koşu yönüne öngörülü pas atarsın.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon"><i class="fas fa-shoe-prints"></i></div>
+            <h4>Kayarak Top Kapma</h4>
+            <p>Alçak gerçekçi kayma animasyonu, kramponlardan savrulan 3D çim/toz parçacıkları ve zamanlı müdahaleyle temiz top çalma mekaniği.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon"><i class="fas fa-sync-alt"></i></div>
+            <h4>360° Rulet Çalım</h4>
+            <p>Top ayağındayken <code>V</code> veya <code>R</code> ile patlayıcı dönüş çalımı yap, rakiplerin pasif top kapmasını kısa süreliğine boşa çıkar.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon"><i class="fas fa-hands"></i></div>
+            <h4>Uçan Kaleci Yapay Zekâsı</h4>
+            <p>Kaleciler şutun hızını ve kale çizgisi kesim noktasını hesaplayarak köşelere yanlamasına uçup kurtarış yapar — istersen kaleciyi kendin yönet!</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon"><i class="fas fa-volume-up"></i></div>
+            <h4>Prosedürel Ses Motoru</h4>
+            <p>Harici ses dosyası olmadan doğrudan bellekte üretilen hakem düdüğü, sert şut, metalik direk çınlaması, kayma ve gol taraftar coşkusu.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon"><i class="fas fa-map"></i></div>
+            <h4>Canlı Saha Radarı</h4>
+            <p>Ekranın alt ortasında tüm oyuncuların, aktif karakterinin ve topun canlı konumu — 3. şahıs Pro kamerada tam saha hâkimiyeti.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROLS & RUN GUIDE -->
+    <section class="section section-alt" id="controls">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">// KONTROLLER &amp; KURULUM</span>
+          <h2>Saniyeler İçinde Sahaya Çık</h2>
+        </div>
+
+        <div class="controls-grid">
+          <div class="key-item"><kbd>W A S D</kbd><span>Kamera açısına göre hareket</span></div>
+          <div class="key-item"><kbd>SHIFT</kbd><span>Depar (Stamina kullanır)</span></div>
+          <div class="key-item"><kbd>SPACE</kbd><span>Basılı tut: Güçlü &amp; falsolu şut</span></div>
+          <div class="key-item"><kbd>E / J</kbd><span>Hedef pas · Top arkadaştaysa pas iste</span></div>
+          <div class="key-item"><kbd>Q / K</kbd><span>Havadan ara pas / orta</span></div>
+          <div class="key-item"><kbd>F</kbd><span>Kayarak top kapma / Kaleci uçuşu</span></div>
+          <div class="key-item"><kbd>V / R</kbd><span>360° Rulet Çalım (Skill Move)</span></div>
+          <div class="key-item"><kbd>C</kbd><span>Pro 3. Şahıs ↔ Broadcast TV kamera</span></div>
+          <div class="key-item"><kbd>TAB</kbd><span>Oyuncu değiştir (11v11 / 1v1)</span></div>
+          <div class="key-item"><kbd>M</kbd><span>Stadyum seslerini aç / kapat</span></div>
+        </div>
+
+        <div class="install-box">
+          <div class="install-head">
+            <i class="fas fa-terminal"></i> Godot 4 ile Çalıştırma Adımları
+          </div>
+          <pre class="install-code"><code># 1. Repoyu klonla
+git clone https://github.com/hattabgunes/HaliSaha3D.git
+
+# 2. Godot 4 (4.8+ Standard) uygulamasında HaliSaha3D/project.godot dosyasını içe aktar
+# 3. F5 (Çalıştır) tuşuna bas — ek kurulum veya harici asset gerekmez!</code></pre>
+          <div class="install-actions">
+            <a href="https://github.com/hattabgunes/HaliSaha3D" target="_blank" rel="noopener noreferrer" class="btn-primary-emerald">
+              <i class="fab fa-github"></i> GitHub'da İncele ve İndir
+            </a>
+            <a href="../index.html#projects" class="btn-ghost">
+              <i class="fas fa-arrow-left"></i> Diğer Projelerime Göz At
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>HALISAHA 3D — PRO ARENA</strong> · Geliştirici: <a href="../index.html">Muhammed Hattab Güneş</a> · Godot 4 &amp; GDScript · 2026</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
