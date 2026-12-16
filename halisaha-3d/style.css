@@ -160,6 +160,24 @@ body {
 .nav-link:hover {
   color: var(--emerald);
 }
+.btn-win-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0ea5e9, #38e8ff);
+  color: #031522;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(56, 232, 255, 0.28);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-win-nav:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(56, 232, 255, 0.45);
+}
 .btn-github {
   display: inline-flex;
   align-items: center;
@@ -240,6 +258,69 @@ body {
 }
 .hero-lead strong {
   color: var(--text);
+}
+
+.hero-download-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.btn-download-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #1ef0aa 100%);
+  color: #041510;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(30, 240, 170, 0.32);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.btn-download-hero:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 38px rgba(30, 240, 170, 0.48);
+}
+.btn-download-hero > i.fa-windows {
+  font-size: 1.75rem;
+}
+.btn-download-hero span {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+.btn-download-hero strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.btn-download-hero small {
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.btn-repo-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-repo-hero:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+  transform: translateY(-2px);
 }
 
 /* ARENA SHELL (Matches MatchHUD.gd) */
