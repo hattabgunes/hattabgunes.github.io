@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio | Computer Engineer</title>
-  <link rel="stylesheet" href="style.css?v=20261212_1"/>
+  <link rel="stylesheet" href="style.css?v=20261218_1"/>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -159,6 +159,24 @@
         <span class="title-comment">// </span>Projeler
       </h2>
       <div class="projects-grid">
+
+        <div class="project-card featured urfa-card">
+          <div class="project-badge urfa-badge"><i class="fas fa-compass"></i> Akıllı Şehir · 3D Vitrin</div>
+          <div class="project-top">
+            <div class="project-icon urfa-icon"><i class="fas fa-mosque"></i></div>
+            <div class="project-links">
+              <a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" title="Urfa Mobil 3D Şanlıurfa Vitrinini Aç"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3><a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" class="project-title-link">Urfa Mobil — Şanlıurfa Rehberi</a></h3>
+          <p>Şanlıurfa için geliştirilen kapsamlı akıllı şehir ve turizm uygulaması. Canlı GPS yakınlık sensörüyle TR/EN/AR 3 dilde doğal sesli tarih anlatımı, 42 hatlı BELSAN ulaşım &amp; UrfaKart canlı takip, Diyanet canlı namaz vakitleri ve ezan bildirimi, canlı hava/haberler, nöbetçi eczaneler, karanlık mod ve Gemini AI asistanı bir arada.</p>
+          <div class="project-tags">
+            <span>React Native</span><span>Expo 53</span><span>TypeScript</span><span>Gemini AI</span><span>GPS &amp; TTS</span><span>TR/EN/AR</span>
+          </div>
+          <a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" class="project-cta urfa-cta">
+            <i class="fas fa-compass"></i> Şanlıurfa'ya Gir · 3D Proje Sitesini Aç <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
 
         <div class="project-card featured halisaha-card">
           <div class="project-badge halisaha-badge"><i class="fas fa-futbol"></i> 3D Multiplayer Oyun</div>
@@ -367,6 +385,21 @@
     <canvas id="ballImpactCanvas"></canvas>
   </div>
 
-  <script src="script.js?v=20261212_1"></script>
+  <!-- 3D BALIKLIGÖL PORTAL TRANSITION OVERLAY (URFA MOBİL) -->
+  <div class="urfa-portal-overlay" id="urfaPortalOverlay" aria-hidden="true">
+    <div class="urfa-portal-stage">
+      <div class="urfa-portal-card">
+        <img src="urfa-mobil/assets/balikligol.jpg" alt="Şanlıurfa Balıklıgöl" />
+        <div class="urfa-portal-vignette"></div>
+        <div class="urfa-portal-text">
+          <span class="urfa-portal-kicker">TARİHİN SIFIR NOKTASI · URFA MOBİL</span>
+          <strong class="urfa-portal-title">ŞANLIURFA'YA HOŞ GELDİNİZ</strong>
+          <span class="urfa-portal-sub">3D Şehir Vitrini Açılıyor...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261218_1"></script>
 </body>
 </html>

@@ -709,3 +709,58 @@ updateScrollIndicator();
     });
   });
 })();
+
+
+// ===========================
+//  URFA MOBİL — 3D BALIKLIGÖL PORTAL TRANSITION
+// ===========================
+(() => {
+  const overlay = document.getElementById('urfaPortalOverlay');
+  if (!overlay) return;
+
+  let running = false;
+
+  window.addEventListener('pageshow', () => {
+    running = false;
+    overlay.classList.remove('active');
+  });
+
+  function playUrfaPortalChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ac = new AudioCtx();
+      const now = ac.currentTime;
+      [293.66, 440, 587.33].forEach((freq, idx) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.09 + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.09 + 1.1);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + 1.15);
+      });
+    } catch {
+      // ignore autoplay blocks
+    }
+  }
+
+  document.querySelectorAll('[data-urfa-transition]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if (running) return;
+      running = true;
+      const targetUrl = link.getAttribute('data-urfa-transition') || link.getAttribute('href');
+      overlay.classList.add('active');
+      playUrfaPortalChime();
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 2150);
+    });
+  });
+})();

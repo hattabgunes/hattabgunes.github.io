@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urfa Mobil — Şanlıurfa 3D Şehir & Turizm Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0c0a08;
+      --bg-soft: #15120e;
+      --card: rgba(28, 24, 19, 0.78);
+      --border: rgba(232, 163, 73, 0.22);
+      --gold: #e8a349;
+      --gold-light: #f8d89c;
+      --emerald: #1e9e84;
+      --emerald-glow: rgba(30, 158, 132, 0.35);
+      --text: #f7f2e8;
+      --muted: #b5aa99;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.intro-locked {
+      overflow: hidden;
+    }
+
+    /* ============================
+       3D BALIKLIGÖL CINEMATIC INTRO
+       ============================ */
+    #urfaIntro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #192b25 0%, #0d0a08 68%, #050403 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      overflow: hidden;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #urfaIntro.exit-warp {
+      opacity: 0;
+      transform: scale(1.22);
+      pointer-events: none;
+    }
+
+    #introCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .intro-stage {
+      position: relative;
+      width: min(92vw, 960px);
+      height: min(74vh, 560px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .balikligol-3d-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 2px solid rgba(248, 216, 156, 0.55);
+      box-shadow:
+        0 35px 120px rgba(0, 0, 0, 0.85),
+        0 0 80px rgba(232, 163, 73, 0.32),
+        0 0 140px rgba(30, 158, 132, 0.28);
+      transform-style: preserve-3d;
+      opacity: 0;
+      transform: translateZ(-1200px) rotateX(34deg) rotateY(-16deg) scale(0.25);
+      animation: balikligolBurst 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+
+    @keyframes balikligolBurst {
+      0% {
+        opacity: 0;
+        transform: translateZ(-1200px) rotateX(34deg) rotateY(-16deg) scale(0.25);
+        filter: brightness(1.8) blur(10px);
+      }
+      55% {
+        opacity: 1;
+        transform: translateZ(120px) rotateX(-4deg) rotateY(3deg) scale(1.06);
+        filter: brightness(1.15) blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: translateZ(0) rotateX(0deg) rotateY(0deg) scale(1);
+        filter: brightness(1) blur(0);
+      }
+    }
+
+    .balikligol-3d-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      animation: kenBurns 4.5s ease-out forwards;
+    }
+
+    @keyframes kenBurns {
+      0% { transform: scale(1.16); }
+      100% { transform: scale(1.02); }
+    }
+
+    .balikligol-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(10, 8, 6, 0.18) 0%, rgba(8, 6, 4, 0.78) 100%),
+        linear-gradient(180deg, rgba(12, 10, 8, 0.25) 0%, rgba(12, 10, 8, 0.65) 100%);
+    }
+
+    .balikligol-shimmer {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 40%, rgba(248, 216, 156, 0.28) 50%, transparent 60%);
+      transform: translateX(-80%);
+      animation: shimmerSweep 1.6s ease-out 0.9s forwards;
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-80%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .intro-welcome-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transform: translateZ(90px);
+      pointer-events: none;
+    }
+
+    .intro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(12, 10, 8, 0.62);
+      border: 1px solid rgba(248, 216, 156, 0.45);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+      animation: textPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+    }
+
+    .intro-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 6vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #fff9ea 0%, #f8d89c 45%, #e8a349 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 28px rgba(232, 163, 73, 0.45));
+      opacity: 0;
+      transform: translateZ(120px) scale(0.65);
+      animation: titleSlam 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+    }
+
+    @keyframes titleSlam {
+      0% {
+        opacity: 0;
+        transform: translateZ(180px) scale(0.55);
+        letter-spacing: 0.22em;
+      }
+      70% {
+        opacity: 1;
+        transform: translateZ(20px) scale(1.04);
+      }
+      100% {
+        opacity: 1;
+        transform: translateZ(0) scale(1);
+        letter-spacing: 0.06em;
+      }
+    }
+
+    @keyframes textPop {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .intro-sub {
+      margin-top: 14px;
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: rgba(255, 248, 235, 0.92);
+      font-weight: 500;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: textPop 0.7s ease-out 1.35s forwards;
+    }
+
+    .intro-progress {
+      width: 220px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-top: 26px;
+      overflow: hidden;
+      opacity: 0;
+      animation: textPop 0.5s ease-out 1.45s forwards;
+    }
+
+    .intro-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold-light), var(--gold));
+      animation: fillProgress 2.2s linear 1.2s forwards;
+    }
+
+    @keyframes fillProgress {
+      to { width: 100%; }
+    }
+
+    .skip-intro-btn {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 10001;
+      background: rgba(20, 16, 12, 0.75);
+      border: 1px solid rgba(248, 216, 156, 0.35);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+
+    .skip-intro-btn:hover {
+      background: var(--gold);
+      color: #140f0a;
+    }
+
+    /* ============================
+       GLOBAL AMBIENT BACKGROUND
+       ============================ */
+    #bgParticles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-gold {
+      width: 480px;
+      height: 480px;
+      top: -120px;
+      right: -120px;
+      background: rgba(232, 163, 73, 0.18);
+    }
+
+    .orb-emerald {
+      width: 520px;
+      height: 520px;
+      bottom: -140px;
+      left: -140px;
+      background: rgba(30, 158, 132, 0.16);
+    }
+
+    /* ============================
+       NAVBAR
+       ============================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 10, 8, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold), #a55412);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 20px rgba(232, 163, 73, 0.35);
+    }
+
+    .nav-brand-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+    }
+
+    .nav-brand-text span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--gold), #b45d14);
+      border-color: transparent;
+      color: #120d08;
+    }
+
+    .nav-btn.primary:hover {
+      filter: brightness(1.1);
+      color: #120d08;
+    }
+
+    /* ============================
+       MAIN LAYOUT & 3D SECTIONS
+       ============================ */
+    main {
+      position: relative;
+      z-index: 2;
+      padding-top: 86px;
+    }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 72px 0;
+      perspective: 1200px;
+    }
+
+    /* 3D Scroll Reveal */
+    .reveal-3d {
+      opacity: 0;
+      transform: translateY(50px) rotateX(14deg) translateZ(-60px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-3d.visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) translateZ(0);
+    }
+
+    /* ============================
+       HERO WITH 3D PHONE MOCKUP
+       ============================ */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      min-height: calc(100vh - 140px);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(30, 158, 132, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.3rem, 4.8vw, 4rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #fff9ec 0%, var(--gold-light) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-p {
+      font-size: 1.06rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #b45d14);
+      color: #140e08;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(232, 163, 73, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 42px rgba(232, 163, 73, 0.45);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: rgba(232, 163, 73, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* 3D INTERACTIVE PHONE */
+    .phone-stage {
+      perspective: 1300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .phone-3d {
+      width: 310px;
+      height: 610px;
+      border-radius: 44px;
+      padding: 11px;
+      background: linear-gradient(145deg, #3c3328 0%, #1b1713 45%, #2b231b 100%);
+      border: 2px solid rgba(248, 216, 156, 0.42);
+      box-shadow:
+        -18px 28px 70px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(232, 163, 73, 0.2),
+        inset 0 0 18px rgba(248, 216, 156, 0.15);
+      transform-style: preserve-3d;
+      transform: rotateY(-12deg) rotateX(6deg);
+      transition: transform 0.22s ease-out;
+      position: relative;
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(20px);
+      width: 96px;
+      height: 22px;
+      border-radius: 99px;
+      background: #080706;
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      background: #141210;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-appbar {
+      padding: 44px 16px 12px;
+      background: #1c1a17;
+      border-bottom: 1px solid #302b25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .phone-appbar-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #f5f0e8;
+    }
+
+    .phone-appbar-badges {
+      display: flex;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .p-badge {
+      padding: 3px 7px;
+      border-radius: 99px;
+      background: #272420;
+      color: var(--gold-light);
+      border: 1px solid #3a342c;
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .phone-body::-webkit-scrollbar { display: none; }
+
+    .phone-hero-card {
+      position: relative;
+      height: 145px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .phone-hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-hero-card .ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.78));
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .phone-hero-card .ov strong {
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .phone-hero-card .ov span {
+      font-size: 0.7rem;
+      color: var(--gold-light);
+    }
+
+    .phone-mini-card {
+      background: #1e1b18;
+      border: 1px solid #322d26;
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .phone-mini-card.teal {
+      background: linear-gradient(135deg, #1b6b5c, #134e43);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+
+    .phone-mini-card h4 {
+      font-size: 0.8rem;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .phone-mini-card p {
+      font-size: 0.7rem;
+      color: #c7bdb0;
+      line-height: 1.45;
+    }
+
+    .phone-prayer-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .phone-prayer-slot {
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 5px;
+      text-align: center;
+      font-size: 0.66rem;
+      color: #fff;
+    }
+
+    .phone-tabs {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px 14px;
+      background: #1c1a17;
+      border-top: 1px solid #302b25;
+    }
+
+    .phone-tab {
+      background: none;
+      border: none;
+      color: #8f8578;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .phone-tab.active, .phone-tab:hover {
+      color: var(--gold);
+    }
+
+    .phone-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================
+       SECTION HEADERS
+       ============================ */
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .sec-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    /* ============================
+       3D LANDMARK GALLERY
+       ============================ */
+    .landmarks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .landmark-card {
+      position: relative;
+      height: 310px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .landmark-card:hover {
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 38px rgba(232, 163, 73, 0.25);
+      border-color: rgba(248, 216, 156, 0.6);
+    }
+
+    .landmark-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .landmark-card:hover img {
+      transform: scale(1.09);
+    }
+
+    .landmark-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12, 10, 8, 0.08) 25%, rgba(12, 10, 8, 0.88) 100%);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transform: translateZ(35px);
+    }
+
+    .landmark-tag {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(30, 158, 132, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .landmark-overlay h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .landmark-overlay p {
+      font-size: 0.84rem;
+      color: rgba(247, 242, 232, 0.86);
+      line-height: 1.5;
+    }
+
+    /* ============================
+       3D FEATURES BENTO GRID
+       ============================ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feat-card:hover {
+      border-color: rgba(248, 216, 156, 0.55);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), 0 0 28px rgba(232, 163, 73, 0.14);
+    }
+
+    .feat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      transform: translateZ(24px);
+    }
+
+    .feat-icon.gold { background: rgba(232, 163, 73, 0.18); color: var(--gold-light); }
+    .feat-icon.emerald { background: rgba(30, 158, 132, 0.2); color: #5eead4; }
+    .feat-icon.violet { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    .feat-icon.crimson { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .feat-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .feat-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* ============================
+       TECH STACK & FOOTER CTA
+       ============================ */
+    .cta-panel {
+      background: linear-gradient(135deg, rgba(27, 107, 92, 0.28), rgba(194, 109, 31, 0.24));
+      border: 1px solid rgba(248, 216, 156, 0.35);
+      border-radius: 32px;
+      padding: 48px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-panel h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .cta-panel p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tech-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 10, 8, 0.6);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-p { margin-left: auto; margin-right: auto; }
+      .hero-cta-row { justify-content: center; }
+      .landmarks-grid, .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .navbar { padding: 12px 16px; }
+      .landmarks-grid, .features-grid { grid-template-columns: 1fr; }
+      .nav-brand-text span { display: none; }
+    }
+  </style>
+</head>
+<body class="intro-locked">
+
+  <!-- 3D BALIKLIGÖL CINEMATIC INTRO -->
+  <div id="urfaIntro" aria-label="Şanlıurfa'ya Hoş Geldiniz 3D Giriş">
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-stage">
+      <div class="balikligol-3d-frame">
+        <img src="assets/balikligol.jpg" alt="Şanlıurfa Balıklıgöl" />
+        <div class="balikligol-vignette"></div>
+        <div class="balikligol-shimmer"></div>
+        <div class="intro-welcome-layer">
+          <div class="intro-eyebrow">
+            <i class="fas fa-compass"></i> TARİHİN SIFIR NOKTASI · URFA MOBİL
+          </div>
+          <h1 class="intro-title">ŞANLIURFA'YA<br />HOŞ GELDİNİZ</h1>
+          <p class="intro-sub">Balıklıgöl'den Göbeklitepe'ye Akıllı 3D Şehir Deneyimi</p>
+          <div class="intro-progress">
+            <div class="intro-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="skip-intro-btn" id="skipIntroBtn">
+      Girişi Geç <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <!-- GLOBAL AMBIENT -->
+  <canvas id="bgParticles"></canvas>
+  <div class="ambient-orb orb-gold"></div>
+  <div class="ambient-orb orb-emerald"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="../index.html#projects" class="nav-brand">
+      <div class="nav-badge"><i class="fas fa-compass"></i></div>
+      <div class="nav-brand-text">
+        <strong>URFA MOBİL</strong>
+        <span>Şanlıurfa Akıllı Şehir Rehberi</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button type="button" class="nav-btn" id="replayIntroBtn">
+        <i class="fas fa-cube"></i> 3D Girişi İzle
+      </button>
+      <a href="../index.html#projects" class="nav-btn">
+        <i class="fas fa-arrow-left"></i> Portfolyo
+      </a>
+      <a href="https://github.com/hattabgunes" target="_blank" rel="noopener noreferrer" class="nav-btn primary">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal-3d">
+            <div class="hero-pill">
+              <i class="fas fa-sparkles"></i> React Native · Expo 53 · Gemini AI · TR / EN / AR
+            </div>
+            <h1 class="hero-h1">Peygamberler Şehri Cebinizde: Urfa Mobil</h1>
+            <p class="hero-p">
+              Şanlıurfa'nın 12.000 yıllık tarihini canlı GPS yakınlık sensörü ve 3 dilde doğal sesli rehberle keşfedin.
+              42 hatlı BELSAN ulaşım rehberi, UrfaKart canlı takip, Diyanet namaz vakitleri ve ezan bildirimi, canlı hava &amp; haberler ve Gemini AI asistanı tek uygulamada.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#landmarks" class="btn-gold">
+                <i class="fas fa-landmark"></i> Şanlıurfa'yı 3D Keşfet
+              </a>
+              <a href="#features" class="btn-ghost">
+                <i class="fas fa-layer-group"></i> Tüm Özellikler
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-box">
+                <strong>42+</strong>
+                <span>BELSAN Otobüs Hattı</span>
+              </div>
+              <div class="stat-box">
+                <strong>3 Dil</strong>
+                <span>TR · EN · AR Sesli Rehber</span>
+              </div>
+              <div class="stat-box">
+                <strong>%100 Canlı</strong>
+                <span>Hava · Haber · Namaz · GPS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D INTERACTIVE PHONE -->
+          <div class="phone-stage reveal-3d">
+            <div class="phone-3d" id="phone3d">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-appbar">
+                  <span class="phone-appbar-title" id="phoneTitle">Urfa Mobil</span>
+                  <div class="phone-appbar-badges">
+                    <span class="p-badge">GPS</span>
+                    <span class="p-badge">TR/EN/AR</span>
+                    <span class="p-badge">🌙</span>
+                  </div>
+                </div>
+                <div class="phone-body" id="phoneBody"></div>
+                <div class="phone-tabs">
+                  <button type="button" class="phone-tab active" data-screen="home">
+                    <i class="fas fa-home"></i><span>Ana Sayfa</span>
+                  </button>
+                  <button type="button" class="phone-tab" data-screen="places">
+                    <i class="fas fa-compass"></i><span>Tarih</span>
+                  </button>
+                  <button type="button" class="phone-tab" data-screen="transit">
+                    <i class="fas fa-bus"></i><span>Ulaşım</span>
+                  </button>
+                  <button type="button" class="phone-tab" data-screen="ai">
+                    <i class="fas fa-robot"></i><span>Asistan</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="phone-hint">
+              <i class="fas fa-hand-pointer"></i> Telefonu fareyle eğin ve alt sekmelere tıklayın
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D LANDMARKS -->
+    <section id="landmarks">
+      <div class="container">
+        <div class="sec-head reveal-3d">
+          <div class="sec-kicker">MEZOPOTAMYA'NIN KALBİ</div>
+          <h2 class="sec-title">Şanlıurfa'nın Öne Çıkan Durakları</h2>
+          <p class="sec-sub">
+            Uygulama, bu tarihi mekanların 100 metre yakınına geldiğinizde otomatik bildirim gönderir ve seçtiğiniz dilde (TR / EN / AR) sesli anlatımı başlatır.
+          </p>
+        </div>
+
+        <div class="landmarks-grid">
+          <article class="landmark-card tilt-card reveal-3d">
+            <img src="assets/balikligol.jpg" alt="Balıklıgöl" />
+            <div class="landmark-overlay">
+              <span class="landmark-tag">Kutsal Mekan</span>
+              <h3>Balıklıgöl</h3>
+              <p>Hz. İbrahim'in ateşe atıldığı, ateşin suya ve odunların balığa dönüştüğü manevi merkez.</p>
+            </div>
+          </article>
+
+          <article class="landmark-card tilt-card reveal-3d">
+            <img src="assets/gobeklitepe.jpg" alt="Göbeklitepe" />
+            <div class="landmark-overlay">
+              <span class="landmark-tag">UNESCO Dünya Mirası</span>
+              <h3>Göbeklitepe</h3>
+              <p>M.Ö. 9600 yılına tarihlenen, insanlık tarihinin bilinen en eski tapınak kompleksi.</p>
+            </div>
+          </article>
+
+          <article class="landmark-card tilt-card reveal-3d">
+            <img src="assets/urfa-kale.jpg" alt="Urfa Kalesi" />
+            <div class="landmark-overlay">
+              <span class="landmark-tag">Tarihi Kale</span>
+              <h3>Urfa Kalesi</h3>
+              <p>Damlacık Dağı eteğinden tüm şehre hakim, ikiz Korint sütunlarıyla simgeleşen kale.</p>
+            </div>
+          </article>
+
+          <article class="landmark-card tilt-card reveal-3d">
+            <img src="assets/halfeti.jpg" alt="Halfeti" />
+            <div class="landmark-overlay">
+              <span class="landmark-tag">Cittaslow · Doğa</span>
+              <h3>Halfeti (Batık Kent)</h3>
+              <p>Fırat Nehri üzerinde sular altında kalan eski minare, tekne turları ve siyah güller.</p>
+            </div>
+          </article>
+
+          <article class="landmark-card tilt-card reveal-3d">
+            <img src="assets/harran.jpg" alt="Harran Evleri" />
+            <div class="landmark-overlay">
+              <span class="landmark-tag">Kadim Mimari</span>
+              <h3>Harran Evleri</h3>
+              <p>Yazın serin, kışın sıcak tutan konik kubbeli kerpiç mimarisiyle dünyaca ünlü yerleşim.</p>
+            </div>
+          </article>
+
+          <article class="landmark-card tilt-card reveal-3d">
+            <img src="assets/kizilkoyun.jpg" alt="Kızılkoyun Mağaraları" />
+            <div class="landmark-overlay">
+              <span class="landmark-tag">Antik Nekropol</span>
+              <h3>Kızılkoyun Mağaraları</h3>
+              <p>Roma dönemine ait kaya mezarları ve akşam ışıklarıyla büyüleyen tarihi taş doku.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D FEATURES -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head reveal-3d">
+          <div class="sec-kicker">AKILLI ŞEHİR ÖZELLİKLERİ</div>
+          <h2 class="sec-title">Tek Uygulamada Tüm Şanlıurfa</h2>
+          <p class="sec-sub">Hem Şanlıurfalıların günlük hayatını kolaylaştıran hem de turistlere eksiksiz rehberlik eden modern mimari.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-card tilt-card reveal-3d">
+            <div class="feat-icon gold"><i class="fas fa-location-crosshairs"></i></div>
+            <h3>Canlı GPS &amp; 3 Dilde Sesli Rehber</h3>
+            <p>Yürürken konumunuzu sürekli takip eder; tarihi yerlere 100m yaklaşınca bildirim gönderir ve Türkçe, İngilizce veya Arapça doğal sesle anlatır.</p>
+          </div>
+
+          <div class="feat-card tilt-card reveal-3d">
+            <div class="feat-icon emerald"><i class="fas fa-bus"></i></div>
+            <h3>42 Hatlı BELSAN &amp; UrfaKart</h3>
+            <p>Karaköprü, Eyyübiye, Haliliye, Maşuk TOKİ, Osmanbey ve Gece hatları; UKOME tarifeleri, gidiş/dönüş durakları ve gömülü UrfaKart canlı takibi.</p>
+          </div>
+
+          <div class="feat-card tilt-card reveal-3d">
+            <div class="feat-icon gold"><i class="fas fa-mosque"></i></div>
+            <h3>Canlı Namaz Vakitleri &amp; Ezan</h3>
+            <p>Diyanet Şanlıurfa canlı vakitleri, saniyelik geri sayım, otomatik ezan vakti bildirimleri ve Dergah / Balıklıgöl cami harita rehberi.</p>
+          </div>
+
+          <div class="feat-card tilt-card reveal-3d">
+            <div class="feat-icon violet"><i class="fas fa-robot"></i></div>
+            <h3>Gemini AI Akıllı Asistan</h3>
+            <p>Google Gemini Interactions API entegrasyonuyla seçili dilde kişisel gezi rotası, yöresel mutfak ve ulaşım sorularına anında yanıt.</p>
+          </div>
+
+          <div class="feat-card tilt-card reveal-3d">
+            <div class="feat-icon crimson"><i class="fas fa-briefcase-medical"></i></div>
+            <h3>Nöbetçi Eczaneler &amp; Acil</h3>
+            <p>Alt menüden tek dokunuşla Şanlıurfa Eczacı Odası günlük nöbetçi eczane listesi, canlı mesafeye göre hastaneler ve 112 / 184 kısayolları.</p>
+          </div>
+
+          <div class="feat-card tilt-card reveal-3d">
+            <div class="feat-icon emerald"><i class="fas fa-cloud-sun"></i></div>
+            <h3>Canlı Hava, Haber &amp; Karanlık Mod</h3>
+            <p>Open-Meteo saatlik/5 günlük tahmin, canlı Şanlıurfa haber akışı, sistem uyumlu Karanlık/Aydınlık mod ve kalıcı AsyncStorage favorileri.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH & CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-panel reveal-3d">
+          <h2>Modern Mobil Mimari ile Geliştirildi</h2>
+          <p>
+            Muhammed Hattab Güneş tarafından React Native, Expo Router ve TypeScript ile geliştirilen Urfa Mobil; hem Android, hem iOS hem de Web platformlarında akıcı çalışacak şekilde tasarlandı.
+          </p>
+          <div class="tech-row">
+            <span class="tech-pill">React Native 0.79</span>
+            <span class="tech-pill">Expo SDK 53</span>
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Gemini AI API</span>
+            <span class="tech-pill">Expo Location &amp; Notifications</span>
+            <span class="tech-pill">Open-Meteo &amp; Diyanet API</span>
+            <span class="tech-pill">AsyncStorage</span>
+          </div>
+          <div class="hero-cta-row" style="justify-content:center; margin-bottom:0;">
+            <a href="../index.html#projects" class="btn-gold">
+              <i class="fas fa-arrow-left"></i> Diğer Projelerime Dön
+            </a>
+            <a href="https://github.com/hattabgunes" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              <i class="fab fa-github"></i> GitHub Profilim
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Urfa Mobil · Şanlıurfa Akıllı Şehir Rehberi — Muhammed Hattab Güneş
+    </div>
+  </footer>
+
+  <script>
+    // ============================
+    // 1. 3D BALIKLIGÖL INTRO + GOLDEN PARTICLES
+    // ============================
+    const introEl = document.getElementById('urfaIntro');
+    const skipBtn = document.getElementById('skipIntroBtn');
+    const replayBtn = document.getElementById('replayIntroBtn');
+    let introTimer = null;
+
+    function finishIntro() {
+      if (!introEl || introEl.classList.contains('exit-warp')) return;
+      clearTimeout(introTimer);
+      introEl.classList.add('exit-warp');
+      document.body.classList.remove('intro-locked');
+      setTimeout(() => {
+        introEl.style.display = 'none';
+      }, 920);
+    }
+
+    function startIntro() {
+      clearTimeout(introTimer);
+      introEl.style.display = 'flex';
+      introEl.classList.remove('exit-warp');
+      document.body.classList.add('intro-locked');
+      // Animasyonları sıfırla
+      const frame = introEl.querySelector('.balikligol-3d-frame');
+      if (frame) {
+        const clone = frame.cloneNode(true);
+        frame.parentNode.replaceChild(clone, frame);
+      }
+      introTimer = setTimeout(finishIntro, 3600);
+    }
+
+    // Portfolyo 3D geçişinden geldiyse çift intro olmasın, direkt vitrini aç; direkt linkle geldiyse tam 3D intro oynat
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('entered') === '1') {
+      introEl.style.display = 'none';
+      document.body.classList.remove('intro-locked');
+    } else {
+      introTimer = setTimeout(finishIntro, 3600);
+    }
+
+    skipBtn.addEventListener('click', finishIntro);
+    replayBtn.addEventListener('click', startIntro);
+
+    // Golden particles on intro & background canvas
+    function initParticles(canvasId, count) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let w, h;
+      const resize = () => {
+        w = c.width = window.innerWidth;
+        h = c.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const pts = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -Math.random() * 0.6 - 0.15,
+        gold: Math.random() > 0.35,
+        a: Math.random() * 0.7 + 0.25,
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(248, 216, 156, ${p.a})`
+            : `rgba(52, 211, 153, ${p.a * 0.85})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    initParticles('introCanvas', 80);
+    initParticles('bgParticles', 55);
+
+    // ============================
+    // 2. 3D SCROLL REVEAL
+    // ============================
+    const revealEls = document.querySelectorAll('.reveal-3d');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => io.observe(el));
+
+    // ============================
+    // 3. 3D TILT CARDS & 3D PHONE
+    // ============================
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(12px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0)';
+      });
+    });
+
+    const phone3d = document.getElementById('phone3d');
+    if (phone3d) {
+      phone3d.parentElement.addEventListener('mousemove', (e) => {
+        const r = phone3d.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        phone3d.style.transform = `rotateY(${x * 24 - 6}deg) rotateX(${-y * 20 + 4}deg)`;
+      });
+      phone3d.parentElement.addEventListener('mouseleave', () => {
+        phone3d.style.transform = 'rotateY(-12deg) rotateX(6deg)';
+      });
+    }
+
+    // ============================
+    // 4. INTERACTIVE PHONE SCREENS
+    // ============================
+    const phoneBody = document.getElementById('phoneBody');
+    const phoneTitle = document.getElementById('phoneTitle');
+
+    const screens = {
+      home: {
+        title: 'Urfa Mobil',
+        html: `
+          <div class="phone-hero-card">
+            <img src="assets/urfa-kale.jpg" alt="Urfa Kalesi" />
+            <div class="ov">
+              <span>Tarihin Sıfır Noktası</span>
+              <strong>Şanlıurfa'yı Keşfet</strong>
+            </div>
+          </div>
+          <div class="phone-mini-card teal">
+            <h4><span>🕌 Namaz Vakitleri</span><span style="color:#fde68a">Diyanet</span></h4>
+            <div class="phone-prayer-row">
+              <div class="phone-prayer-slot">İmsak<br/><b>05:59</b></div>
+              <div class="phone-prayer-slot">Öğle<br/><b>12:26</b></div>
+              <div class="phone-prayer-slot">Akşam<br/><b>17:17</b></div>
+            </div>
+          </div>
+          <div class="phone-mini-card">
+            <h4><span>⭐ Günün Önerisi</span></h4>
+            <p>Balıklıgöl gün batımı yürüyüşü ve Gümrük Hanı'nda menengiç kahvesi.</p>
+          </div>
+        `
+      },
+      places: {
+        title: 'Tarihi Yerler',
+        html: `
+          <div class="phone-mini-card teal">
+            <h4><span>📡 Canlı GPS Rehber</span><span>100m</span></h4>
+            <p>Yaklaşınca TR / EN / AR doğal sesli anlatım otomatik başlar.</p>
+          </div>
+          <div class="phone-mini-card">
+            <h4><span>🗿 Göbeklitepe</span><span style="color:#5eead4">UNESCO</span></h4>
+            <p>M.Ö. 9600 • 08:30 - 19:00 · 🔊 Sesli Dinle · 🗺️ Harita</p>
+          </div>
+          <div class="phone-mini-card">
+            <h4><span>🐟 Balıklıgöl</span><span style="color:#fde68a">7/24</span></h4>
+            <p>Hz. İbrahim'in kutsal gölü ve Rızvaniye Külliyesi.</p>
+          </div>
+          <div class="phone-mini-card">
+            <h4><span>🏰 Urfa Kalesi</span><span>09:00</span></h4>
+            <p>Damlacık Dağı eteğinden panoramik Şanlıurfa manzarası.</p>
+          </div>
+        `
+      },
+      transit: {
+        title: 'Ulaşım (42 Hat)',
+        html: `
+          <div class="phone-mini-card">
+            <h4><span>💳 UrfaKart Tarife</span><span style="color:#fde68a">UKOME</span></h4>
+            <p>Tam: <b>30 ₺</b> · Öğrenci: <b>18 ₺</b> · Temassız: <b>38 ₺</b> · Ring: <b>20 ₺</b></p>
+          </div>
+          <div class="phone-mini-card">
+            <h4><span>🚌 63 · Balıklıgöl Ring</span><span style="color:#4ade80">~5 dk</span></h4>
+            <p>Balıklıgöl → Haşimiye → Divanyolu → Abide Aktarma</p>
+          </div>
+          <div class="phone-mini-card">
+            <h4><span>🚌 90 · Osmanbey Kampüsü</span><span style="color:#4ade80">~8 dk</span></h4>
+            <p>Abide → Yenişehir → Mardin Yolu → Harran Ünv.</p>
+          </div>
+          <div class="phone-mini-card teal">
+            <h4><span>📡 UrfaKart Canlı Takip</span></h4>
+            <p>Otobüsüm Nerede &amp; Akıllı Durak uygulama içinde gömülü.</p>
+          </div>
+        `
+      },
+      ai: {
+        title: 'Gemini AI Asistan',
+        html: `
+          <div class="phone-mini-card" style="background:#261d14; border-color:#e8a34955">
+            <h4><span>👤 Siz</span></h4>
+            <p>1 günlük Şanlıurfa gezi rotası önerir misin?</p>
+          </div>
+          <div class="phone-mini-card teal">
+            <h4><span>✨ Gemini AI</span><span style="color:#fde68a">TR/EN/AR</span></h4>
+            <p>Sabah Haşimiye'de ciğer + Balıklıgöl, öğle Gümrük Hanı &amp; Arkeoloji Müzesi, ikindi Göbeklitepe, akşam Urfa Kalesi &amp; Sıra Gecesi!</p>
+          </div>
+          <div class="phone-mini-card">
+            <h4><span>🏥 Nöbetçi Eczane &amp; Hava</span></h4>
+            <p>Canlı Open-Meteo hava durumu ve günlük nöbetçi eczaneler tek tıkla.</p>
+          </div>
+        `
+      }
+    };
+
+    function renderPhone(key) {
+      const s = screens[key] || screens.home;
+      phoneTitle.textContent = s.title;
+      phoneBody.innerHTML = s.html;
+      document.querySelectorAll('.phone-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.screen === key);
+      });
+    }
+
+    document.querySelectorAll('.phone-tab').forEach(btn => {
+      btn.addEventListener('click', () => renderPhone(btn.dataset.screen));
+    });
+    renderPhone('home');
+  </script>
+</body>
+</html>
