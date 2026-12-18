@@ -508,6 +508,10 @@ body.portal-locked {
   gap: 3.5rem;
   align-items: center;
 }
+.split-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
 
 .eyebrow {
   display: inline-flex;
@@ -1049,6 +1053,8 @@ body.portal-locked {
   .support-typed { min-height: 4.9em; font-size: 0.83rem; line-height: 1.48; }
 
   .screen-tabs {
+    width: 100%;
+    max-width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
