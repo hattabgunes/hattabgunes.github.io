@@ -58,6 +58,7 @@ const Game = (() => {
     btnBuyUnlimited: document.getElementById('btn-buy-unlimited'),
     gameLivesPill: document.getElementById('game-lives-pill'),
     gameLivesCount: document.getElementById('game-lives-count'),
+    btnMapMusic: document.getElementById('btn-map-music'),
     btnMapSound: document.getElementById('btn-map-sound'),
     btnGameSound: document.getElementById('btn-game-sound'),
     btnBackMap: document.getElementById('btn-back-map'),
@@ -433,6 +434,13 @@ const Game = (() => {
       els.btnMapSound.textContent = on ? '🔊' : '🔇';
       els.btnGameSound.textContent = on ? '🔊' : '🔇';
     };
+    if (els.btnMapMusic) {
+      els.btnMapMusic.addEventListener('click', () => {
+        const on = SoundFX.toggleMusic();
+        els.btnMapMusic.textContent = on ? '♪' : '♪✕';
+        els.btnMapMusic.style.opacity = on ? '1' : '0.45';
+      });
+    }
     els.btnMapSound.addEventListener('click', toggleSound);
     els.btnGameSound.addEventListener('click', toggleSound);
 
@@ -742,6 +750,7 @@ const Game = (() => {
 
     showSpeech(Characters.getLine(save.character, 'calm'));
     running = true;
+    SoundFX.startMusic(waterLevel >= 70 ? 'danger' : 'normal');
     lastTs = performance.now();
     rafId = requestAnimationFrame(gameLoop);
   }
@@ -749,6 +758,7 @@ const Game = (() => {
   function stopLevel() {
     running = false;
     hammerActive = false;
+    SoundFX.stopMusic();
     if (els.hammerHintBanner) els.hammerHintBanner.classList.add('hidden');
     cancelAnimationFrame(rafId);
     clearTimeout(speechTimer);
@@ -906,9 +916,10 @@ const Game = (() => {
     els.waterLayer.style.height = `${Math.min(96, Math.max(6, waterLevel))}%`;
     els.waterPercentText.textContent = `${pct}%`;
 
-    const isDanger = waterLevel >= 72;
+    const isDanger = waterLevel >= 70;
     els.dangerVignette.classList.toggle('active', isDanger);
     els.waterMeterPill.classList.toggle('danger', isDanger);
+    if (running) SoundFX.setMusicIntensity(isDanger ? 'danger' : 'normal');
   }
 
   function updateDrainUI() {
