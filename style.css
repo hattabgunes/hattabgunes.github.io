@@ -817,36 +817,50 @@ body.impact-shaking {
 /* ========= RESPONSIVE ========= */
 @media (max-width: 900px) {
   .about-grid   { grid-template-columns: 1fr; text-align: center; }
+  .code-block,
+  .code-header,
+  .code-content { text-align: left !important; }
   .skills-grid  { grid-template-columns: 1fr; }
   .projects-grid{ grid-template-columns: 1fr; }
-  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .about-stats  { justify-content: center; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .about-stats  { justify-content: center; flex-wrap: wrap; }
   .code-block   { max-width: 100%; overflow: hidden; }
   .code-content { font-size: 0.78rem; padding: 1rem; }
 }
 
 @media (max-width: 640px) {
+  .navbar { padding: 0.85rem 5%; }
+  .navbar.scrolled,
+  .navbar.menu-open {
+    padding: 0.85rem 5%;
+    background: #090e1c;
+  }
   .nav-links {
     display: none; flex-direction: column;
     position: absolute; top: 100%; left: 0; right: 0;
-    background: rgba(10,14,26,0.98);
-    backdrop-filter: blur(20px);
-    padding: 1.5rem 6% 2rem; gap: 1.2rem;
+    background: #090e1c;
+    backdrop-filter: none;
+    padding: 1.25rem 6% 1.65rem; gap: 1rem;
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.85);
     width: 100%;
+    z-index: 1002;
   }
   .nav-links.open { display: flex; }
-  .nav-links a { display: block; padding: 0.35rem 0; font-size: 1rem; }
+  .nav-links a { display: block; padding: 0.45rem 0; font-size: 1rem; color: var(--text); }
   .hamburger { display: flex; }
-  .hero-btns { flex-direction: column; align-items: center; width: 100%; }
-  .hero-btns .btn { width: 100%; max-width: 280px; justify-content: center; }
-  .hero-scroll { display: none; }
-  .hero-content { padding: 0 1.2rem; width: 100%; }
-  .hero-name { font-size: clamp(1.8rem, 8vw, 3rem); word-break: break-word; }
-  .hero-title { font-size: clamp(1rem, 5vw, 1.5rem); }
-  .hero-desc { font-size: 0.88rem; }
-  section { padding: 3.5rem 0; }
+  .hero { min-height: 100svh; height: auto; padding: 5.5rem 0 3.2rem; }
+  .hero-btns { flex-direction: column; align-items: center; width: 100%; gap: 0.85rem; }
+  .hero-btns .btn { width: 100%; max-width: 290px; justify-content: center; }
+  .hero-scroll,
+  .scroll-indicator { display: none !important; }
+  .hero-content { padding: 0 1.25rem; width: 100%; }
+  .hero-greeting { font-size: 0.95rem; }
+  .hero-name { font-size: clamp(1.75rem, 7.8vw, 2.6rem); word-break: break-word; }
+  .hero-title { font-size: clamp(1rem, 4.8vw, 1.35rem); }
+  .hero-desc { font-size: 0.9rem; margin-bottom: 1.6rem; }
+  section { padding: 3.4rem 0; }
+  .container { padding: 0 5%; }
 
   /* ABOUT */
   .about-image {
@@ -857,10 +871,10 @@ body.impact-shaking {
     overflow: hidden;
   }
   .image-wrapper {
-    width: min(160px, 55vw) !important;
-    height: min(160px, 55vw) !important;
-    max-width: 55vw !important;
-    max-height: 55vw !important;
+    width: min(160px, 52vw) !important;
+    height: min(160px, 52vw) !important;
+    max-width: 52vw !important;
+    max-height: 52vw !important;
   }
   .image-border {
     inset: -5px;
@@ -868,26 +882,38 @@ body.impact-shaking {
     height: calc(100% + 10px) !important;
     top: -5px !important; left: -5px !important;
   }
-  .about-stats { gap: 1rem; padding: 0 0.5rem; }
-  .stat-num { font-size: 1.4rem; }
+  .about-stats { gap: 1rem 1.4rem; padding: 0 0.25rem; }
+  .stat-num { font-size: 1.35rem; }
   .stat-label { font-size: 0.72rem; }
 
   /* CODE BLOCK */
   .code-block { max-width: 100%; overflow: hidden; }
   .code-content {
-    font-size: 0.68rem;
-    padding: 0.8rem;
+    font-size: 0.72rem;
+    padding: 0.85rem;
     overflow-x: auto;
     white-space: pre;
     word-break: normal;
   }
   .about-text { max-width: 100%; overflow: hidden; }
 
-  .skills-grid { grid-template-columns: 1fr; }
-  .projects-grid { grid-template-columns: 1fr; }
-  .contact-grid { grid-template-columns: 1fr; }
-  .section-title { font-size: 1.6rem; }
-  .tech-tags { gap: 0.5rem; }
+  .skills-grid,
+  .projects-grid,
+  .contact-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .skill-card,
+  .project-card { padding: 1.35rem; }
+  .project-cta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.35;
+    padding: 0.68rem 0.9rem;
+  }
+  .contact-form { padding: 1.35rem; }
+  .footer { padding: 2rem 5%; }
+  .section-title { font-size: 1.55rem; margin-bottom: 2rem; }
+  .tech-tags { gap: 0.45rem; }
   .tag { font-size: 0.72rem; padding: 0.3rem 0.7rem; }
 }
 

@@ -23,6 +23,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -30,7 +32,18 @@ body {
   background: radial-gradient(circle at 50% 0%, #071b42 0%, #020817 55%, #01040e 100%);
   color: var(--text);
   line-height: 1.6;
+  max-width: 100%;
   overflow-x: hidden;
+}
+
+code {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85em;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  padding: 0.08rem 0.36rem;
+  border-radius: 5px;
 }
 
 body.portal-locked {
@@ -134,6 +147,9 @@ body.portal-locked {
   position: relative;
   z-index: 5;
   flex: 1;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1049,13 +1065,152 @@ body.portal-locked {
   }
 }
 
-@media (max-width: 560px) {
-  .hero-metrics {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .portal-overlay {
+    padding: 0.9rem 4%;
+  }
+  .portal-top-info {
+    gap: 0.5rem;
+  }
+  .portal-back {
+    font-size: 0.78rem;
+    padding: 0.42rem 0.78rem;
+  }
+  .portal-badge {
+    font-size: 0.7rem;
+    padding: 0.34rem 0.72rem;
+  }
+  .laptop-3d {
+    width: min(296px, 75vw);
   }
   .laptop-base {
-    height: 82px;
+    height: 76px;
+    padding: 8px 14px;
+    gap: 6px;
   }
+  .portal-hint {
+    font-size: 0.78rem;
+    padding: 0 0.5rem;
+  }
+
+  .nav-inner {
+    padding: 0.72rem 4%;
+    gap: 0.5rem;
+  }
+  .back-link,
+  .replay-btn {
+    font-size: 0.76rem;
+    padding: 0.4rem 0.72rem;
+  }
+  .brand-name {
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+  }
+
+  .section {
+    padding: 2.6rem 0;
+  }
+  .container {
+    padding: 0 4.5%;
+  }
+  .hero-grid {
+    gap: 1.65rem;
+  }
+  .hero-copy h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+  .lead {
+    font-size: 0.94rem;
+    margin-bottom: 1.15rem;
+  }
+  .demo-actions {
+    flex-direction: column;
+  }
+  .demo-actions .anka-btn,
+  .hero-download-btn,
+  .bottom-cta .anka-btn,
+  .sfx-buttons .anka-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .form-switch-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  .metric-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.95rem;
+  }
+  .metric-card span {
+    text-align: right;
+  }
+  .anka-canvas-wrap {
+    height: 310px;
+  }
+  .anka-win-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.76rem;
+  }
+  .live-status-strip {
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+  }
+  .glass-card {
+    padding: 1.25rem;
+  }
+  .sfx-buttons {
+    flex-direction: column;
+  }
+  .voice-profiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+  }
+  .dialogue-feed {
+    padding: 1rem;
+  }
+  .download-warning-box,
+  .download-warning-box.compact {
+    padding: 0.9rem 1rem;
+  }
+}
+
+.hero-download-wrap {
+  margin-bottom: 1.05rem;
+}
+
+.hero-download-btn {
+  width: 100%;
+  padding: 0.88rem 1.2rem;
+  font-size: 0.94rem;
+}
+
+.download-warning-box.compact {
+  margin: 0.7rem 0 0;
+  padding: 0.82rem 1rem;
+}
+
+.download-warning-box.compact .warning-title {
+  font-size: 0.86rem;
+  margin-bottom: 0.3rem;
+}
+
+.download-warning-box.compact p {
+  font-size: 0.8rem;
+  line-height: 1.48;
 }
 
 

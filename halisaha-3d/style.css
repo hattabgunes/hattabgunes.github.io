@@ -23,12 +23,15 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--text);
+  max-width: 100%;
   overflow-x: hidden;
   line-height: 1.6;
   animation: pageReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -390,6 +393,8 @@ body {
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .score-sep {
   color: #475569;
@@ -1183,6 +1188,55 @@ body {
 }
 @media (max-width: 680px) {
   .controls-grid, .lm-columns { grid-template-columns: 1fr; }
-  .nav-link { display: none; }
+  .nav-link,
+  .badge-private-nav { display: none; }
+  .nav-inner {
+    padding: 10px 14px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .back-pill,
+  .btn-win-nav {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    min-width: 0;
+    gap: 6px;
+  }
+  .brand-title {
+    font-size: 0.84rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .container { padding: 0 16px; }
+  .hero-section { padding: 28px 0 42px; }
+  .scoreboard-pill {
+    gap: 8px;
+    padding: 6px 12px;
+  }
+  .score-display { font-size: 1.15rem; }
+  .match-clock { font-size: 0.92rem; }
+  .install-code {
+    padding: 14px;
+    font-size: 0.74rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-bottom: 10px;
+  }
+  .install-actions {
+    padding: 0 14px 16px;
+  }
+  .btn-primary-emerald,
+  .btn-ghost {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
   .stage-overlay-hint { display: none; }
 }

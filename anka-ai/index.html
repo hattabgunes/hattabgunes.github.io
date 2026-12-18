@@ -7,7 +7,7 @@
   <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen Anka AI: çift alkışla aktifleşen, 3D mavi atomik insan suretine dönüşen ve davudi sesle konuşan masaüstü yapay zeka uygulaması." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="app.css?v=20261210_6" />
+  <link rel="stylesheet" href="app.css?v=20261218_1" />
 </head>
 <body class="portal-locked">
 
@@ -98,6 +98,7 @@
         </div>
         <nav class="section-nav" aria-label="Bölümler">
           <a href="#live-demo">Canlı Sahne</a>
+          <a href="#download">İndir v0.1.5</a>
           <a href="#features">Yetenekler</a>
           <a href="#voice-studio">Davudi Ses</a>
           <a href="#architecture">Mimari</a>
@@ -137,9 +138,19 @@
             <button type="button" id="formSunBtn" class="anka-btn mini">☀️ Güneş</button>
           </div>
 
-          <div class="scroll-download-hint">
-            <i class="fas fa-arrow-down"></i>
-            <span>İndirmek için en alta kaydır</span>
+          <div class="hero-download-wrap" id="download">
+            <a href="downloads/Anka-Setup-0.1.5.exe" download="Anka-Setup-0.1.5.exe" class="anka-btn download hero-download-btn">
+              <i class="fas fa-download"></i> <span>Anka Setup v0.1.5 İndir (Windows x64 · 87 MB)</span>
+            </a>
+            <div class="download-warning-box compact">
+              <div class="warning-title">
+                <i class="fas fa-shield-alt"></i>
+                <span>Lütfen okumadan indirmeyin</span>
+              </div>
+              <p>
+                Anka AI bireysel geliştirici projesi olduğu için ücretli dijital imza (Code Signing) içermez; indirirken tarayıcıda veya kurulumda Windows SmartScreen uyarısı görebilirsiniz. Güvenlidir — indirirken <strong>"Sakla / Yine de sakla"</strong>, açarken <strong>"Ek bilgi → Yine de çalıştır"</strong> adımlarını seçin. Kurulum sonrası <strong>API Key Al</strong> butonundan Gemini anahtarını girip başlatabilirsiniz.
+              </p>
+            </div>
           </div>
 
           <div class="live-status-strip">
@@ -204,7 +215,7 @@
           <article class="glass-card reveal-up">
             <div class="card-icon"><i class="fas fa-hands-clapping"></i></div>
             <h3>2 veya 3 Alkışla Aç · Komutla Kapa</h3>
-            <p>Ayarlardan `2` veya `3` alkışla uyandırma seçilebilir. Konuşurken kapanmaz; <strong>"Anka kapanabilirsin"</strong> ile uyur, alt sekmedeyken <strong>"Anka ortaya çık"</strong> ile öne gelir.</p>
+            <p>Ayarlardan <code>2</code> veya <code>3</code> alkışla uyandırma seçilebilir. Konuşurken kapanmaz; <strong>"Anka kapanabilirsin"</strong> ile uyur, alt sekmedeyken <strong>"Anka ortaya çık"</strong> ile öne gelir.</p>
           </article>
 
           <article class="glass-card reveal-up">
@@ -216,7 +227,7 @@
           <article class="glass-card reveal-up">
             <div class="card-icon"><i class="fas fa-compact-disc"></i></div>
             <h3>Çift Yönlü Transform Sesi</h3>
-            <p>Atomlar birleşirken sentezlenen derin stereo transform sesi çalar; dağılırken ise aynı sesin matematiksel olarak tam tersi (`reverse`) oynatılır.</p>
+            <p>Atomlar birleşirken sentezlenen derin stereo transform sesi çalar; dağılırken ise aynı sesin matematiksel olarak tam tersi (<code>reverse</code>) oynatılır.</p>
           </article>
 
           <article class="glass-card reveal-up">
@@ -234,7 +245,7 @@
           <article class="glass-card reveal-up">
             <div class="card-icon"><i class="fas fa-brain"></i></div>
             <h3>Davudi Ses, Hafıza &amp; Canlı Bilgi</h3>
-            <p>`gemini-3.8-live` ve `140 Hz` davudi DSP ile konuşur. Önceki sohbetleri hafızasında tutar; anlık hava durumu, mali mevzuat ve hukuk sorularını yanıtlar.</p>
+            <p><code>gemini-3.8-live</code> ve <code>140 Hz</code> davudi DSP ile konuşur. Önceki sohbetleri hafızasında tutar; anlık hava durumu, mali mevzuat ve hukuk sorularını yanıtlar.</p>
           </article>
         </div>
       </div>
@@ -306,26 +317,13 @@
         </div>
 
         <div class="bottom-cta reveal-up">
-          <a href="downloads/Anka-Setup-0.1.5.exe" download="Anka-Setup-0.1.5.exe" class="anka-btn primary">
-            <i class="fas fa-download"></i> <span>Anka Setup v0.1.5 İndir (Windows x64 · 87 MB)</span>
+          <a href="#download" class="anka-btn download">
+            <i class="fas fa-arrow-up"></i> <span>Yukarı Çık · Windows v0.1.5 İndir</span>
           </a>
           <a href="../index.html#projects" class="anka-btn primary">
-            <i class="fas fa-arrow-left"></i> Portföydeki Diğer Projelere Dön
+            <i class="fas fa-arrow-left"></i> <span>Portföydeki Diğer Projelere Dön</span>
           </a>
         </div>
-        <div class="download-warning-box reveal-up">
-          <div class="warning-title">
-            <i class="fas fa-shield-alt"></i>
-            <span>Lütfen okumadan indirmeyin</span>
-          </div>
-          <p>
-            Anka AI bireysel bir geliştirici projesi olduğu için ücretli dijital imza sertifikası (Code Signing) içermez; bu nedenle indirirken tarayıcıda veya açarken Windows SmartScreen'de güvenlik uyarısı görebilirsiniz. Uygulama tamamen güvenlidir — indirirken <strong>"Sakla / Yine de sakla"</strong>, kurulumu başlatırken <strong>"Ek bilgi → Yine de çalıştır"</strong> adımlarını seçerek güvenle kurabilirsiniz.
-          </p>
-        </div>
-
-        <p class="download-note reveal-up">
-          Kurulum sonrası uygulama içindeki <strong>API Key Al</strong> butonundan kendi Gemini API anahtarını bağlayarak Anka'yı hemen konuşturabilirsin.
-        </p>
       </div>
     </section>
 
