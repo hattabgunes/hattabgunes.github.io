@@ -75,6 +75,15 @@ const SoundFX = (() => {
     tone(920, 0.18, 'square', 0.04, 0.03, 360);
   }
 
+  function hammerSmash() {
+    tone(140, 0.16, 'sawtooth', 0.16, 0, 55);
+    tone(880, 0.14, 'triangle', 0.12, 0.03, 1320);
+  }
+
+  function shuffleChime() {
+    [392, 523.25, 659.25].forEach((n, i) => tone(n, 0.12, 'triangle', 0.12, i * 0.05));
+  }
+
   function win() {
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((n, i) => tone(n, 0.22, 'triangle', 0.15, i * 0.09));
@@ -95,5 +104,5 @@ const SoundFX = (() => {
     return enabled;
   }
 
-  return { click, swap, invalid, match, pumpBlast, pinPull, waterDrain, sizzle, win, lose, toggle, isEnabled };
+  return { click, swap, invalid, match, pumpBlast, pinPull, waterDrain, sizzle, hammerSmash, shuffleChime, win, lose, toggle, isEnabled };
 })();

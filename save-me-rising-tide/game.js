@@ -15,7 +15,8 @@ const Game = (() => {
     lives: MAX_LIVES,
     nextLifeAt: null,
     purchasedCharacters: [],
-    unlimitedLives: false
+    unlimitedLives: false,
+    boosters: { valve: 3, hammer: 3, shuffle: 3 }
   };
 
   let currentLevel = null;
@@ -23,6 +24,8 @@ const Game = (() => {
   let waterLevel = 15;
   let drainProgress = 0;
   let running = false;
+  let isMatch3Active = false;
+  let hammerActive = false;
   let rafId = null;
   let lastTs = 0;
   let currentMood = 'calm';
@@ -114,7 +117,15 @@ const Game = (() => {
     btnStoreAndroid: document.getElementById('btn-store-android'),
     btnStoreIos: document.getElementById('btn-store-ios'),
     storeToast: document.getElementById('store-toast'),
-    btnDownloadClose: document.getElementById('btn-download-close')
+    btnDownloadClose: document.getElementById('btn-download-close'),
+
+    hammerHintBanner: document.getElementById('hammer-hint-banner'),
+    btnValve: document.getElementById('btn-booster-valve'),
+    btnHammer: document.getElementById('btn-booster-hammer'),
+    btnShuffle: document.getElementById('btn-booster-shuffle'),
+    countValve: document.getElementById('count-valve'),
+    countHammer: document.getElementById('count-hammer'),
+    countShuffle: document.getElementById('count-shuffle')
   };
 
   function init() {
@@ -141,6 +152,15 @@ const Game = (() => {
         if (save.lives < 0) save.lives = 0;
         if (!Array.isArray(save.purchasedCharacters)) save.purchasedCharacters = [];
         save.unlimitedLives = Boolean(save.unlimitedLives);
+        if (!save.boosters || typeof save.boosters !== 'object') {
+          save.boosters = { valve: 3, hammer: 3, shuffle: 3 };
+        } else {
+          save.boosters = {
+            valve: typeof save.boosters.valve === 'number' ? save.boosters.valve : 3,
+            hammer: typeof save.boosters.hammer === 'number' ? save.boosters.hammer : 3,
+            shuffle: typeof save.boosters.shuffle === 'number' ? save.boosters.shuffle : 3
+          };
+        }
       }
     } catch (_) {}
     if (WEB_DEMO_MAX_LEVEL && save.unlockedLevel > WEB_DEMO_MAX_LEVEL) {
@@ -498,6 +518,68 @@ const Game = (() => {
     });
 
     els.btnUnlimitedConfirm.addEventListener('click', purchaseUnlimitedLives);
+
+    if (els.btnValve) {
+      els.btnValve.addEventListener('click', () => {
+        if (!running) return;
+        setHammerActive(false);
+        if (save.boosters.valve <= 0) {
+          SoundFX.invalid();
+          spawnFloatText('Vana kalmadı!');
+          return;
+        }
+        save.boosters.valve -= 1;
+        persistSave();
+        waterLevel = Math.max(6, waterLevel - 30);
+        updateWaterUI();
+        SoundFX.waterDrain();
+        spawnFloatText('-30% SU! VANA');
+        triggerHappyReaction('Vana açıldı! Su hızla iniyor!');
+        updateBoosterUI();
+      });
+    }
+
+    if (els.btnHammer) {
+      els.btnHammer.addEventListener('click', () => {
+        if (!running || !isMatch3Active) {
+          SoundFX.invalid();
+          return;
+        }
+        if (hammerActive) {
+          SoundFX.click();
+          setHammerActive(false);
+          return;
+        }
+        if (save.boosters.hammer <= 0) {
+          SoundFX.invalid();
+          spawnFloatText('Çekiç kalmadı!');
+          return;
+        }
+        SoundFX.click();
+        setHammerActive(true);
+      });
+    }
+
+    if (els.btnShuffle) {
+      els.btnShuffle.addEventListener('click', () => {
+        if (!running || !isMatch3Active) {
+          SoundFX.invalid();
+          return;
+        }
+        setHammerActive(false);
+        if (save.boosters.shuffle <= 0) {
+          SoundFX.invalid();
+          spawnFloatText('Karıştırıcı kalmadı!');
+          return;
+        }
+        if (Match3Engine.shuffleBoard()) {
+          save.boosters.shuffle -= 1;
+          persistSave();
+          spawnFloatText('TAHTA KARIŞTIRILDI!');
+          updateBoosterUI();
+        }
+      });
+    }
   }
 
   function showScreen(name) {
@@ -644,6 +726,8 @@ const Game = (() => {
 
   function stopLevel() {
     running = false;
+    hammerActive = false;
+    if (els.hammerHintBanner) els.hammerHintBanner.classList.add('hidden');
     cancelAnimationFrame(rafId);
     clearTimeout(speechTimer);
     victoryTimers.forEach((t) => clearTimeout(t));
@@ -652,18 +736,51 @@ const Game = (() => {
     PinPuzzleEngine.stop();
   }
 
+  function updateBoosterUI() {
+    if (!els.countValve) return;
+    els.countValve.textContent = save.boosters.valve;
+    els.countHammer.textContent = save.boosters.hammer;
+    els.countShuffle.textContent = save.boosters.shuffle;
+
+    els.btnValve.classList.toggle('disabled', save.boosters.valve <= 0);
+    els.btnHammer.classList.toggle('disabled', !isMatch3Active || save.boosters.hammer <= 0);
+    els.btnShuffle.classList.toggle('disabled', !isMatch3Active || save.boosters.shuffle <= 0);
+
+    els.btnHammer.classList.toggle('active', hammerActive);
+    if (els.hammerHintBanner) els.hammerHintBanner.classList.toggle('hidden', !hammerActive);
+  }
+
+  function setHammerActive(flag) {
+    hammerActive = Boolean(flag) && isMatch3Active && running;
+    Match3Engine.setHammerMode(hammerActive);
+    updateBoosterUI();
+  }
+
   function activateMatch3Mode() {
+    isMatch3Active = true;
+    hammerActive = false;
     els.match3ProgressWrap.classList.remove('hidden');
     els.match3Container.classList.remove('hidden');
     els.pinInfoBar.classList.add('hidden');
     els.pinContainer.classList.add('hidden');
 
     Match3Engine.init(els.match3Board, currentLevel, {
-      onMatch: handleMatch3Result
+      onMatch: handleMatch3Result,
+      onHammerUsed: () => {
+        if (save.boosters.hammer > 0) save.boosters.hammer -= 1;
+        hammerActive = false;
+        persistSave();
+        updateBoosterUI();
+        triggerScreenShake();
+        spawnFloatText('ÇEKİÇ DARBESİ!');
+      }
     });
+    updateBoosterUI();
   }
 
   function activatePinMode(puzzleId) {
+    isMatch3Active = false;
+    hammerActive = false;
     els.match3ProgressWrap.classList.add('hidden');
     els.match3Container.classList.add('hidden');
     els.pinInfoBar.classList.remove('hidden');
@@ -680,6 +797,7 @@ const Game = (() => {
       onWin: () => handleVictory(),
       onFail: (reason) => handleDefeat(reason)
     });
+    updateBoosterUI();
   }
 
   function handleMatch3Result({ clearedCount, combo, isBig }) {
@@ -831,6 +949,20 @@ const Game = (() => {
     if (currentLevel.id >= save.unlockedLevel && currentLevel.id < maxAllowedLevel) {
       save.unlockedLevel = currentLevel.id + 1;
     }
+
+    // Grant +1 to the lowest-count booster (max 9) as a victory reward
+    const boosterOrder = ['valve', 'hammer', 'shuffle'];
+    const boosterLabels = { valve: 'Vana', hammer: 'Çekiç', shuffle: 'Karıştır' };
+    let rewardKey = boosterOrder[0];
+    boosterOrder.forEach((k) => {
+      if (save.boosters[k] < save.boosters[rewardKey]) rewardKey = k;
+    });
+    let rewardText = '';
+    if (save.boosters[rewardKey] < 9) {
+      save.boosters[rewardKey] += 1;
+      rewardText = ` Ödül: +1 ${boosterLabels[rewardKey]}!`;
+    }
+
     persistSave();
 
     const newlyUnlocked = Characters.LIST.find((id) => {
@@ -866,6 +998,7 @@ const Game = (() => {
       if (newlyUnlocked) {
         msg += ` Yeni karakter açıldı: ${Characters.META[newlyUnlocked].name}!`;
       }
+      if (rewardText) msg += rewardText;
       showResultModal(true, stars, msg);
     }, 1680));
   }

@@ -13,6 +13,7 @@ const Match3Engine = (() => {
   let selected = null;
   let busy = false;
   let active = false;
+  let hammerMode = false;
   let hintTimer = null;
   let pointerStart = null;
 
@@ -39,6 +40,8 @@ const Match3Engine = (() => {
     selected = null;
     busy = false;
     active = true;
+    hammerMode = false;
+    if (boardEl) boardEl.classList.remove('hammer-mode');
 
     buildInitialBoard();
     render();
@@ -48,9 +51,19 @@ const Match3Engine = (() => {
   function stop() {
     active = false;
     busy = false;
+    hammerMode = false;
     selected = null;
     clearTimeout(hintTimer);
+    if (boardEl) boardEl.classList.remove('hammer-mode');
     if (fxEl) fxEl.innerHTML = '';
+  }
+
+  function setHammerMode(enabled) {
+    hammerMode = Boolean(enabled) && active;
+    selected = null;
+    clearHints();
+    if (boardEl) boardEl.classList.toggle('hammer-mode', hammerMode);
+    render();
   }
 
   function buildInitialBoard() {
@@ -171,6 +184,11 @@ const Match3Engine = (() => {
 
   function onPointerUp(e, r, c) {
     if (!active || busy || !pointerStart) return;
+    if (hammerMode) {
+      pointerStart = null;
+      smashWithHammer(r, c);
+      return;
+    }
     const dx = e.clientX - pointerStart.x;
     const dy = e.clientY - pointerStart.y;
     const startR = pointerStart.r;
@@ -465,7 +483,56 @@ const Match3Engine = (() => {
     }
   }
 
+  async function smashWithHammer(r, c) {
+    if (!active || busy || !board[r] || !board[r][c]) return;
+    hammerMode = false;
+    if (boardEl) boardEl.classList.remove('hammer-mode');
+    selected = null;
+    busy = true;
+    clearTimeout(hintTimer);
+
+    if (callbacks && callbacks.onHammerUsed) callbacks.onHammerUsed();
+    SoundFX.hammerSmash();
+
+    const cellColor = board[r][c].color;
+    spawnShardsAt(r, c, cellColor, true);
+    const el = getCellEl(r, c);
+    if (el) el.classList.add('popping');
+
+    await wait(170);
+    if (!active) return;
+
+    board[r][c] = null;
+    if (callbacks && callbacks.onMatch) {
+      callbacks.onMatch({ clearedCount: 3, combo: 1, isBig: true, source: 'hammer' });
+    }
+
+    applyGravityAndRefill();
+    render();
+    await wait(190);
+    await resolveBoard(2);
+    finishTurn();
+  }
+
+  function shuffleBoard() {
+    if (!active || busy) return false;
+    hammerMode = false;
+    if (boardEl) boardEl.classList.remove('hammer-mode');
+    selected = null;
+    clearHints();
+    shuffleColors();
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        if (board[r][c]) board[r][c].fresh = true;
+      }
+    }
+    render();
+    SoundFX.shuffleChime();
+    scheduleHint();
+    return true;
+  }
+
   function wait(ms) { return new Promise((res) => setTimeout(res, ms)); }
 
-  return { init, stop };
+  return { init, stop, setHammerMode, shuffleBoard };
 })();
