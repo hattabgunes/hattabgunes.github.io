@@ -156,6 +156,16 @@ const Game = (() => {
       StoreBilling.init({ onEntitlements: applyStoreEntitlements });
     }
     initNativeBridge();
+    dismissSplash();
+  }
+
+  function dismissSplash() {
+    const splash = document.getElementById('app-splash');
+    if (!splash) return;
+    setTimeout(() => {
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.remove(), 420);
+    }, 750);
   }
 
   function showToast(msg, duration = 2600) {

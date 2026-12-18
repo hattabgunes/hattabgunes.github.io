@@ -16,7 +16,7 @@ const Match3Engine = (() => {
   let hammerMode = false;
   let heroPower = {};
   let hintTimer = null;
-  let pointerStart = null;
+  let dragState = null;
 
   function randomColor() {
     return Math.floor(Math.random() * config.colors);
@@ -28,7 +28,9 @@ const Match3Engine = (() => {
       special: null, // 'pump' | 'super'
       ice: false,
       lock: false,
-      fresh: false
+      fresh: false,
+      dropRows: 0,
+      shuffled: false
     };
   }
 
@@ -55,6 +57,7 @@ const Match3Engine = (() => {
     busy = false;
     hammerMode = false;
     selected = null;
+    dragState = null;
     clearTimeout(hintTimer);
     if (boardEl) boardEl.classList.remove('hammer-mode');
     if (fxEl) fxEl.innerHTML = '';
@@ -63,6 +66,7 @@ const Match3Engine = (() => {
   function setHammerMode(enabled) {
     hammerMode = Boolean(enabled) && active;
     selected = null;
+    dragState = null;
     clearHints();
     if (boardEl) boardEl.classList.toggle('hammer-mode', hammerMode);
     render();
@@ -94,6 +98,12 @@ const Match3Engine = (() => {
     spawnStartingSpecials();
 
     if (!findValidMove()) shuffleColors();
+
+    for (let r = 0; r < SIZE; r++) {
+      for (let c = 0; c < SIZE; c++) {
+        board[r][c].dropRows = r + 1;
+      }
+    }
   }
 
   function spawnStartingSpecials() {
@@ -134,10 +144,23 @@ const Match3Engine = (() => {
         el.dataset.c = c;
 
         if (selected && selected.r === r && selected.c === c) el.classList.add('selected');
-        if (cell.fresh) {
+        if (cell.dropRows > 0) {
+          el.classList.add('falling');
+          el.style.setProperty('--drop-rows', String(cell.dropRows));
+          el.style.setProperty('--drop-ms', `${Math.min(340, 175 + cell.dropRows * 42)}ms`);
+          el.style.setProperty('--drop-delay', `${c * 18}ms`);
+          cell.dropRows = 0;
+          cell.fresh = false;
+        } else if (cell.shuffled) {
+          el.classList.add('shuffled');
+          el.style.setProperty('--drop-delay', `${((r + c) * 18)}ms`);
+          cell.shuffled = false;
+          cell.fresh = false;
+        } else if (cell.fresh) {
           el.classList.add('drop-in');
           cell.fresh = false;
         }
+        el.style.setProperty('--gem-delay', `${((r * 5 + c * 3) % 10) * 0.4}s`);
 
         let html = GemArt.renderGem(cell.color, cell.special);
         if (cell.ice) html += GemArt.renderIceOverlay();
@@ -145,7 +168,9 @@ const Match3Engine = (() => {
         el.innerHTML = html;
 
         el.addEventListener('pointerdown', (e) => onPointerDown(e, r, c));
-        el.addEventListener('pointerup', (e) => onPointerUp(e, r, c));
+        el.addEventListener('pointermove', onPointerMove);
+        el.addEventListener('pointerup', onPointerUp);
+        el.addEventListener('pointercancel', onPointerUp);
         boardEl.appendChild(el);
       }
     }
@@ -205,37 +230,150 @@ const Match3Engine = (() => {
     }, heroPower.hintMs || 3800);
   }
 
+  function resetDragInline(el) {
+    if (!el) return;
+    el.classList.remove('dragging');
+    el.style.transform = '';
+    el.style.transition = '';
+  }
+
   function onPointerDown(e, r, c) {
     if (!active || busy) return;
     clearHints();
-    pointerStart = { r, c, x: e.clientX, y: e.clientY };
-  }
-
-  function onPointerUp(e, r, c) {
-    if (!active || busy || !pointerStart) return;
     if (hammerMode) {
-      pointerStart = null;
       smashWithHammer(r, c);
       return;
     }
-    const dx = e.clientX - pointerStart.x;
-    const dy = e.clientY - pointerStart.y;
-    const startR = pointerStart.r;
-    const startC = pointerStart.c;
-    pointerStart = null;
-
-    if (Math.hypot(dx, dy) > 22) {
-      let tr = startR;
-      let tc = startC;
-      if (Math.abs(dx) > Math.abs(dy)) tc += dx > 0 ? 1 : -1;
-      else tr += dy > 0 ? 1 : -1;
-      if (tr >= 0 && tr < SIZE && tc >= 0 && tc < SIZE) {
-        selected = null;
-        trySwap(startR, startC, tr, tc);
-        return;
-      }
+    if (board[r][c].lock) {
+      shakeCell(r, c);
+      SoundFX.invalid();
+      return;
     }
 
+    const el = e.currentTarget;
+    try { el.setPointerCapture(e.pointerId); } catch (_) {}
+
+    const rect = el.getBoundingClientRect();
+    const stepX = (rect.width || 48) + 5;
+    const stepY = (rect.height || 48) + 5;
+    el.classList.add('dragging');
+    el.style.transition = 'none';
+
+    dragState = {
+      pointerId: e.pointerId,
+      r,
+      c,
+      startX: e.clientX,
+      startY: e.clientY,
+      stepX,
+      stepY,
+      el,
+      targetEl: null,
+      targetR: -1,
+      targetC: -1,
+      triggered: false
+    };
+  }
+
+  function onPointerMove(e) {
+    if (!dragState || dragState.pointerId !== e.pointerId || dragState.triggered || !active || busy) return;
+
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+    if (Math.hypot(dx, dy) < 6) return;
+
+    const horizontal = Math.abs(dx) >= Math.abs(dy);
+    const primaryDelta = horizontal ? dx : dy;
+    const dir = primaryDelta >= 0 ? 1 : -1;
+    const tr = dragState.r + (horizontal ? 0 : dir);
+    const tc = dragState.c + (horizontal ? dir : 0);
+    const step = horizontal ? dragState.stepX : dragState.stepY;
+    const inBounds = tr >= 0 && tr < SIZE && tc >= 0 && tc < SIZE;
+    const canSwap = inBounds && board[tr][tc] && !board[tr][tc].lock;
+
+    if (!canSwap) {
+      if (dragState.targetEl) {
+        resetDragInline(dragState.targetEl);
+        dragState.targetEl = null;
+        dragState.targetR = -1;
+        dragState.targetC = -1;
+      }
+      const tug = Math.sign(primaryDelta) * Math.min(8, Math.abs(primaryDelta) * 0.25);
+      const tx = horizontal ? tug : 0;
+      const ty = horizontal ? 0 : tug;
+      dragState.el.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1.04)`;
+      return;
+    }
+
+    const nextTarget = getCellEl(tr, tc);
+    if (dragState.targetEl && dragState.targetEl !== nextTarget) {
+      resetDragInline(dragState.targetEl);
+    }
+    dragState.targetEl = nextTarget;
+    dragState.targetR = tr;
+    dragState.targetC = tc;
+
+    const maxDrag = step * 0.65;
+    const clamped = Math.max(-maxDrag, Math.min(maxDrag, primaryDelta));
+    const ox = horizontal ? clamped : 0;
+    const oy = horizontal ? 0 : clamped;
+
+    dragState.el.style.transform = `translate3d(${ox}px, ${oy}px, 0) scale(1.09)`;
+    if (dragState.targetEl) {
+      dragState.targetEl.style.transition = 'none';
+      dragState.targetEl.style.transform = `translate3d(${-ox * 0.45}px, ${-oy * 0.45}px, 0)`;
+    }
+
+    const commitThreshold = Math.max(24, step * 0.46);
+    if (Math.abs(primaryDelta) >= commitThreshold) {
+      const sr = dragState.r;
+      const sc = dragState.c;
+      const el = dragState.el;
+      const pid = dragState.pointerId;
+      dragState.triggered = true;
+      selected = null;
+      try { el.releasePointerCapture(pid); } catch (_) {}
+      trySwap(sr, sc, tr, tc);
+    }
+  }
+
+  function onPointerUp(e) {
+    if (!dragState || dragState.pointerId !== e.pointerId) return;
+    const d = dragState;
+    dragState = null;
+    try { d.el.releasePointerCapture(d.pointerId); } catch (_) {}
+
+    if (d.triggered) return;
+
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+    const dist = Math.hypot(dx, dy);
+
+    if (e.type !== 'pointercancel' && dist >= 16) {
+      const horizontal = Math.abs(dx) >= Math.abs(dy);
+      const tr = d.r + (horizontal ? 0 : (dy > 0 ? 1 : -1));
+      const tc = d.c + (horizontal ? (dx > 0 ? 1 : -1) : 0);
+      if (tr >= 0 && tr < SIZE && tc >= 0 && tc < SIZE && !board[tr][tc].lock) {
+        selected = null;
+        trySwap(d.r, d.c, tr, tc);
+        return;
+      }
+      resetDragInline(d.el);
+      resetDragInline(d.targetEl);
+      if (tr >= 0 && tr < SIZE && tc >= 0 && tc < SIZE && board[tr][tc].lock) {
+        shakeCell(tr, tc);
+        SoundFX.invalid();
+      }
+      return;
+    }
+
+    resetDragInline(d.el);
+    resetDragInline(d.targetEl);
+
+    if (e.type === 'pointercancel' || dist >= 6) return;
+
+    const r = d.r;
+    const c = d.c;
     if (!selected) {
       if (board[r][c].lock) { shakeCell(r, c); SoundFX.invalid(); return; }
       selected = { r, c };
@@ -264,9 +402,48 @@ const Match3Engine = (() => {
     el.classList.add('shake');
   }
 
+  async function animatePairSlide(r1, c1, r2, c2, durationMs = 165) {
+    const el1 = getCellEl(r1, c1);
+    const el2 = getCellEl(r2, c2);
+    if (!el1 || !el2) return;
+
+    const dx = el2.offsetLeft - el1.offsetLeft;
+    const dy = el2.offsetTop - el1.offsetTop;
+
+    el1.classList.remove('dragging', 'selected', 'hint');
+    el2.classList.remove('dragging', 'selected', 'hint');
+    el1.classList.add('swap-anim');
+    el2.classList.add('swap-anim');
+    void el1.offsetWidth;
+
+    const ease = `transform ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    el1.style.transition = ease;
+    el2.style.transition = ease;
+    el1.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.06)`;
+    el2.style.transform = `translate3d(${-dx}px, ${-dy}px, 0)`;
+
+    await wait(durationMs);
+  }
+
+  async function animatePairRevert(r1, c1, r2, c2, durationMs = 175) {
+    const el1 = getCellEl(r1, c1);
+    const el2 = getCellEl(r2, c2);
+    if (!el1 || !el2) return;
+
+    const ease = `transform ${durationMs}ms cubic-bezier(0.34, 1.4, 0.64, 1)`;
+    el1.style.transition = ease;
+    el2.style.transition = ease;
+    el1.style.transform = 'translate3d(0, 0, 0)';
+    el2.style.transform = 'translate3d(0, 0, 0)';
+
+    await wait(durationMs);
+  }
+
   async function trySwap(r1, c1, r2, c2) {
     if (busy || !active) return;
     if (board[r1][c1].lock || board[r2][c2].lock) {
+      resetDragInline(getCellEl(r1, c1));
+      resetDragInline(getCellEl(r2, c2));
       shakeCell(r1, c1);
       shakeCell(r2, c2);
       SoundFX.invalid();
@@ -277,14 +454,17 @@ const Match3Engine = (() => {
     clearTimeout(hintTimer);
     SoundFX.swap();
 
+    await animatePairSlide(r1, c1, r2, c2, 165);
+    if (!active) return;
+
     const temp = board[r1][c1];
     board[r1][c1] = board[r2][c2];
     board[r2][c2] = temp;
-    render();
 
     const a = board[r1][c1];
     const b = board[r2][c2];
     if (a.special === 'super' || b.special === 'super') {
+      render();
       const targetColor = a.special === 'super' ? b.color : a.color;
       await triggerSuperDrain(r1, c1, r2, c2, targetColor);
       await resolveBoard(2);
@@ -294,11 +474,12 @@ const Match3Engine = (() => {
 
     const groups = findMatchGroups();
     if (groups.length === 0) {
-      await wait(155);
       const rev = board[r1][c1];
       board[r1][c1] = board[r2][c2];
       board[r2][c2] = rev;
       SoundFX.invalid();
+      await animatePairRevert(r1, c1, r2, c2, 175);
+      if (!active) return;
       render();
       shakeCell(r1, c1);
       shakeCell(r2, c2);
@@ -307,6 +488,7 @@ const Match3Engine = (() => {
       return;
     }
 
+    render();
     await resolveBoard(1, { r: r2, c: c2 });
     finishTurn();
   }
@@ -407,7 +589,7 @@ const Match3Engine = (() => {
 
       applyGravityAndRefill();
       render();
-      await wait(195);
+      await wait(240);
       combo++;
       pivot = null;
     }
@@ -471,6 +653,7 @@ const Match3Engine = (() => {
         if (board[r][c] !== null) {
           board[writeRow][c] = board[r][c];
           if (writeRow !== r) {
+            board[writeRow][c].dropRows = writeRow - r;
             board[writeRow][c].fresh = true;
             board[r][c] = null;
           }
@@ -479,6 +662,7 @@ const Match3Engine = (() => {
       }
       for (let r = writeRow; r >= 0; r--) {
         const nc = createCell();
+        nc.dropRows = writeRow + 2;
         nc.fresh = true;
         board[r][c] = nc;
       }
@@ -544,7 +728,7 @@ const Match3Engine = (() => {
 
     applyGravityAndRefill();
     render();
-    await wait(190);
+    await wait(240);
     await resolveBoard(2);
     finishTurn();
   }
@@ -552,13 +736,17 @@ const Match3Engine = (() => {
   function shuffleBoard() {
     if (!active || busy) return false;
     hammerMode = false;
+    dragState = null;
     if (boardEl) boardEl.classList.remove('hammer-mode');
     selected = null;
     clearHints();
     shuffleColors();
     for (let r = 0; r < SIZE; r++) {
       for (let c = 0; c < SIZE; c++) {
-        if (board[r][c]) board[r][c].fresh = true;
+        if (board[r][c]) {
+          board[r][c].dropRows = 0;
+          board[r][c].shuffled = true;
+        }
       }
     }
     render();

@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Save Me: Rising Tide</title>
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -15,6 +17,16 @@
 <body>
   <div class="phone-shell">
     <div id="app" class="app-container">
+
+      <!-- Branded App Launch Splash -->
+      <div id="app-splash" class="app-splash" aria-label="Yükleniyor">
+        <div class="app-splash-icon-wrap">
+          <img class="app-splash-icon" src="icon-192.png" alt="Save Me: Rising Tide" />
+        </div>
+        <div class="app-splash-kicker">RESCUE PUZZLE ADVENTURE</div>
+        <div class="app-splash-title">Save Me: Rising Tide</div>
+        <div class="app-splash-bar"><div class="app-splash-bar-fill"></div></div>
+      </div>
 
       <!-- ==================== SCREEN 1: TITLE & CHARACTER SELECT ==================== -->
       <section id="screen-select" class="screen active">
