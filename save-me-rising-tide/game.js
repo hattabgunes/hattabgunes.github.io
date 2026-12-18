@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    Save Me: Rising Tide — Main Game Controller
    ========================================================= */
 
@@ -35,6 +35,8 @@ const Game = (() => {
   let moodLockUntil = 0;
   let speechTimer = null;
   let victoryTimers = [];
+  let revivedThisAttempt = false;
+  let adBusy = false;
 
   const screens = {
     select: document.getElementById('screen-select'),
@@ -104,9 +106,11 @@ const Game = (() => {
     btnModalMap: document.getElementById('btn-modal-map'),
     btnModalRetry: document.getElementById('btn-modal-retry'),
     btnModalNext: document.getElementById('btn-modal-next'),
+    btnModalRevive: document.getElementById('btn-modal-revive'),
 
     noLivesModal: document.getElementById('nolives-modal'),
     noLivesTimerText: document.getElementById('nolives-timer-text'),
+    btnNoLivesAd: document.getElementById('btn-nolives-ad'),
     btnNoLivesBuy: document.getElementById('btn-nolives-buy'),
     btnNoLivesOk: document.getElementById('btn-nolives-ok'),
 
@@ -154,6 +158,9 @@ const Game = (() => {
     showScreen('select');
     if (typeof StoreBilling !== 'undefined') {
       StoreBilling.init({ onEntitlements: applyStoreEntitlements });
+    }
+    if (typeof AdManager !== 'undefined') {
+      AdManager.init();
     }
     initNativeBridge();
     dismissSplash();
@@ -718,6 +725,13 @@ const Game = (() => {
 
     els.btnBuyUnlimited.addEventListener('click', openUnlimitedModal);
 
+    if (els.btnNoLivesAd) {
+      els.btnNoLivesAd.addEventListener('click', watchAdForLife);
+    }
+    if (els.btnModalRevive) {
+      els.btnModalRevive.addEventListener('click', watchAdToRevive);
+    }
+
     els.btnNoLivesBuy.addEventListener('click', () => {
       els.noLivesModal.classList.add('hidden');
       openUnlimitedModal();
@@ -736,11 +750,10 @@ const Game = (() => {
 
     if (els.btnValve) {
       els.btnValve.addEventListener('click', () => {
-        if (!running) return;
+        if (!running || adBusy) return;
         setHammerActive(false);
         if (save.boosters.valve <= 0) {
-          SoundFX.invalid();
-          spawnFloatText('Vana kalmadı!');
+          watchAdForBooster('valve', 'Vana');
           return;
         }
         save.boosters.valve -= 1;
@@ -756,7 +769,7 @@ const Game = (() => {
 
     if (els.btnHammer) {
       els.btnHammer.addEventListener('click', () => {
-        if (!running || !isMatch3Active) {
+        if (!running || adBusy || !isMatch3Active) {
           SoundFX.invalid();
           return;
         }
@@ -766,8 +779,7 @@ const Game = (() => {
           return;
         }
         if (save.boosters.hammer <= 0) {
-          SoundFX.invalid();
-          spawnFloatText('Çekiç kalmadı!');
+          watchAdForBooster('hammer', 'Çekiç');
           return;
         }
         SoundFX.click();
@@ -777,14 +789,13 @@ const Game = (() => {
 
     if (els.btnShuffle) {
       els.btnShuffle.addEventListener('click', () => {
-        if (!running || !isMatch3Active) {
+        if (!running || adBusy || !isMatch3Active) {
           SoundFX.invalid();
           return;
         }
         setHammerActive(false);
         if (save.boosters.shuffle <= 0) {
-          SoundFX.invalid();
-          spawnFloatText('Karıştırıcı kalmadı!');
+          watchAdForBooster('shuffle', 'Karıştır');
           return;
         }
         if (Match3Engine.shuffleBoard()) {
@@ -910,6 +921,7 @@ const Game = (() => {
     currentLevel = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
     const power = getActivePower();
     bossStage = 1;
+    revivedThisAttempt = false;
     waterLevel = Math.max(6, currentLevel.waterStart + (power.startWaterDelta || 0));
     drainProgress = 0;
     currentMood = 'calm';
@@ -958,16 +970,134 @@ const Game = (() => {
 
   function updateBoosterUI() {
     if (!els.countValve) return;
-    els.countValve.textContent = save.boosters.valve;
-    els.countHammer.textContent = save.boosters.hammer;
-    els.countShuffle.textContent = save.boosters.shuffle;
 
-    els.btnValve.classList.toggle('disabled', save.boosters.valve <= 0);
-    els.btnHammer.classList.toggle('disabled', !isMatch3Active || save.boosters.hammer <= 0);
-    els.btnShuffle.classList.toggle('disabled', !isMatch3Active || save.boosters.shuffle <= 0);
+    const valveEmpty = save.boosters.valve <= 0;
+    els.countValve.textContent = valveEmpty ? '🎬+1' : save.boosters.valve;
+    els.btnValve.classList.toggle('ad-refill', valveEmpty);
+    els.btnValve.classList.remove('disabled');
+
+    const hammerEmpty = save.boosters.hammer <= 0;
+    els.countHammer.textContent = isMatch3Active && hammerEmpty ? '🎬+1' : save.boosters.hammer;
+    els.btnHammer.classList.toggle('ad-refill', isMatch3Active && hammerEmpty);
+    els.btnHammer.classList.toggle('disabled', !isMatch3Active);
+
+    const shuffleEmpty = save.boosters.shuffle <= 0;
+    els.countShuffle.textContent = isMatch3Active && shuffleEmpty ? '🎬+1' : save.boosters.shuffle;
+    els.btnShuffle.classList.toggle('ad-refill', isMatch3Active && shuffleEmpty);
+    els.btnShuffle.classList.toggle('disabled', !isMatch3Active);
 
     els.btnHammer.classList.toggle('active', hammerActive);
     if (els.hammerHintBanner) els.hammerHintBanner.classList.toggle('hidden', !hammerActive);
+  }
+
+  function pauseLevelForAd() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    SoundFX.stopMusic();
+    hammerActive = false;
+    if (els.hammerHintBanner) els.hammerHintBanner.classList.add('hidden');
+  }
+
+  function resumeLevelAfterAd() {
+    if (!currentLevel || activeScreenName !== 'game') return;
+    if (!els.resultModal.classList.contains('hidden')) return;
+    running = true;
+    SoundFX.startMusic(waterLevel >= 70 ? 'danger' : 'normal');
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(gameLoop);
+  }
+
+  async function watchAdForBooster(key, label) {
+    if (adBusy || !running || typeof AdManager === 'undefined') return;
+    adBusy = true;
+    pauseLevelForAd();
+    SoundFX.click();
+
+    const res = await AdManager.showRewarded({ rewardLabel: `+1 ${label}` });
+    if (res && res.rewarded) {
+      save.boosters[key] = Math.min(9, (save.boosters[key] || 0) + 1);
+      persistSave();
+      updateBoosterUI();
+      SoundFX.win();
+      spawnFloatText(`+1 ${label.toUpperCase()}!`);
+      showToast(`🎬 +1 ${label} kazandın!`);
+    } else if (res && !res.cancelled) {
+      SoundFX.invalid();
+      showToast(res.error || 'Reklam yüklenemedi, tekrar dene.');
+    }
+
+    adBusy = false;
+    resumeLevelAfterAd();
+  }
+
+  async function watchAdForLife() {
+    if (adBusy || typeof AdManager === 'undefined') return;
+    adBusy = true;
+    SoundFX.click();
+
+    const res = await AdManager.showRewarded({ rewardLabel: '+1 Can' });
+    if (res && res.rewarded) {
+      if (!save.unlimitedLives && save.lives < MAX_LIVES) {
+        save.lives += 1;
+        if (save.lives >= MAX_LIVES) save.nextLifeAt = null;
+        persistSave();
+      }
+      syncLives();
+      els.noLivesModal.classList.add('hidden');
+      SoundFX.win();
+      showToast('🎬 +1 Can kazandın! Hemen oynayabilirsin.');
+    } else if (res && !res.cancelled) {
+      SoundFX.invalid();
+      showToast(res.error || 'Reklam şu an hazır değil.');
+    }
+
+    adBusy = false;
+  }
+
+  async function watchAdToRevive() {
+    if (adBusy || !currentLevel || revivedThisAttempt || typeof AdManager === 'undefined') return;
+    adBusy = true;
+    SoundFX.click();
+
+    const label = isMatch3Active ? 'Suyu %40 Boşalt & Devam Et' : 'Odayı Sıfırla & Devam Et';
+    const res = await AdManager.showRewarded({ rewardLabel: label });
+    if (res && res.rewarded) {
+      revivedThisAttempt = true;
+      if (!save.unlimitedLives && save.lives < MAX_LIVES) {
+        save.lives += 1;
+        if (save.lives >= MAX_LIVES) save.nextLifeAt = null;
+        persistSave();
+        syncLives();
+      }
+
+      els.resultModal.classList.add('hidden');
+      waterLevel = isMatch3Active
+        ? Math.max(15, waterLevel - 40)
+        : Math.min(35, Math.max(15, waterLevel - 40));
+
+      updateWaterUI();
+      updateCharacterVisual('happy', true);
+      showSpeech('Sular çekildi, devam ediyoruz!');
+      spawnFloatText('-40% SU! DEVAM!');
+      SoundFX.waterDrain();
+
+      if (isMatch3Active) {
+        Match3Engine.resume();
+      } else {
+        activatePinMode(currentLevel.pinPuzzleId);
+      }
+
+      running = true;
+      SoundFX.startMusic(waterLevel >= 70 ? 'danger' : 'normal');
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(gameLoop);
+      updateBoosterUI();
+    } else if (res && !res.cancelled) {
+      SoundFX.invalid();
+      showToast(res.error || 'Reklam şu an hazır değil.');
+    }
+
+    adBusy = false;
   }
 
   function setHammerActive(flag) {
@@ -1264,6 +1394,14 @@ const Game = (() => {
     starNodes.forEach((s, i) => {
       s.classList.toggle('earned', isWin && i < stars);
     });
+
+    if (els.btnModalRevive) {
+      const canRevive = !isWin && !revivedThisAttempt && Boolean(currentLevel);
+      els.btnModalRevive.classList.toggle('hidden', !canRevive);
+      els.btnModalRevive.textContent = isMatch3Active
+        ? '🎬 Reklam İzle → Suyu %40 Boşalt & Devam Et'
+        : '🎬 Reklam İzle → Odayı Sıfırla & Devam Et';
+    }
 
     els.btnModalNext.classList.toggle('hidden', !isWin);
     if (isWin && WEB_DEMO_MAX_LEVEL && currentLevel.id >= WEB_DEMO_MAX_LEVEL) {

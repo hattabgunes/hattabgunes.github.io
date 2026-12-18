@@ -315,6 +315,7 @@
             <p class="modal-desc" id="modal-desc">Harika bir zamanlama ile suyu boşalttın.</p>
             <div class="modal-life-note hidden" id="modal-life-note">♥ -1 Can (Kalan: 4/5)</div>
             <div class="modal-actions">
+              <button id="btn-modal-revive" class="btn-ad-reward hidden" type="button">🎬 Reklam İzle → Suyu %40 Boşalt &amp; Devam Et</button>
               <button id="btn-modal-map" class="btn-secondary" type="button">Harita</button>
               <button id="btn-modal-retry" class="btn-secondary" type="button">Tekrar</button>
               <button id="btn-modal-next" class="btn-primary" type="button">Sonraki ➜</button>
@@ -331,6 +332,7 @@
           <p class="modal-desc">Her 5 dakikada bir yeni can kazanırsın. Yeni canın dolması için kalan süre:</p>
           <div class="nolives-timer-box" id="nolives-timer-text">05:00</div>
           <div class="modal-actions">
+            <button id="btn-nolives-ad" class="btn-ad-reward" type="button">🎬 Reklam İzle → +1 Can Kazan</button>
             <button id="btn-nolives-buy" class="btn-primary" type="button">∞ Sınırsız Can Al — ₺199.99</button>
             <button id="btn-nolives-ok" class="btn-secondary btn-full" type="button">Haritaya Dön</button>
           </div>
@@ -393,6 +395,22 @@
         </div>
       </div>
 
+      <!-- Rewarded Ad Preview Modal (Browser/Test Mode) -->
+      <div class="modal-backdrop hidden" id="ad-preview-modal">
+        <div class="modal-card ad-preview-card">
+          <div class="unlock-badge is-ad">ÖDÜLLÜ REKLAM • TEST ÖNİZLEME</div>
+          <div class="ad-preview-icon">🎬</div>
+          <h3 class="modal-title" id="ad-preview-reward">+1 Can</h3>
+          <p class="modal-desc">Gerçek Android cihazda burada Google AdMob ödüllü video reklamı açılır.</p>
+          <div class="ad-preview-progress"><div class="ad-preview-bar-fill" id="ad-preview-bar-fill"></div></div>
+          <div class="ad-preview-timer" id="ad-preview-countdown">4 saniye kaldı...</div>
+          <div class="modal-actions">
+            <button id="btn-ad-claim" class="btn-ad-reward" type="button" disabled>Ödül Hazırlanıyor...</button>
+            <button id="btn-ad-cancel" class="btn-secondary btn-full" type="button">İptal (Ödülsüz Kapat)</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Global Status Toast -->
       <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
 
@@ -406,6 +424,7 @@
   <script src="match3.js"></script>
   <script src="pinpuzzle.js"></script>
   <script src="billing.js"></script>
+  <script src="ads.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

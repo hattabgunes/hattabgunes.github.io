@@ -63,6 +63,18 @@ const Match3Engine = (() => {
     if (fxEl) fxEl.innerHTML = '';
   }
 
+  function resume() {
+    if (!boardEl || !board.length) return;
+    active = true;
+    busy = false;
+    hammerMode = false;
+    selected = null;
+    dragState = null;
+    boardEl.classList.remove('hammer-mode');
+    render();
+    scheduleHint();
+  }
+
   function setHammerMode(enabled) {
     hammerMode = Boolean(enabled) && active;
     selected = null;
@@ -757,5 +769,5 @@ const Match3Engine = (() => {
 
   function wait(ms) { return new Promise((res) => setTimeout(res, ms)); }
 
-  return { init, stop, setHammerMode, shuffleBoard };
+  return { init, stop, resume, setHammerMode, shuffleBoard };
 })();
