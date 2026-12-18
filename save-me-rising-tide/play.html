@@ -28,6 +28,7 @@
             <span>←</span>
             <span>Siteye Dön</span>
           </button>
+          <button id="btn-select-sound" class="icon-btn" type="button" title="Ses Aç/Kapat">🔊</button>
         </div>
 
         <div class="title-header">
@@ -334,7 +335,8 @@
           <p class="modal-desc" id="unlock-modal-desc">Kilit bilgisi</p>
           <div class="unlock-price-box hidden" id="unlock-modal-price">₺49.99</div>
           <div class="modal-actions">
-            <button id="btn-unlock-close" class="btn-primary" type="button">Tamam</button>
+            <button id="btn-unlock-buy" class="btn-primary hidden" type="button">Satın Al — ₺49.99</button>
+            <button id="btn-unlock-close" class="btn-primary btn-full" type="button">Tamam</button>
           </div>
         </div>
       </div>
@@ -350,6 +352,7 @@
           <div class="modal-actions">
             <button id="btn-unlimited-confirm" class="btn-primary" type="button">Satın Al — ₺199.99</button>
             <button id="btn-unlimited-cancel" class="btn-secondary btn-full" type="button">Vazgeç</button>
+            <button id="btn-unlimited-restore" class="btn-text-link btn-full" type="button">Satın Alımları Geri Yükle</button>
           </div>
         </div>
       </div>
@@ -378,6 +381,9 @@
         </div>
       </div>
 
+      <!-- Global Status Toast -->
+      <div id="app-toast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
     </div>
   </div>
 
@@ -387,6 +393,7 @@
   <script src="levels.js"></script>
   <script src="match3.js"></script>
   <script src="pinpuzzle.js"></script>
+  <script src="billing.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

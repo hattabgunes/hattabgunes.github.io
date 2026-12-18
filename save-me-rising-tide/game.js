@@ -26,6 +26,9 @@ const Game = (() => {
   let running = false;
   let isMatch3Active = false;
   let hammerActive = false;
+  let pendingUnlockCharId = null;
+  let activeScreenName = 'select';
+  let toastTimer = null;
   let rafId = null;
   let lastTs = 0;
   let currentMood = 'calm';
@@ -43,6 +46,9 @@ const Game = (() => {
     app: document.getElementById('app'),
     selectTopbar: document.getElementById('select-topbar'),
     btnWebBack: document.getElementById('btn-web-back'),
+    btnRestorePurchases: document.getElementById('btn-restore-purchases'),
+    btnSelectSound: document.getElementById('btn-select-sound'),
+    appToast: document.getElementById('app-toast'),
     charGrid: document.getElementById('character-grid'),
     charCounterPill: document.getElementById('char-counter-pill'),
     selectedPowerTitle: document.getElementById('selected-power-title'),
@@ -111,11 +117,13 @@ const Game = (() => {
     unlockModalPower: document.getElementById('unlock-modal-power'),
     unlockModalDesc: document.getElementById('unlock-modal-desc'),
     unlockModalPrice: document.getElementById('unlock-modal-price'),
+    btnUnlockBuy: document.getElementById('btn-unlock-buy'),
     btnUnlockClose: document.getElementById('btn-unlock-close'),
 
     unlimitedModal: document.getElementById('unlimited-lives-modal'),
     btnUnlimitedConfirm: document.getElementById('btn-unlimited-confirm'),
     btnUnlimitedCancel: document.getElementById('btn-unlimited-cancel'),
+    btnUnlimitedRestore: document.getElementById('btn-unlimited-restore'),
 
     downloadModal: document.getElementById('download-app-modal'),
     downloadModalChar: document.getElementById('download-modal-char'),
@@ -144,6 +152,75 @@ const Game = (() => {
     bindEvents();
     selectCharacterCard(save.character);
     showScreen('select');
+    if (typeof StoreBilling !== 'undefined') {
+      StoreBilling.init({ onEntitlements: applyStoreEntitlements });
+    }
+    initNativeBridge();
+  }
+
+  function showToast(msg, duration = 2600) {
+    if (!els.appToast) return;
+    els.appToast.textContent = msg;
+    els.appToast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      els.appToast.classList.add('hidden');
+    }, duration);
+  }
+
+  function applyStoreEntitlements(productIds = []) {
+    let changed = false;
+    productIds.forEach((pid) => {
+      if (pid === 'unlimited_lives' && !save.unlimitedLives) {
+        save.unlimitedLives = true;
+        save.lives = MAX_LIVES;
+        save.nextLifeAt = null;
+        changed = true;
+      } else {
+        const charId = typeof StoreBilling !== 'undefined' ? StoreBilling.productIdToCharId(pid) : null;
+        if (charId && Characters.META[charId] && !save.purchasedCharacters.includes(charId)) {
+          save.purchasedCharacters.push(charId);
+          changed = true;
+        }
+      }
+    });
+    if (changed) {
+      persistSave();
+      syncLives();
+      renderCharacterGrid();
+    }
+    return changed;
+  }
+
+  function initNativeBridge() {
+    const cap = window.Capacitor;
+    if (!cap || !cap.Plugins) return;
+    try {
+      if (cap.Plugins.StatusBar) {
+        cap.Plugins.StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
+        cap.Plugins.StatusBar.setBackgroundColor({ color: '#0d1a30' }).catch(() => {});
+        cap.Plugins.StatusBar.setStyle({ style: 'DARK' }).catch(() => {});
+      }
+      if (cap.Plugins.App && cap.Plugins.App.addListener) {
+        cap.Plugins.App.addListener('backButton', () => {
+          const openModal = document.querySelector('.modal-backdrop:not(.hidden)');
+          if (openModal) {
+            openModal.classList.add('hidden');
+            return;
+          }
+          if (activeScreenName === 'game') {
+            stopLevel();
+            renderLevelMap();
+            showScreen('map');
+          } else if (activeScreenName === 'map') {
+            renderCharacterGrid();
+            showScreen('select');
+          } else if (cap.Plugins.App.exitApp) {
+            cap.Plugins.App.exitApp();
+          }
+        });
+      }
+    } catch (_) {}
   }
 
   function loadSave() {
@@ -277,15 +354,97 @@ const Game = (() => {
     els.unlimitedModal.classList.remove('hidden');
   }
 
-  function purchaseUnlimitedLives() {
-    save.unlimitedLives = true;
-    save.lives = MAX_LIVES;
-    save.nextLifeAt = null;
-    persistSave();
-    syncLives();
-    SoundFX.win();
-    els.unlimitedModal.classList.add('hidden');
-    els.noLivesModal.classList.add('hidden');
+  async function purchaseUnlimitedLives() {
+    if (els.btnUnlimitedConfirm) els.btnUnlimitedConfirm.disabled = true;
+    try {
+      const res = typeof StoreBilling !== 'undefined'
+        ? await StoreBilling.purchase('unlimited_lives')
+        : { ok: true, mode: 'local_test' };
+
+      if (!res || !res.ok) {
+        if (res && !res.cancelled) {
+          SoundFX.invalid();
+          showToast(res.error || 'Satın alma tamamlanamadı.');
+        }
+        return;
+      }
+
+      save.unlimitedLives = true;
+      save.lives = MAX_LIVES;
+      save.nextLifeAt = null;
+      persistSave();
+      syncLives();
+      SoundFX.win();
+      els.unlimitedModal.classList.add('hidden');
+      els.noLivesModal.classList.add('hidden');
+      showToast('Sınırsız Can aktif edildi!');
+    } finally {
+      if (els.btnUnlimitedConfirm) els.btnUnlimitedConfirm.disabled = false;
+    }
+  }
+
+  async function purchasePendingCharacter() {
+    if (!pendingUnlockCharId) return;
+    const charId = pendingUnlockCharId;
+    const meta = Characters.META[charId];
+    if (!meta) return;
+
+    if (els.btnUnlockBuy) els.btnUnlockBuy.disabled = true;
+    try {
+      const productId = typeof StoreBilling !== 'undefined'
+        ? StoreBilling.charIdToProductId(charId)
+        : `char_${charId}`;
+      const res = typeof StoreBilling !== 'undefined'
+        ? await StoreBilling.purchase(productId)
+        : { ok: true, mode: 'local_test' };
+
+      if (!res || !res.ok) {
+        if (res && !res.cancelled) {
+          SoundFX.invalid();
+          showToast(res.error || 'Satın alma tamamlanamadı.');
+        }
+        return;
+      }
+
+      if (!save.purchasedCharacters.includes(charId)) {
+        save.purchasedCharacters.push(charId);
+      }
+      save.character = charId;
+      persistSave();
+      renderCharacterGrid();
+      selectCharacterCard(charId);
+      SoundFX.win();
+      els.charUnlockModal.classList.add('hidden');
+      showToast(`${meta.name} açıldı ve seçildi!`);
+    } finally {
+      if (els.btnUnlockBuy) els.btnUnlockBuy.disabled = false;
+    }
+  }
+
+  async function handleRestorePurchases() {
+    SoundFX.click();
+    if (typeof StoreBilling === 'undefined') {
+      showToast('Geri yükleme sadece mobil uygulamada kullanılabilir.');
+      return;
+    }
+    showToast('Satın alımlar kontrol ediliyor...', 1800);
+    const res = await StoreBilling.restorePurchases();
+    if (!res || !res.ok) {
+      SoundFX.invalid();
+      showToast((res && res.error) || 'Geri yükleme başarısız oldu.');
+      return;
+    }
+    const count = (res.restored || []).length;
+    if (count > 0) {
+      applyStoreEntitlements(res.restored);
+      SoundFX.win();
+      showToast(`${count} satın alım geri yüklendi!`);
+    } else if (res.mode === 'local_test') {
+      const localCount = save.purchasedCharacters.length + (save.unlimitedLives ? 1 : 0);
+      showToast(localCount > 0 ? `${localCount} yerel kayıt doğrulandı.` : 'Geri yüklenecek satın alım bulunamadı.');
+    } else {
+      showToast('Geri yüklenecek satın alım bulunamadı.');
+    }
   }
 
   function persistSave() {
@@ -383,6 +542,7 @@ const Game = (() => {
   function openCharUnlockModal(charId) {
     const meta = Characters.META[charId];
     if (!meta) return;
+    pendingUnlockCharId = charId;
 
     els.unlockModalChar.innerHTML = Characters.render(charId, 'calm');
     els.unlockModalTitle.textContent = meta.name;
@@ -391,16 +551,27 @@ const Game = (() => {
     }
 
     if (meta.unlockType === 'paid') {
+      const pid = typeof StoreBilling !== 'undefined' ? StoreBilling.charIdToProductId(charId) : `char_${charId}`;
+      const priceText = typeof StoreBilling !== 'undefined' ? StoreBilling.getPrice(pid, meta.priceLabel) : meta.priceLabel;
       els.unlockModalBadge.textContent = 'PREMİUM KARAKTER';
       els.unlockModalBadge.classList.add('is-paid');
-      els.unlockModalPrice.textContent = meta.priceLabel;
+      els.unlockModalPrice.textContent = priceText;
       els.unlockModalPrice.classList.remove('hidden');
-      els.unlockModalDesc.textContent = 'Bu özel karakter mağaza üzerinden açılabilir. Mobil mağaza entegrasyonu eklendiğinde satın alabileceksin!';
+      els.unlockModalDesc.textContent = 'Bu özel kahramanı tek seferlik satın alımla kalıcı olarak aç!';
+      if (els.btnUnlockBuy) {
+        els.btnUnlockBuy.textContent = `Satın Al — ${priceText}`;
+        els.btnUnlockBuy.classList.remove('hidden');
+      }
+      els.btnUnlockClose.textContent = 'Vazgeç';
+      els.btnUnlockClose.className = 'btn-secondary btn-full';
     } else {
       els.unlockModalBadge.textContent = 'SEVİYE KİLİDİ';
       els.unlockModalBadge.classList.remove('is-paid');
       els.unlockModalPrice.classList.add('hidden');
       els.unlockModalDesc.textContent = `Bu karakteri açmak için Seviye ${meta.unlockLevel}'e ulaşmalısın! (Mevcut seviyen: ${save.unlockedLevel})`;
+      if (els.btnUnlockBuy) els.btnUnlockBuy.classList.add('hidden');
+      els.btnUnlockClose.textContent = 'Tamam';
+      els.btnUnlockClose.className = 'btn-primary btn-full';
     }
 
     els.charUnlockModal.classList.remove('hidden');
@@ -431,9 +602,15 @@ const Game = (() => {
 
     const toggleSound = () => {
       const on = SoundFX.toggle();
-      els.btnMapSound.textContent = on ? '🔊' : '🔇';
-      els.btnGameSound.textContent = on ? '🔊' : '🔇';
+      const icon = on ? '🔊' : '🔇';
+      if (els.btnSelectSound) els.btnSelectSound.textContent = icon;
+      els.btnMapSound.textContent = icon;
+      els.btnGameSound.textContent = icon;
     };
+    if (els.btnSelectSound) els.btnSelectSound.addEventListener('click', toggleSound);
+    if (els.btnRestorePurchases) els.btnRestorePurchases.addEventListener('click', handleRestorePurchases);
+    if (els.btnUnlimitedRestore) els.btnUnlimitedRestore.addEventListener('click', handleRestorePurchases);
+    if (els.btnUnlockBuy) els.btnUnlockBuy.addEventListener('click', purchasePendingCharacter);
     if (els.btnMapMusic) {
       els.btnMapMusic.addEventListener('click', () => {
         const on = SoundFX.toggleMusic();
@@ -611,6 +788,7 @@ const Game = (() => {
   }
 
   function showScreen(name) {
+    activeScreenName = name;
     Object.entries(screens).forEach(([key, el]) => {
       el.classList.toggle('active', key === name);
     });

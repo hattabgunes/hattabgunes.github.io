@@ -11,6 +11,8 @@
   --gold-dark: #b45309;
   --cyan: #38bdf8;
   --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
 }
 
 * {
@@ -99,8 +101,8 @@ html, body {
 
 /* ==================== SCREEN 1: CHARACTER SELECT ==================== */
 #screen-select {
-  padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(20px + env(safe-area-inset-bottom, 0px));
-  gap: 10px;
+  padding: calc(12px + var(--sat)) 16px calc(16px + var(--sab));
+  gap: 8px;
   background: radial-gradient(circle at 50% 22%, #244c82 0%, #102446 54%, #092440 100%);
 }
 
@@ -517,7 +519,7 @@ html, body {
   position: relative;
   z-index: 25;
   flex-shrink: 0;
-  padding: 11px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  padding: 11px 16px calc(12px + var(--sab));
   background: linear-gradient(180deg, #0e1c36, #091326);
   border-top: 2px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35);
@@ -539,21 +541,37 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  min-height: 54px;
+  padding: calc(8px + var(--sat)) 10px 8px;
   background: linear-gradient(180deg, #162847, #0d1a30);
   border-bottom: 2px solid #070e1a;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
 }
 
-.hud-center { text-align: center; flex: 1; padding: 0 8px; }
+.hud-center {
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0 4px;
+}
 .hud-level-title {
   font-family: 'Fredoka', 'Nunito', sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   color: #fde68a;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.hud-level-sub { font-size: 11px; font-weight: 700; color: #a5c0e4; }
-.hud-right { display: flex; gap: 6px; }
+.hud-level-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #a5c0e4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hud-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
 /* ==================== STUDIO RESCUE STAGE (TOP 31%) ==================== */
 .rescue-stage {
@@ -1836,6 +1854,70 @@ html, body {
   font-size: 11.5px;
   font-weight: 800;
   color: #fef08a;
+}
+
+.select-appbar,
+.select-topbar {
+  position: relative;
+  z-index: 6;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.restore-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 175, 212, 0.32);
+  background: rgba(15, 23, 42, 0.58);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.restore-pill-btn:active { transform: scale(0.95); }
+
+.btn-text-link {
+  border: none;
+  background: transparent;
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 8px 2px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.app-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(22px + var(--sab));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(11, 20, 38, 0.94);
+  border: 1.5px solid #fbbf24;
+  color: #fef08a;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  animation: toastPop 0.22s ease;
+}
+
+@keyframes toastPop {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 
 @keyframes confettiFall {
