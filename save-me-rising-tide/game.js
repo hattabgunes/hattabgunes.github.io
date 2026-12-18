@@ -6,6 +6,7 @@ const Game = (() => {
   const STORAGE_KEY = 'save_me_rising_tide_v1';
   const MAX_LIVES = 5;
   const LIFE_REGEN_MS = 5 * 60 * 1000; // 5 minutes
+  const WEB_DEMO_MAX_LEVEL = 3; // Web sürümünde ilk 3 bölüm oynanabilir; sonrası mobil uygulamada
 
   let save = {
     character: 'princess',
@@ -37,6 +38,8 @@ const Game = (() => {
 
   const els = {
     app: document.getElementById('app'),
+    selectTopbar: document.getElementById('select-topbar'),
+    btnWebBack: document.getElementById('btn-web-back'),
     charGrid: document.getElementById('character-grid'),
     charCounterPill: document.getElementById('char-counter-pill'),
     btnStart: document.getElementById('btn-start-adventure'),
@@ -104,10 +107,20 @@ const Game = (() => {
 
     unlimitedModal: document.getElementById('unlimited-lives-modal'),
     btnUnlimitedConfirm: document.getElementById('btn-unlimited-confirm'),
-    btnUnlimitedCancel: document.getElementById('btn-unlimited-cancel')
+    btnUnlimitedCancel: document.getElementById('btn-unlimited-cancel'),
+
+    downloadModal: document.getElementById('download-app-modal'),
+    downloadModalChar: document.getElementById('download-modal-char'),
+    btnStoreAndroid: document.getElementById('btn-store-android'),
+    btnStoreIos: document.getElementById('btn-store-ios'),
+    storeToast: document.getElementById('store-toast'),
+    btnDownloadClose: document.getElementById('btn-download-close')
   };
 
   function init() {
+    if (window.self !== window.top && els.selectTopbar) {
+      els.selectTopbar.classList.add('hidden');
+    }
     loadSave();
     syncLives();
     setInterval(syncLives, 1000);
@@ -130,6 +143,9 @@ const Game = (() => {
         save.unlimitedLives = Boolean(save.unlimitedLives);
       }
     } catch (_) {}
+    if (WEB_DEMO_MAX_LEVEL && save.unlockedLevel > WEB_DEMO_MAX_LEVEL) {
+      save.unlockedLevel = WEB_DEMO_MAX_LEVEL;
+    }
     if (!isCharacterUnlocked(save.character)) {
       save.character = 'princess';
     }
@@ -409,9 +425,49 @@ const Game = (() => {
       SoundFX.click();
       els.resultModal.classList.add('hidden');
       const nextId = currentLevel.id + 1;
-      if (nextId <= LEVELS.length) startLevel(nextId);
-      else { renderLevelMap(); showScreen('map'); }
+      if (WEB_DEMO_MAX_LEVEL && nextId > WEB_DEMO_MAX_LEVEL) {
+        openDownloadModal();
+      } else if (nextId <= LEVELS.length) {
+        startLevel(nextId);
+      } else {
+        renderLevelMap();
+        showScreen('map');
+      }
     });
+
+    if (els.btnWebBack) {
+      els.btnWebBack.addEventListener('click', () => {
+        SoundFX.click();
+        if (window.history.length > 1 && document.referrer) {
+          window.history.back();
+        } else {
+          window.location.href = 'index.html?entered=1';
+        }
+      });
+    }
+
+    if (els.btnStoreAndroid) {
+      els.btnStoreAndroid.addEventListener('click', () => {
+        SoundFX.click();
+        if (els.storeToast) els.storeToast.classList.remove('hidden');
+      });
+    }
+
+    if (els.btnStoreIos) {
+      els.btnStoreIos.addEventListener('click', () => {
+        SoundFX.click();
+        if (els.storeToast) els.storeToast.classList.remove('hidden');
+      });
+    }
+
+    if (els.btnDownloadClose) {
+      els.btnDownloadClose.addEventListener('click', () => {
+        SoundFX.click();
+        els.downloadModal.classList.add('hidden');
+        renderLevelMap();
+        showScreen('map');
+      });
+    }
 
     els.btnNoLivesOk.addEventListener('click', () => {
       SoundFX.click();
@@ -456,6 +512,15 @@ const Game = (() => {
     els.app.classList.add('screen-shake');
   }
 
+  function openDownloadModal() {
+    if (els.downloadModalChar) {
+      els.downloadModalChar.innerHTML = Characters.render(save.character, 'happy');
+    }
+    if (els.storeToast) els.storeToast.classList.add('hidden');
+    SoundFX.click();
+    if (els.downloadModal) els.downloadModal.classList.remove('hidden');
+  }
+
   /* ==================== LEVEL MAP (50 LEVELS / 5 CHAPTERS) ==================== */
   function renderLevelMap() {
     syncLives();
@@ -479,14 +544,19 @@ const Game = (() => {
         }
       }
 
-      const unlocked = lvl.id <= save.unlockedLevel;
+      const isAppOnly = Boolean(WEB_DEMO_MAX_LEVEL && lvl.id > WEB_DEMO_MAX_LEVEL);
+      const unlocked = !isAppOnly && lvl.id <= save.unlockedLevel;
       const earned = save.stars[lvl.id] || 0;
-      const isCurrent = lvl.id === save.unlockedLevel;
+      const isCurrent = !isAppOnly && lvl.id === Math.min(save.unlockedLevel, WEB_DEMO_MAX_LEVEL || LEVELS.length);
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'level-tile';
-      if (!unlocked) btn.classList.add('locked');
+      if (isAppOnly) {
+        btn.classList.add('app-locked');
+      } else if (!unlocked) {
+        btn.classList.add('locked');
+      }
       if (isCurrent) {
         btn.classList.add('current');
         currentTileEl = btn;
@@ -501,14 +571,18 @@ const Game = (() => {
 
       btn.innerHTML = `
         <div class="level-top-row">
-          <span class="level-num">${unlocked ? `Seviye ${lvl.id}` : `Kilitli ${lvl.id}`}</span>
+          <span class="level-num">${unlocked || isAppOnly ? `Seviye ${lvl.id}` : `Kilitli ${lvl.id}`}</span>
           <span class="level-type-badge">${typeLabel}</span>
         </div>
         <div class="level-name">${lvl.name}</div>
-        <div class="level-stars">${starHtml}</div>
+        ${isAppOnly ? '<div class="level-app-pill">Uygulamada Aç</div>' : `<div class="level-stars">${starHtml}</div>`}
       `;
 
-      if (unlocked) {
+      if (isAppOnly) {
+        btn.addEventListener('click', () => {
+          openDownloadModal();
+        });
+      } else if (unlocked) {
         btn.addEventListener('click', () => {
           SoundFX.click();
           startLevel(lvl.id);
@@ -524,6 +598,10 @@ const Game = (() => {
 
   /* ==================== GAMEPLAY LIFECYCLE ==================== */
   function startLevel(levelId) {
+    if (WEB_DEMO_MAX_LEVEL && levelId > WEB_DEMO_MAX_LEVEL) {
+      openDownloadModal();
+      return;
+    }
     syncLives();
     if (!save.unlimitedLives && save.lives <= 0) {
       openNoLivesModal();
@@ -749,7 +827,8 @@ const Game = (() => {
     const prevUnlocked = save.unlockedLevel;
     const prev = save.stars[currentLevel.id] || 0;
     if (stars > prev) save.stars[currentLevel.id] = stars;
-    if (currentLevel.id >= save.unlockedLevel && currentLevel.id < LEVELS.length) {
+    const maxAllowedLevel = WEB_DEMO_MAX_LEVEL || LEVELS.length;
+    if (currentLevel.id >= save.unlockedLevel && currentLevel.id < maxAllowedLevel) {
       save.unlockedLevel = currentLevel.id + 1;
     }
     persistSave();
@@ -827,7 +906,11 @@ const Game = (() => {
     });
 
     els.btnModalNext.classList.toggle('hidden', !isWin);
-    els.btnModalNext.textContent = currentLevel.id === LEVELS.length ? 'Haritaya Dön ➜' : 'Sonraki Seviye ➜';
+    if (isWin && WEB_DEMO_MAX_LEVEL && currentLevel.id >= WEB_DEMO_MAX_LEVEL) {
+      els.btnModalNext.textContent = 'Uygulamayı İndir (4–50) ➜';
+    } else {
+      els.btnModalNext.textContent = currentLevel.id === LEVELS.length ? 'Haritaya Dön ➜' : 'Sonraki Seviye ➜';
+    }
 
     els.modalConfetti.innerHTML = '';
     if (isWin) {

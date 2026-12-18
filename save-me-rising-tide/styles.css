@@ -1551,6 +1551,115 @@ html, body {
   grid-column: span 2;
 }
 
+.select-topbar {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: -4px;
+}
+
+.web-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 175, 212, 0.32);
+  background: rgba(15, 23, 42, 0.55);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.web-back-btn:active {
+  transform: scale(0.95);
+}
+
+.level-tile.app-locked {
+  opacity: 0.78;
+  border-color: rgba(251, 191, 36, 0.35);
+  background: linear-gradient(165deg, #1f2a4a, #10192e);
+  cursor: pointer;
+}
+
+.level-app-pill {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.store-badges-col {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.store-btn {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 11px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.store-btn:active {
+  transform: scale(0.97);
+}
+
+.store-btn.google-play {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  color: #022c22;
+  box-shadow: 0 4px 0 #065f46;
+}
+
+.store-btn.app-store {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #082f49;
+  box-shadow: 0 4px 0 #075985;
+}
+
+.store-btn-sub {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.store-btn-main {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.store-toast {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #bae6fd;
+}
+
 @keyframes confettiFall {
   0% { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(360px) rotate(540deg); opacity: 0; }
