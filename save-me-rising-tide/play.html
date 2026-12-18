@@ -45,6 +45,13 @@
         </div>
 
         <div class="select-footer">
+          <div class="hero-power-strip" id="selected-hero-power">
+            <span class="power-star">✦</span>
+            <div class="power-text">
+              <strong id="selected-power-title">Kraliyet Kalkanı</strong>
+              <span id="selected-power-desc">Su %12 daha yavaş yükselir</span>
+            </div>
+          </div>
           <button id="btn-start-adventure" class="btn-primary btn-pulse" type="button">
             <span>Maceraya Başla</span>
             <span class="btn-arrow">➜</span>
@@ -176,6 +183,12 @@
                 <i></i><i></i><i></i><i></i><i></i><i></i>
               </div>
             </div>
+          </div>
+
+          <!-- Active Hero Power Pill -->
+          <div class="hud-power-pill" id="hud-power-pill" title="Aktif Kahraman Yeteneği">
+            <span>✦</span>
+            <span id="hud-power-text">Kraliyet Kalkanı</span>
           </div>
 
           <!-- Water Meter + Star Thresholds -->
@@ -316,6 +329,7 @@
           <div class="unlock-badge" id="unlock-modal-badge">KİLİTLİ</div>
           <div class="modal-char" id="unlock-modal-char"></div>
           <h3 class="modal-title" id="unlock-modal-title">Karakter Adı</h3>
+          <div class="unlock-power-pill" id="unlock-modal-power">✦ Yetenek</div>
           <p class="modal-desc" id="unlock-modal-desc">Kilit bilgisi</p>
           <div class="unlock-price-box hidden" id="unlock-modal-price">₺49.99</div>
           <div class="modal-actions">

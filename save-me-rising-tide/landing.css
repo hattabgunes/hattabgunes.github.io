@@ -931,6 +931,7 @@ a { color: inherit; text-decoration: none; }
 
 .hc-svg { width: 88px; height: 94px; margin: 0 auto; transform: translateZ(18px); }
 .hc-name { margin-top: 6px; font-size: 13px; font-weight: 900; color: #f8fafc; }
+.hc-power { margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #fde047; }
 .hc-quote {
   margin-top: 4px;
   font-size: 11px;

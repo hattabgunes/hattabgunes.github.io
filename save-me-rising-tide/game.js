@@ -45,6 +45,8 @@ const Game = (() => {
     btnWebBack: document.getElementById('btn-web-back'),
     charGrid: document.getElementById('character-grid'),
     charCounterPill: document.getElementById('char-counter-pill'),
+    selectedPowerTitle: document.getElementById('selected-power-title'),
+    selectedPowerDesc: document.getElementById('selected-power-desc'),
     btnStart: document.getElementById('btn-start-adventure'),
     btnChangeChar: document.getElementById('btn-change-char'),
     mapCharMini: document.getElementById('map-char-mini'),
@@ -71,6 +73,7 @@ const Game = (() => {
     stageChar: document.getElementById('stage-character'),
     waterLayer: document.getElementById('water-layer'),
     waterMeterPill: document.getElementById('water-meter-pill'),
+    hudPowerText: document.getElementById('hud-power-text'),
     waterPercentText: document.getElementById('water-percent-text'),
     stageFx: document.getElementById('stage-fx'),
 
@@ -104,6 +107,7 @@ const Game = (() => {
     unlockModalBadge: document.getElementById('unlock-modal-badge'),
     unlockModalChar: document.getElementById('unlock-modal-char'),
     unlockModalTitle: document.getElementById('unlock-modal-title'),
+    unlockModalPower: document.getElementById('unlock-modal-power'),
     unlockModalDesc: document.getElementById('unlock-modal-desc'),
     unlockModalPrice: document.getElementById('unlock-modal-price'),
     btnUnlockClose: document.getElementById('btn-unlock-close'),
@@ -361,6 +365,18 @@ const Game = (() => {
     if (els.charCounterPill) {
       els.charCounterPill.textContent = `${unlockedCount} / ${Characters.LIST.length} Kahraman Açık`;
     }
+    updateSelectedPowerStrip();
+  }
+
+  function getActivePower() {
+    const meta = Characters.META[save.character];
+    return (meta && meta.power) || {};
+  }
+
+  function updateSelectedPowerStrip() {
+    const power = getActivePower();
+    if (els.selectedPowerTitle) els.selectedPowerTitle.textContent = power.title || '';
+    if (els.selectedPowerDesc) els.selectedPowerDesc.textContent = power.desc || '';
   }
 
   function openCharUnlockModal(charId) {
@@ -369,6 +385,9 @@ const Game = (() => {
 
     els.unlockModalChar.innerHTML = Characters.render(charId, 'calm');
     els.unlockModalTitle.textContent = meta.name;
+    if (els.unlockModalPower && meta.power) {
+      els.unlockModalPower.textContent = `✦ ${meta.power.title}: ${meta.power.desc}`;
+    }
 
     if (meta.unlockType === 'paid') {
       els.unlockModalBadge.textContent = 'PREMİUM KARAKTER';
@@ -393,6 +412,7 @@ const Game = (() => {
     els.charGrid.querySelectorAll('.char-card').forEach((card) => {
       card.classList.toggle('selected', card.dataset.char === charId);
     });
+    updateSelectedPowerStrip();
   }
 
   function bindEvents() {
@@ -692,8 +712,9 @@ const Game = (() => {
 
     stopLevel();
     currentLevel = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
+    const power = getActivePower();
     bossStage = 1;
-    waterLevel = currentLevel.waterStart;
+    waterLevel = Math.max(6, currentLevel.waterStart + (power.startWaterDelta || 0));
     drainProgress = 0;
     currentMood = 'calm';
     moodLockUntil = 0;
@@ -706,6 +727,7 @@ const Game = (() => {
     els.rescueStage.className = `rescue-stage theme-${currentLevel.theme || 'dungeon'}`;
     els.hudTitle.textContent = `Seviye ${currentLevel.id} • ${currentLevel.name}`;
     els.hudSub.textContent = currentLevel.subtitle;
+    if (els.hudPowerText) els.hudPowerText.textContent = power.title || '';
 
     updateCharacterVisual('calm', true);
     updateWaterUI();
@@ -774,7 +796,7 @@ const Game = (() => {
         triggerScreenShake();
         spawnFloatText('ÇEKİÇ DARBESİ!');
       }
-    });
+    }, getActivePower());
     updateBoosterUI();
   }
 
@@ -802,9 +824,11 @@ const Game = (() => {
 
   function handleMatch3Result({ clearedCount, combo, isBig }) {
     if (!running) return;
-    const bonusMult = 1 + (combo - 1) * 0.35 + (isBig ? 0.35 : 0);
-    const drainGain = clearedCount * currentLevel.drainPerGem * bonusMult;
-    const waterDrop = clearedCount * currentLevel.waterDropPerGem * bonusMult;
+    const power = getActivePower();
+    const comboExtra = (combo >= 2 || clearedCount >= 4) ? (power.comboBonus || 0) : 0;
+    const bonusMult = 1 + (combo - 1) * 0.35 + (isBig ? 0.35 : 0) + comboExtra;
+    const drainGain = clearedCount * currentLevel.drainPerGem * bonusMult * (power.drainMult || 1);
+    const waterDrop = clearedCount * currentLevel.waterDropPerGem * bonusMult * (power.waterDropMult || 1);
 
     drainProgress = Math.min(currentLevel.targetDrain, drainProgress + drainGain);
     waterLevel = Math.max(6, waterLevel - waterDrop);
@@ -860,7 +884,11 @@ const Game = (() => {
     const dt = Math.min(0.1, (ts - lastTs) / 1000);
     lastTs = ts;
 
-    waterLevel += currentLevel.waterSpeed * dt;
+    const power = getActivePower();
+    let speed = currentLevel.waterSpeed * (power.waterSpeedMult || 1);
+    if (!isMatch3Active && power.pinSlowMult) speed *= power.pinSlowMult;
+
+    waterLevel += speed * dt;
     if (waterLevel >= 100) {
       waterLevel = 100;
       updateWaterUI();

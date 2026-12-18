@@ -14,6 +14,7 @@ const Match3Engine = (() => {
   let busy = false;
   let active = false;
   let hammerMode = false;
+  let heroPower = {};
   let hintTimer = null;
   let pointerStart = null;
 
@@ -31,12 +32,13 @@ const Match3Engine = (() => {
     };
   }
 
-  function init(containerEl, levelConfig, cbs) {
+  function init(containerEl, levelConfig, cbs, power = {}) {
     stop();
     boardEl = containerEl;
     fxEl = document.getElementById('board-fx');
     config = levelConfig;
     callbacks = cbs;
+    heroPower = power || {};
     selected = null;
     busy = false;
     active = true;
@@ -89,7 +91,34 @@ const Match3Engine = (() => {
       if (board[r] && board[r][c]) board[r][c].lock = true;
     });
 
+    spawnStartingSpecials();
+
     if (!findValidMove()) shuffleColors();
+  }
+
+  function spawnStartingSpecials() {
+    const pumps = heroPower.startPumpGems || 0;
+    const supers = heroPower.startSuperGems || 0;
+    if (!pumps && !supers) return;
+
+    const candidates = [];
+    for (let r = 1; r < SIZE - 1; r++) {
+      for (let c = 1; c < SIZE - 1; c++) {
+        const cell = board[r][c];
+        if (cell && !cell.ice && !cell.lock && !cell.special) {
+          candidates.push(cell);
+        }
+      }
+    }
+
+    for (let i = 0; i < supers && candidates.length; i++) {
+      const idx = Math.floor(Math.random() * candidates.length);
+      candidates.splice(idx, 1)[0].special = 'super';
+    }
+    for (let i = 0; i < pumps && candidates.length; i++) {
+      const idx = Math.floor(Math.random() * candidates.length);
+      candidates.splice(idx, 1)[0].special = 'pump';
+    }
   }
 
   function render() {
@@ -173,7 +202,7 @@ const Match3Engine = (() => {
         if (a) a.classList.add('hint');
         if (b) b.classList.add('hint');
       }
-    }, 3800);
+    }, heroPower.hintMs || 3800);
   }
 
   function onPointerDown(e, r, c) {
@@ -412,8 +441,14 @@ const Match3Engine = (() => {
       const cell = board[r][c];
       if (!cell) return;
 
-      if (cell.lock) { cell.lock = false; clearedCount++; return; }
-      if (cell.ice) { cell.ice = false; clearedCount++; return; }
+      if (cell.lock) {
+        cell.lock = false;
+        if (!heroPower.instantLockBreak) { clearedCount++; return; }
+      }
+      if (cell.ice) {
+        cell.ice = false;
+        if (!heroPower.instantIceBreak) { clearedCount++; return; }
+      }
 
       clearedCount++;
       if (spawnMap.has(key)) {

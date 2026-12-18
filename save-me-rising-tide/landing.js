@@ -242,10 +242,13 @@
           : meta.priceLabel;
 
       const quote = (meta.lines[activeMood] && meta.lines[activeMood][0]) || '';
+      const powerTitle = (meta.power && meta.power.title) ? `✦ ${meta.power.title}` : '';
+      const powerDesc = (meta.power && meta.power.desc) || '';
 
       card.innerHTML = `
         <div class="hc-svg">${Characters.render(charId, activeMood)}</div>
         <div class="hc-name">${meta.name}</div>
+        ${powerTitle ? `<div class="hc-power" title="${powerDesc}">${powerTitle}</div>` : ''}
         <div class="hc-quote">"${quote}"</div>
         <span class="hc-badge ${badgeClass}">${badgeLabel}</span>
       `;

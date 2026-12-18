@@ -18,6 +18,7 @@ const Characters = (() => {
       name: 'Prenses',
       tag: 'Kulede Mahsur',
       unlockType: 'free',
+      power: { title: 'Kraliyet Kalkanı', desc: 'Su %12 daha yavaş yükselir', waterSpeedMult: 0.88 },
       lines: {
         calm: ['Beni kurtar!', 'Sana güveniyorum!'],
         worried: ['Su yükseliyor!', 'Acele et!'],
@@ -30,6 +31,7 @@ const Characters = (() => {
       name: 'Minnoş Kedi',
       tag: 'Sudan Korkar',
       unlockType: 'free',
+      power: { title: 'Hızlı Pati', desc: 'Eşleşmeler +%12 fazla tahliye verir', drainMult: 1.12 },
       lines: {
         calm: ['Miyav~ Beni çıkar!', 'Patilerim kuru kalsın!'],
         worried: ['Miiyav! Islanıyorum!', 'Kuyruğum ıslandı!'],
@@ -42,6 +44,7 @@ const Characters = (() => {
       name: 'Pati Köpek',
       tag: 'Sadık Dost',
       unlockType: 'free',
+      power: { title: 'Sadık Kombo', desc: 'Kombolarda +%25 ekstra tahliye', comboBonus: 0.25 },
       lines: {
         calm: ['Hav hav! Başarabiliriz!', 'Hadi dostum!'],
         worried: ['Hav! Su geliyor!', 'Çabuk ol dostum!'],
@@ -55,6 +58,7 @@ const Characters = (() => {
       tag: 'Hızlı Zıplar',
       unlockType: 'level',
       unlockLevel: 5,
+      power: { title: 'Zıpzıp Kombo', desc: 'Kombolarda +%35 ekstra tahliye', comboBonus: 0.35 },
       lines: {
         calm: ['Hadi zıplayalım!', 'Kulaklarım tetikte!'],
         worried: ['Havuçlarım ıslanacak!', 'Biraz daha hızlı!'],
@@ -68,6 +72,7 @@ const Characters = (() => {
       tag: 'Bambu Sever',
       unlockType: 'level',
       unlockLevel: 15,
+      power: { title: 'Bambu Kalkanı', desc: 'Bölüme -%8 suyla başlar & su %10 yavaşlar', startWaterDelta: -8, waterSpeedMult: 0.90 },
       lines: {
         calm: ['Bambu molası bitti!', 'Sana inanıyorum!'],
         worried: ['Yuvarlanamıyorum, su var!', 'Acele edelim!'],
@@ -81,6 +86,7 @@ const Characters = (() => {
       tag: 'Kurnaz Kaşif',
       unlockType: 'level',
       unlockLevel: 30,
+      power: { title: 'Kurnaz Strateji', desc: 'Kombolarda +%45 ekstra tahliye', comboBonus: 0.45 },
       lines: {
         calm: ['Planı kuralım!', 'Zekânı konuştur!'],
         worried: ['Kürküm ıslanıyor!', 'Hızlı hamle lazım!'],
@@ -94,6 +100,7 @@ const Characters = (() => {
       tag: 'Buz Prensi',
       unlockType: 'paid',
       priceLabel: '₺49.99',
+      power: { title: 'Buz Prensi', desc: 'Buzlu taşlar tek eşleşmede kırılır', instantIceBreak: true, waterDropMult: 1.10 },
       lines: {
         calm: ['Buz gibi sakinim!', 'Hadi çözelim!'],
         worried: ['Bu su biraz fazla derin!', 'Atkım ıslanıyor!'],
@@ -107,6 +114,7 @@ const Characters = (() => {
       tag: 'Ateş Muhafızı',
       unlockType: 'paid',
       priceLabel: '₺49.99',
+      power: { title: 'Ateş Muhafızı', desc: 'Demir çekme & lavda su %30 yavaşlar', pinSlowMult: 0.70, waterSpeedMult: 0.90 },
       lines: {
         calm: ['Ateşim sönmesin!', 'Hadi göster gücünü!'],
         worried: ['Su kıvılcımlarımı söndürecek!', 'Çabuk!'],
@@ -120,6 +128,7 @@ const Characters = (() => {
       tag: 'Efsanevi',
       unlockType: 'paid',
       priceLabel: '₺49.99',
+      power: { title: 'Gökkuşağı Işıltısı', desc: '1 Pompa Taşıyla başlar & +%15 tahliye', startPumpGems: 1, drainMult: 1.15 },
       lines: {
         calm: ['Yıldızlar bizimle!', 'Büyünü kullan!'],
         worried: ['Gökkuşağım soluyor!', 'Daha hızlı!'],
@@ -133,6 +142,7 @@ const Characters = (() => {
       tag: 'Pofuduk Yanak',
       unlockType: 'level',
       unlockLevel: 3,
+      power: { title: 'Çekirdek Enerjisi', desc: 'Eşleşmeler +%15 fazla tahliye verir', drainMult: 1.15 },
       lines: {
         calm: ['Yanaklarım hazır!', 'Hadi başlayalım!'],
         worried: ['Ayçekirdeklerim ıslanıyor!', 'Çabuk ol!'],
@@ -146,6 +156,7 @@ const Characters = (() => {
       tag: 'Neşeli Yüzücü',
       unlockType: 'level',
       unlockLevel: 10,
+      power: { title: 'Sıçrama Gücü', desc: 'Bölüme -%5 suyla başlar & +%15 su indirir', startWaterDelta: -5, waterDropMult: 1.15 },
       lines: {
         calm: ['Vırak! Göster kendini!', 'Sıçramaya hazırım!'],
         worried: ['Bu su biraz fazla hızlı!', 'Acele edelim!'],
@@ -159,6 +170,7 @@ const Characters = (() => {
       tag: 'Okaliptüs Dostu',
       unlockType: 'level',
       unlockLevel: 20,
+      power: { title: 'Sakin Tempo', desc: 'Su %16 daha yavaş yükselir', waterSpeedMult: 0.84 },
       lines: {
         calm: ['Uykumdan uyandım!', 'Hadi çözelim!'],
         worried: ['Dalımdan düşeceğim!', 'Hızlı ol dostum!'],
@@ -172,6 +184,7 @@ const Characters = (() => {
       tag: 'Gece Gözcüsü',
       unlockType: 'level',
       unlockLevel: 40,
+      power: { title: 'Gece Görüşü', desc: 'İpucu 2 sn’de yanar & +%18 tahliye', hintMs: 2000, drainMult: 1.18 },
       lines: {
         calm: ['Zekânı kullan!', 'Her hamle önemli!'],
         worried: ['Tüylerim ağırlaşıyor!', 'Daha dikkatli!'],
@@ -185,6 +198,7 @@ const Characters = (() => {
       tag: 'Altın Zırhlı',
       unlockType: 'level',
       unlockLevel: 50,
+      power: { title: 'Altın Zırh', desc: 'Kilitli taşlar tek hamlede kırılır & su %15 yavaşlar', instantLockBreak: true, waterSpeedMult: 0.85 },
       lines: {
         calm: ['Zırhım parlıyor!', 'Birlikte kazanacağız!'],
         worried: ['Zırhım suyla ağırlaşıyor!', 'İleri!'],
@@ -198,6 +212,7 @@ const Characters = (() => {
       tag: 'Okyanus Prensesi',
       unlockType: 'paid',
       priceLabel: '₺49.99',
+      power: { title: 'Okyanus Hâkimi', desc: 'Su %22 daha yavaş yükselir', waterSpeedMult: 0.78 },
       lines: {
         calm: ['Dalgalar şarkı söylüyor!', 'Hadi kurtulalım!'],
         worried: ['Burası çok kapalı!', 'Açık denize çıkmalıyım!'],
@@ -211,6 +226,7 @@ const Characters = (() => {
       tag: 'Turbo Motor',
       unlockType: 'paid',
       priceLabel: '₺49.99',
+      power: { title: 'Turbo Başlangıç', desc: 'Her tahtada 1 Pompa Taşıyla başlar', startPumpGems: 1 },
       lines: {
         calm: ['Bip bop! Sistem hazır!', 'Analiz başlıyor!'],
         worried: ['UYARI: Su teması riskli!', 'Kısa devre yakın!'],
@@ -224,6 +240,7 @@ const Characters = (() => {
       tag: 'Yıldız Asalı',
       unlockType: 'paid',
       priceLabel: '₺49.99',
+      power: { title: 'Yıldız Büyüsü', desc: 'Eşleşmeler +%20 fazla tahliye verir', drainMult: 1.20 },
       lines: {
         calm: ['Asam hazır!', 'Sihirli hamleler yap!'],
         worried: ['Büyü kitabım ıslanacak!', 'Çabuk ol!'],
@@ -237,6 +254,7 @@ const Characters = (() => {
       tag: 'Altın Alev',
       unlockType: 'paid',
       priceLabel: '₺49.99',
+      power: { title: 'Altın Alev', desc: '1 Süper Prizma ile başlar & su %15 yavaşlar', startSuperGems: 1, waterSpeedMult: 0.85 },
       lines: {
         calm: ['Küllerimden doğarım!', 'Alevim seninle!'],
         worried: ['Su alevimi zorluyor!', 'Hızlan!'],
