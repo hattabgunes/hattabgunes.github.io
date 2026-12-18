@@ -64,9 +64,7 @@ const PHONE_SCREENS = {
       <div class="ui-card"><div class="ui-muted"><i class="fas fa-key"></i> ••••••••</div></div>
       <div class="ui-btn">Giriş Yap</div>
       <div class="ui-chip-row" style="justify-content:center;margin-top:4px;">
-        <span class="ui-chip"><i class="fab fa-google"></i> Google</span>
-        <span class="ui-chip"><i class="fab fa-apple"></i> Apple</span>
-        <span class="ui-chip"><i class="fab fa-facebook"></i> Facebook</span>
+        <span class="ui-chip"><i class="fab fa-google"></i> Google ile Devam Et</span>
       </div>
     </div>
   `,
@@ -262,12 +260,12 @@ const TAB_CONTENT = {
     ]
   },
   'overview-login': {
-    title: 'Firebase Güvenli & Sosyal Giriş Sistemi',
-    desc: 'E-posta/şifre girişinin yanı sıra Google, Apple ve Facebook OAuth seçenekleriyle hızlı giriş sağlar; kullanıcı verilerini ve AI kotasını Firebase Firestore üzerinde senkronize eder.',
+    title: 'Firebase Güvenli & Google Giriş Sistemi',
+    desc: 'E-posta/şifre girişinin yanı sıra tek tıkla Google OAuth ile hızlı giriş sağlar; kullanıcı verilerini, kalıcı oturumu ve AI kotasını Firebase Firestore üzerinde senkronize eder.',
     points: [
-      ['Çoklu OAuth Desteği', 'Expo AuthSession ile Google, Apple ve Facebook giriş entegrasyonu.'],
+      ['Google & E-posta Girişi', 'Expo AuthSession ile güvenli Google girişi ve şifremi unuttum desteği.'],
       ['Rol Bazlı Yönlendirme', 'Normal kullanıcı ve Süper Admin hesaplarını otomatik ayırt eder.'],
-      ['Kalıcı Oturum', 'AsyncStorage ve Firebase Auth ile kesintisiz oturum deneyimi.']
+      ['Kalıcı Oturum', 'AsyncStorage ve Firebase Auth ile uygulama kapansa bile kesintisiz oturum.']
     ]
   },
   'overview-feeding': {
@@ -392,11 +390,20 @@ const TAB_CONTENT = {
 function renderPhoneScreen(screenId, key) {
   const vp = document.getElementById(screenId);
   if (!vp || !PHONE_SCREENS[key]) return;
+  const phone = vp.closest('.phone-frame');
+  if (phone) {
+    phone.classList.add('is-flipping');
+  }
   vp.style.opacity = '0.35';
+  vp.style.transform = 'translateY(6px)';
   setTimeout(() => {
     vp.innerHTML = PHONE_SCREENS[key];
     vp.style.opacity = '1';
-  }, 110);
+    vp.style.transform = 'translateY(0)';
+    if (phone) {
+      phone.classList.remove('is-flipping');
+    }
+  }, 150);
 }
 
 function updateCopyBlock(copyEl, data) {
@@ -495,13 +502,13 @@ const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('in-view');
   });
-}, { threshold: 0.08 });
+}, { threshold: 0.04, rootMargin: '0px 0px 80px 0px' });
 
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) activateSectionAnimations(entry.target);
   });
-}, { threshold: 0.22 });
+}, { threshold: 0.14 });
 
 revealItems.forEach(el => revealObserver.observe(el));
 sections.forEach(sec => sectionObserver.observe(sec));
@@ -537,11 +544,65 @@ function startSupportTyping() {
   }
 }
 
-const navLinks = document.querySelectorAll('.section-nav a');
-window.addEventListener('scroll', () => {
-  let current = '';
+const navLinks = document.querySelectorAll('.section-nav a, .mobile-section-bar a');
+const mobileNavBar = document.querySelector('.mobile-section-bar');
+let lastActiveSection = '';
+
+function updateActiveNavLinks() {
+  let current = sections[0]?.id || 'overview';
   sections.forEach(sec => {
-    if (window.scrollY >= sec.offsetTop - 160) current = sec.id;
+    if (window.scrollY >= sec.offsetTop - 180) current = sec.id;
   });
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+
+  if (current === lastActiveSection) return;
+  lastActiveSection = current;
+
+  navLinks.forEach(a => {
+    const isActive = a.getAttribute('href') === '#' + current;
+    a.classList.toggle('active', isActive);
+    if (isActive && mobileNavBar && a.closest('.mobile-section-bar')) {
+      const targetLeft = Math.max(
+        0,
+        a.offsetLeft - mobileNavBar.clientWidth / 2 + a.offsetWidth / 2
+      );
+      mobileNavBar.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
+  });
+}
+
+navLinks.forEach(a => {
+  a.addEventListener('click', () => {
+    const href = a.getAttribute('href') || '';
+    if (!href.startsWith('#')) return;
+    const sec = document.getElementById(href.slice(1));
+    if (sec) {
+      sec.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => el.classList.add('in-view'));
+      activateSectionAnimations(sec);
+    }
+  });
 });
+
+window.addEventListener('scroll', updateActiveNavLinks, { passive: true });
+updateActiveNavLinks();
+
+// 3D Pointer Parallax Tilt (Masaüstü cihaz sahneleri)
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.device-stage-3d[data-tilt="true"]').forEach(stage => {
+    const isReverse = Boolean(stage.closest('.split-grid.reverse'));
+    const baseRy = isReverse ? 8 : -8;
+    const baseRx = 4;
+
+    stage.addEventListener('mousemove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      stage.style.setProperty('--ry', `${(baseRy * 0.35 + x * 18).toFixed(2)}deg`);
+      stage.style.setProperty('--rx', `${(-y * 14).toFixed(2)}deg`);
+    });
+
+    stage.addEventListener('mouseleave', () => {
+      stage.style.setProperty('--ry', `${baseRy}deg`);
+      stage.style.setProperty('--rx', `${baseRx}deg`);
+    });
+  });
+}

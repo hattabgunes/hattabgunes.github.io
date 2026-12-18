@@ -41,6 +41,7 @@ body {
 body.portal-locked {
   overflow: hidden;
   height: 100vh;
+  height: 100dvh;
 }
 
 /* ============================================
@@ -435,11 +436,47 @@ body.portal-locked {
   font-weight: 700;
   font-size: 0.82rem;
   padding: 0.45rem 0.85rem;
+  min-height: 38px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s;
 }
 .replay-btn:hover { background: var(--green); color: #fff; }
+
+.mobile-section-bar {
+  display: none;
+  gap: 0.45rem;
+  padding: 0.5rem 4% 0.6rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-top: 1px solid rgba(17, 24, 28, 0.06);
+  background: rgba(255, 255, 255, 0.72);
+}
+.mobile-section-bar::-webkit-scrollbar { display: none; }
+.mobile-section-bar a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  background: #f1f5f9;
+  border: 1px solid rgba(17, 24, 28, 0.06);
+  padding: 0.42rem 0.78rem;
+  min-height: 36px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.mobile-section-bar a.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+  box-shadow: 0 6px 14px rgba(20, 36, 56, 0.18);
+}
 
 /* ============================================
    3. BÖLÜMLER & ARKA PLANLAR
@@ -448,6 +485,7 @@ body.portal-locked {
   position: relative;
   padding: 5.2rem 0;
   overflow: hidden;
+  scroll-margin-top: 72px;
 }
 
 .section-overview  { background: linear-gradient(180deg, #e8f5e9 0%, #f3f7f4 100%); }
@@ -529,28 +567,54 @@ body.portal-locked {
 }
 
 /* ============================================
-   4. BÖLÜME ÖZEL ANİMASYON WIDGET'LARI
+   4. BÖLÜME ÖZEL 3D ANİMASYON WIDGET'LARI
    ============================================ */
 .anim-widget {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius);
   padding: 1.25rem;
-  box-shadow: var(--shadow);
+  box-shadow:
+    0 22px 45px -12px rgba(20, 36, 56, 0.13),
+    0 4px 12px rgba(20, 36, 56, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   margin-bottom: 1.35rem;
+  transform: perspective(900px) translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.anim-widget:hover {
+  transform: perspective(900px) translateY(-4px) rotateX(1.5deg);
+  box-shadow:
+    0 28px 55px -14px rgba(20, 36, 56, 0.18),
+    0 6px 16px rgba(20, 36, 56, 0.06);
 }
 
 .farm-stats-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   text-align: center;
   margin-bottom: 1rem;
 }
-.farm-stat { background: #f8fafc; border-radius: 14px; padding: 0.75rem 0.5rem; }
+.farm-stat {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid rgba(17, 24, 28, 0.06);
+  border-top: 3px solid rgba(46, 125, 50, 0.35);
+  border-radius: 14px;
+  padding: 0.75rem 0.5rem;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.farm-stat:nth-child(2) { border-top-color: rgba(255, 152, 0, 0.5); }
+.farm-stat:nth-child(3) { border-top-color: rgba(10, 126, 164, 0.5); }
+.farm-stat:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+}
 .farm-stat i { font-size: 1.2rem; display: block; margin-bottom: 0.25rem; }
 .farm-stat strong { font-size: 1.35rem; font-weight: 900; display: block; line-height: 1.1; }
-.farm-stat small { font-size: 0.75rem; color: var(--text-dim); font-weight: 600; }
+.farm-stat small { font-size: 0.74rem; color: var(--text-dim); font-weight: 600; display: block; margin-top: 0.15rem; }
 
 .feeding-times-bar {
   display: flex;
@@ -689,10 +753,15 @@ body.portal-locked {
   margin-bottom: 0.35rem;
 }
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: tapBounce 1.3s infinite; }
-.support-typed { font-size: 0.88rem; color: var(--text); min-height: 2.6em; }
+.support-typed {
+  font-size: 0.88rem;
+  color: var(--text);
+  min-height: 3.4em;
+  line-height: 1.5;
+}
 
 /* ============================================
-   5. TELEFON SEKMELERİ & CANLI MOBİL UI EKRANLARI
+   5. TELEFON SEKMELERİ & 3D MOBİL UI EKRANLARI
    ============================================ */
 .screen-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .tab-btn {
@@ -701,26 +770,125 @@ body.portal-locked {
   color: var(--text-dim);
   font-size: 0.82rem;
   font-weight: 700;
-  padding: 0.5rem 0.95rem;
+  padding: 0.52rem 0.95rem;
+  min-height: 40px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+  transition: all 0.22s ease;
 }
-.tab-btn:hover { border-color: var(--green); color: var(--text); }
-.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.tab-btn:hover { border-color: var(--green); color: var(--text); transform: translateY(-1px); }
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+  box-shadow: 0 10px 22px rgba(20, 36, 56, 0.2);
+}
 
-.device-col { display: flex; justify-content: center; }
+.device-col {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.device-stage-3d {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(345px, 100%);
+  padding: 18px 14px 28px;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+  --rx: 4deg;
+  --ry: -8deg;
+}
+
+.split-grid.reverse .device-stage-3d {
+  --ry: 8deg;
+}
 
 .phone-frame {
-  width: min(315px, 86vw);
-  background: #0f172a;
+  position: relative;
+  width: min(315px, 84vw);
+  background: linear-gradient(150deg, #1e293b 0%, #0f172a 58%, #020617 100%);
   border-radius: 36px;
   padding: 12px 12px 14px;
-  box-shadow: 0 28px 65px rgba(15, 23, 42, 0.24);
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  transition: transform 0.35s ease;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  box-shadow:
+    -14px 26px 55px rgba(15, 23, 42, 0.28),
+    0 8px 20px rgba(15, 23, 42, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+  will-change: transform;
 }
-.phone-frame:hover { transform: translateY(-6px); }
+
+.split-grid.reverse .phone-frame {
+  box-shadow:
+    14px 26px 55px rgba(15, 23, 42, 0.28),
+    0 8px 20px rgba(15, 23, 42, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+}
+
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%, rgba(255, 255, 255, 0.04) 100%);
+  pointer-events: none;
+}
+
+.phone-frame.is-flipping {
+  transform: rotateX(2deg) rotateY(14deg) scale(0.97);
+}
+
+.phone-floor-shadow {
+  width: 72%;
+  height: 22px;
+  margin-top: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.32) 0%, rgba(15, 23, 42, 0) 72%);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.phone-float-chip {
+  position: absolute;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(10px);
+  transform: translateZ(42px);
+  animation: chipFloat3D 4.8s ease-in-out infinite;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.phone-float-chip.chip-top { top: 4px; left: 0; }
+.phone-float-chip.chip-bottom { bottom: 38px; right: 0; animation-delay: 1.8s; }
+
+.chip-green i { color: #16a34a; }
+.chip-pink i { color: #db2777; }
+.chip-cyan i { color: #0284c7; }
+.chip-leaf i { color: #15803d; }
+.chip-amber i { color: #d97706; }
+.chip-purple i { color: #7e22ce; }
+
+@keyframes chipFloat3D {
+  0%, 100% { transform: translateZ(42px) translateY(0px); }
+  50%      { transform: translateZ(48px) translateY(-6px); }
+}
 
 .phone-notch { width: 72px; height: 12px; background: #020617; border-radius: 999px; margin: 0 auto 8px; }
 
@@ -732,7 +900,7 @@ body.portal-locked {
   background: #f5f7f6;
   display: flex;
   flex-direction: column;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.24s ease;
 }
 
 .phone-caption { margin-top: 0.7rem; text-align: center; font-size: 0.76rem; color: #cbd5e1; font-weight: 500; }
@@ -791,31 +959,145 @@ body.portal-locked {
 
 .app-footer { background: var(--navy); color: #cbd5e1; padding: 2rem 0; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.footer-links { display: flex; gap: 1.25rem; }
-.footer-links a { color: #86efac; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
-.footer-links a:hover { text-decoration: underline; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #86efac;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+.footer-links a:hover { background: rgba(255, 255, 255, 0.15); }
 
 /* ============================================
    6. REVEAL & RESPONSIVE
    ============================================ */
 .reveal-up,
-.reveal-scale { opacity: 0; transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
-.reveal-up    { transform: translateY(32px); }
-.reveal-scale { transform: scale(0.94); }
+.reveal-scale { opacity: 0; transition: opacity 0.48s ease, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal-up    { transform: translateY(18px); }
+.reveal-scale { transform: scale(0.95); }
 .reveal-up.in-view,
 .reveal-scale.in-view { opacity: 1; transform: none; }
 
+@keyframes innerPhoneFloat3D {
+  0%, 100% { transform: rotateX(4deg) rotateY(-6deg) translateY(0px); }
+  50%      { transform: rotateX(-2deg) rotateY(6deg) translateY(-6px); }
+}
+
 @media (max-width: 920px) {
-  .split-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .split-grid { grid-template-columns: 1fr; gap: 1.85rem; }
   .split-grid.reverse .device-col { order: 2; }
   .section-nav { display: none; }
+  .mobile-section-bar { display: flex; }
+  .section { scroll-margin-top: 112px; }
+  .phone-frame {
+    animation: innerPhoneFloat3D 6.5s ease-in-out infinite;
+  }
+  .phone-frame.is-flipping {
+    animation: none;
+    transform: rotateX(2deg) rotateY(14deg) scale(0.97);
+  }
 }
 
 @media (max-width: 600px) {
-  .section { padding: 3.8rem 0; }
-  .farm-stats-row { grid-template-columns: 1fr; }
-  .scan-stage { flex-direction: column; text-align: center; }
+  .nav-inner { padding: 0.65rem 4%; gap: 0.5rem; }
+  .back-link { padding: 0.42rem 0.72rem; font-size: 0.8rem; min-height: 38px; }
+  .brand-logo { width: 30px; height: 30px; }
+  .brand-name { font-size: 0.92rem; }
+  .replay-btn { padding: 0.38rem 0.7rem; font-size: 0.76rem; }
+  .replay-btn span { display: inline; }
+
+  .section { padding: 2.75rem 0; }
+  .copy-col h2 { font-size: 1.48rem; margin-bottom: 0.65rem; }
+  .lead { font-size: 0.93rem; margin-bottom: 0.8rem; }
+  .dynamic-copy { margin-bottom: 1rem; }
+  .anim-widget { padding: 1rem; border-radius: 18px; margin-bottom: 1rem; }
+  .anim-widget:hover { transform: none; }
+
+  .farm-stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.8rem;
+  }
+  .farm-stat { padding: 0.6rem 0.3rem; border-radius: 12px; }
+  .farm-stat i { font-size: 1rem; }
+  .farm-stat strong { font-size: 1.15rem; }
+  .farm-stat small { font-size: 0.67rem; line-height: 1.2; }
+
+  .feeding-times-bar {
+    gap: 0.4rem;
+    padding-top: 0.7rem;
+  }
+  .bell-pulse { width: 100%; font-size: 0.78rem; }
+  .time-chip { font-size: 0.72rem; padding: 0.24rem 0.56rem; }
+
+  .ration-head { font-size: 0.77rem; margin-bottom: 0.7rem; }
+  .nutrient-row { font-size: 0.78rem; gap: 0.25rem 0.5rem; }
+  .nutrient-row strong { white-space: nowrap; font-size: 0.78rem; }
+
+  .scan-stage { flex-direction: column; text-align: center; gap: 0.75rem; }
   .scan-badge-top, .scan-chips { justify-content: center; }
-  .brand-name { font-size: 0.9rem; }
-  .replay-btn span { display: none; }
+
+  .support-typed { min-height: 4.9em; font-size: 0.83rem; line-height: 1.48; }
+
+  .screen-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.15rem 0 0.3rem;
+    gap: 0.45rem;
+  }
+  .screen-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    padding: 0.46rem 0.85rem;
+    min-height: 38px;
+  }
+
+  .device-stage-3d {
+    width: min(320px, 100%);
+    padding: 14px 6px 20px;
+  }
+  .phone-frame {
+    width: min(286px, 84vw);
+    border-radius: 32px;
+    padding: 10px 10px 12px;
+  }
+  .phone-float-chip {
+    font-size: 0.67rem;
+    padding: 0.34rem 0.64rem;
+  }
+  .phone-float-chip.chip-top { top: 0; left: 2px; }
+  .phone-float-chip.chip-bottom { bottom: 28px; right: 2px; }
+
+  .footer-inner { justify-content: center; text-align: center; }
+  .footer-links { justify-content: center; }
+}
+
+@media (max-height: 700px) and (max-width: 600px) {
+  .portal-overlay { padding: 0.75rem 4%; }
+  .portal-stage { gap: 0.6rem; }
+  .portal-header-copy h1 { font-size: clamp(1.05rem, 4.3vw, 1.35rem); }
+  .phone-3d { width: min(205px, 52vw); }
+  .portal-hint { font-size: 0.76rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-frame,
+  .phone-float-chip,
+  .orb,
+  .p-item {
+    animation: none !important;
+  }
 }

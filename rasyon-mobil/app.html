@@ -7,7 +7,7 @@
   <meta name="description" content="FarmAsistan: Tek tıkla fotoğraftan bitki bilgilerini, toprak ve hastalık analizini öğrenin; büyükbaş ve küçükbaş hayvanlar için yapay zekâ destekli bilimsel rasyon reçeteleri oluşturun." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="app.css?v=20261218_1" />
+  <link rel="stylesheet" href="app.css?v=20261218_2" />
 </head>
 <body class="portal-locked">
 
@@ -98,6 +98,13 @@
           <i class="fas fa-cube"></i> <span>3D Giriş</span>
         </button>
       </div>
+      <nav class="mobile-section-bar" aria-label="Mobil Bölüm Gezinmesi">
+        <a href="#overview" class="active"><i class="fas fa-house"></i> Ana Merkez</a>
+        <a href="#ration"><i class="fas fa-calculator"></i> AI Rasyon</a>
+        <a href="#plants"><i class="fas fa-camera"></i> Bitki Tanı</a>
+        <a href="#livestock"><i class="fas fa-warehouse"></i> Sürü &amp; Stok</a>
+        <a href="#admin"><i class="fas fa-crown"></i> Pro &amp; Admin</a>
+      </nav>
     </header>
 
     <!-- BÖLÜM 1: ÇİFTLİĞİN DİJİTAL BEYNİ -->
@@ -153,16 +160,25 @@
 
           <div class="screen-tabs" data-target="overviewPhone" data-copy="overviewCopy">
             <button type="button" class="tab-btn active" data-key="overview-home" data-screen="home" data-caption="Renk Kodlu Ana Menü ve Canlı Çiftlik Özeti">Ana Merkez</button>
-            <button type="button" class="tab-btn" data-key="overview-login" data-screen="login" data-caption="Firebase + Google / Apple / Facebook Hızlı Giriş">Güvenli Giriş</button>
+            <button type="button" class="tab-btn" data-key="overview-login" data-screen="login" data-caption="Firebase E-posta + Google ile Güvenli Hızlı Giriş">Güvenli Giriş</button>
             <button type="button" class="tab-btn" data-key="overview-feeding" data-screen="feeding" data-caption="Sabah, Öğle, Akşam Yem Verme Saati Hatırlatıcıları">Yem Saati</button>
           </div>
         </div>
 
         <div class="device-col reveal-scale">
-          <div class="phone-frame" id="overviewPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport live-ui" id="overviewPhoneScreen"></div>
-            <div class="phone-caption">Renk Kodlu Ana Menü ve Canlı Çiftlik Özeti</div>
+          <div class="device-stage-3d" data-tilt="true">
+            <div class="phone-float-chip chip-top chip-green">
+              <i class="fas fa-bolt"></i> <span>48 Baş · 14 Yem Aktif</span>
+            </div>
+            <div class="phone-frame" id="overviewPhone">
+              <div class="phone-notch"></div>
+              <div class="phone-viewport live-ui" id="overviewPhoneScreen"></div>
+              <div class="phone-caption">Renk Kodlu Ana Menü ve Canlı Çiftlik Özeti</div>
+            </div>
+            <div class="phone-float-chip chip-bottom chip-pink">
+              <i class="fas fa-bell"></i> <span>08:00 · 12:00 · 18:00</span>
+            </div>
+            <div class="phone-floor-shadow"></div>
           </div>
         </div>
       </div>
@@ -178,10 +194,19 @@
       </div>
       <div class="container split-grid reverse">
         <div class="device-col reveal-scale">
-          <div class="phone-frame" id="rationPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport live-ui" id="rationPhoneScreen"></div>
-            <div class="phone-caption">Tek Tıkla Bilimsel Hayvan Beslenme Reçetesi</div>
+          <div class="device-stage-3d" data-tilt="true">
+            <div class="phone-float-chip chip-top chip-cyan">
+              <i class="fas fa-atom"></i> <span>Ca:P 1.8:1 · Dengeli</span>
+            </div>
+            <div class="phone-frame" id="rationPhone">
+              <div class="phone-notch"></div>
+              <div class="phone-viewport live-ui" id="rationPhoneScreen"></div>
+              <div class="phone-caption">Tek Tıkla Bilimsel Hayvan Beslenme Reçetesi</div>
+            </div>
+            <div class="phone-float-chip chip-bottom chip-green">
+              <i class="fas fa-wand-magic-sparkles"></i> <span>Gemini AI Reçete</span>
+            </div>
+            <div class="phone-floor-shadow"></div>
           </div>
         </div>
 
@@ -285,10 +310,19 @@
         </div>
 
         <div class="device-col reveal-scale">
-          <div class="phone-frame" id="plantsPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport live-ui" id="plantsPhoneScreen"></div>
-            <div class="phone-caption">Fotoğraftan Yapay Zeka Bitki Tanıma, Hastalık &amp; Bakım Sonucu</div>
+          <div class="device-stage-3d" data-tilt="true">
+            <div class="phone-float-chip chip-top chip-leaf">
+              <i class="fas fa-microscope"></i> <span>Güven: Yüksek</span>
+            </div>
+            <div class="phone-frame" id="plantsPhone">
+              <div class="phone-notch"></div>
+              <div class="phone-viewport live-ui" id="plantsPhoneScreen"></div>
+              <div class="phone-caption">Fotoğraftan Yapay Zeka Bitki Tanıma, Hastalık &amp; Bakım Sonucu</div>
+            </div>
+            <div class="phone-float-chip chip-bottom chip-cyan">
+              <i class="fas fa-tint"></i> <span>pH 6.0 – 6.8 · Tam Güneş</span>
+            </div>
+            <div class="phone-floor-shadow"></div>
           </div>
         </div>
       </div>
@@ -304,10 +338,19 @@
       </div>
       <div class="container split-grid reverse">
         <div class="device-col reveal-scale">
-          <div class="phone-frame" id="livestockPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport live-ui" id="livestockPhoneScreen"></div>
-            <div class="phone-caption">Hayvan Grupları, Canlı Ağırlık ve Verim Takibi</div>
+          <div class="device-stage-3d" data-tilt="true">
+            <div class="phone-float-chip chip-top chip-amber">
+              <i class="fas fa-exclamation-triangle"></i> <span>Süt Yemi · Kritik Uyarı</span>
+            </div>
+            <div class="phone-frame" id="livestockPhone">
+              <div class="phone-notch"></div>
+              <div class="phone-viewport live-ui" id="livestockPhoneScreen"></div>
+              <div class="phone-caption">Hayvan Grupları, Canlı Ağırlık ve Verim Takibi</div>
+            </div>
+            <div class="phone-float-chip chip-bottom chip-green">
+              <i class="fas fa-chart-line"></i> <span>+%18 Süt Verimi</span>
+            </div>
+            <div class="phone-floor-shadow"></div>
           </div>
         </div>
 
@@ -391,10 +434,19 @@
         </div>
 
         <div class="device-col reveal-scale">
-          <div class="phone-frame" id="adminPhone">
-            <div class="phone-notch"></div>
-            <div class="phone-viewport live-ui" id="adminPhoneScreen"></div>
-            <div class="phone-caption">Canlı AI Kullanım Kotası ve Pro Üyelik Talebi</div>
+          <div class="device-stage-3d" data-tilt="true">
+            <div class="phone-float-chip chip-top chip-purple">
+              <i class="fas fa-crown"></i> <span>Pro · Reklamsız AI</span>
+            </div>
+            <div class="phone-frame" id="adminPhone">
+              <div class="phone-notch"></div>
+              <div class="phone-viewport live-ui" id="adminPhoneScreen"></div>
+              <div class="phone-caption">Canlı AI Kullanım Kotası ve Pro Üyelik Talebi</div>
+            </div>
+            <div class="phone-float-chip chip-bottom chip-green">
+              <i class="fas fa-headset"></i> <span>Canlı Firestore Destek</span>
+            </div>
+            <div class="phone-floor-shadow"></div>
           </div>
         </div>
       </div>
@@ -411,6 +463,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=20261208_2"></script>
+  <script src="app.js?v=20261218_2"></script>
 </body>
 </html>
