@@ -178,6 +178,18 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(56, 232, 255, 0.45);
 }
+.badge-private-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
 .btn-github {
   display: inline-flex;
   align-items: center;
@@ -302,6 +314,18 @@ body {
   font-size: 0.74rem;
   font-weight: 600;
   opacity: 0.85;
+}
+.badge-private-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 .btn-repo-hero {
   display: inline-flex;
