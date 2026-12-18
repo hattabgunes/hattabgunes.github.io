@@ -1047,3 +1047,260 @@ body.impact-shaking {
   75% { opacity: 1; transform: scale(1.04); }
   100% { opacity: 1; transform: scale(1); }
 }
+
+
+/* ===========================
+   SAVE ME: RISING TIDE CARD & 3D CHARACTER ESCAPE TRANSITION
+   =========================== */
+.tide-card {
+  border-color: rgba(56, 189, 248, 0.42) !important;
+}
+.tide-card:hover {
+  border-color: rgba(251, 191, 36, 0.8) !important;
+  box-shadow: 0 18px 46px rgba(56, 189, 248, 0.24), 0 0 32px rgba(251, 191, 36, 0.2) !important;
+}
+.tide-badge {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(251, 191, 36, 0.22)) !important;
+  color: #fde68a !important;
+  border-color: rgba(125, 211, 252, 0.48) !important;
+}
+.tide-icon {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.28)) !important;
+  color: #7dd3fc !important;
+}
+.tide-cta {
+  background: linear-gradient(135deg, #38bdf8, #0284c7 60%, #f59e0b) !important;
+  color: #fff !important;
+  border: none !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.tide-cta:hover {
+  filter: brightness(1.12);
+}
+
+.tide-escape-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at 50% 42%, #183a6d 0%, #071226 68%, #030812 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.tide-escape-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tide-escape-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(254, 240, 138, 0.9), rgba(56, 189, 248, 0.28) 45%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.tide-escape-overlay.active .tide-escape-flash {
+  animation: tideFlashBlast 1.3s ease-out 0.18s forwards;
+}
+@keyframes tideFlashBlast {
+  0% { opacity: 0; transform: scale(0.35); }
+  30% { opacity: 0.92; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+.tide-escape-arch {
+  position: relative;
+  width: min(76vw, 310px);
+  height: min(40vh, 280px);
+  padding: 18px 18px 0;
+  border-radius: 160px 160px 8px 8px;
+  background: linear-gradient(180deg, #3b4f73 0%, #1a2740 100%);
+  border: 4px solid #64748b;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78);
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+.tide-escape-overlay.active .tide-escape-arch {
+  animation: tideArchZoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes tideArchZoom {
+  from { transform: translateZ(-120px) scale(0.85); }
+  to { transform: translateZ(70px) scale(1.06); }
+}
+
+.tide-arch-opening {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 136px 136px 4px 4px;
+  background: #070e1d;
+  border: 4px solid #0f172a;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+.tide-arch-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 60%, #ffffff 10%, #fef08a 45%, #f59e0b 90%);
+  box-shadow: 0 0 85px rgba(253, 224, 71, 0.9);
+}
+
+.tide-door-wing {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, #92400e 0%, #5c2708 100%);
+  border: 2px solid #451a03;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+.tide-door-wing.left {
+  left: 0;
+  border-radius: 130px 0 0 2px;
+  transform-origin: left center;
+}
+.tide-door-wing.right {
+  right: 0;
+  border-radius: 0 130px 2px 0;
+  transform-origin: right center;
+}
+.tide-escape-overlay.active .tide-door-wing.left {
+  transform: rotateY(-112deg);
+}
+.tide-escape-overlay.active .tide-door-wing.right {
+  transform: rotateY(112deg);
+}
+
+.tide-escape-runners {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  z-index: 8;
+  overflow: hidden;
+}
+
+.tide-runner {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 112px;
+  height: 118px;
+  margin-left: -56px;
+  margin-top: -59px;
+  opacity: 0;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
+  animation: tideRushScreen 1.15s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+}
+.tide-runner .char-svg { width: 100%; height: 100%; overflow: visible; }
+.tide-runner .char-body-group {
+  transform-origin: 50% 80%;
+  animation: tideHop 0.42s infinite ease-in-out;
+}
+
+@keyframes tideHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes tideRushScreen {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sx, 0px), 20px, -540px) scale(0.28) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(calc(var(--sx, 0px) * 0.5), -18px, -140px) scale(0.88) rotate(var(--rot, -6deg));
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(calc(var(--ex, 0px) * 0.55), calc(var(--ey, -12px) * 0.55), 240px) scale(1.7) rotate(calc(var(--rot, 6deg) * -1));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ex, 0px), var(--ey, -40px), 540px) scale(3.05) rotate(var(--rot, 8deg));
+  }
+}
+
+.tide-spark {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff, #fde047);
+  box-shadow: 0 0 14px #fde047;
+  animation: tideSparkOut 0.95s ease-out forwards;
+}
+@keyframes tideSparkOut {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 200px) scale(0.15); }
+}
+
+.tide-escape-waves {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 70px;
+  z-index: 4;
+  pointer-events: none;
+}
+.tide-escape-waves svg {
+  width: 200%;
+  height: 100%;
+  animation: tideWaveSlide 3.2s linear infinite;
+}
+@keyframes tideWaveSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.tide-escape-text {
+  position: relative;
+  z-index: 10;
+  margin-top: 20px;
+  text-align: center;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tide-escape-kicker {
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(0.68rem, 2.2vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #bae6fd;
+  background: rgba(8, 16, 32, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.tide-escape-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 15%, #fde047 65%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+}
+.tide-escape-sub {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e0f2fe;
+}

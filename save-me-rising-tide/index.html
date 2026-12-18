@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#081326" />
+  <title>Save Me: Rising Tide — 3D Kurtarma Bulmacası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+  <!-- ==================== 3D ESCAPE PORTAL INTRO OVERLAY ==================== -->
+  <div id="intro-portal" class="intro-portal" aria-label="3D Oyun Girişi">
+    <canvas id="portal-canvas" class="portal-canvas"></canvas>
+
+    <div class="portal-scene" id="portal-scene">
+      <div class="portal-tunnel-glow"></div>
+      <div class="portal-flash" id="portal-flash"></div>
+
+      <!-- 3D Stone Archway & Double Dungeon Gate -->
+      <div class="portal-arch" id="portal-arch">
+        <div class="arch-masonry"></div>
+        <div class="arch-torches">
+          <div class="p-torch left"><span class="p-flame"></span></div>
+          <div class="p-torch right"><span class="p-flame"></span></div>
+        </div>
+
+        <div class="arch-opening">
+          <div class="portal-core-light"></div>
+
+          <!-- Peeking Characters Behind the Gate Bars -->
+          <div class="portal-peekers" id="portal-peekers">
+            <div class="peeker p1" id="peeker-cat"></div>
+            <div class="peeker p2" id="peeker-princess"></div>
+            <div class="peeker p3" id="peeker-dog"></div>
+          </div>
+
+          <!-- 3D Swinging Left & Right Doors -->
+          <div class="gate-wing left" id="gate-left">
+            <div class="gate-iron top"></div>
+            <div class="gate-iron bottom"></div>
+            <div class="gate-ring"></div>
+          </div>
+          <div class="gate-wing right" id="gate-right">
+            <div class="gate-iron top"></div>
+            <div class="gate-iron bottom"></div>
+            <div class="gate-ring"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rising Water Inside Portal -->
+      <div class="portal-tide">
+        <svg class="portal-wave wave-a" viewBox="0 0 600 40" preserveAspectRatio="none">
+          <path d="M0,20 Q75,4 150,20 T300,20 T450,20 T600,20 L600,40 L0,40 Z" fill="rgba(14, 165, 233, 0.52)" />
+        </svg>
+        <svg class="portal-wave wave-b" viewBox="0 0 600 40" preserveAspectRatio="none">
+          <path d="M0,22 Q75,6 150,22 T300,22 T450,22 T600,22 L600,40 L0,40 Z" fill="rgba(56, 189, 248, 0.78)" />
+          <path d="M0,22 Q75,6 150,22 T300,22 T450,22 T600,22" fill="none" stroke="rgba(224, 242, 254, 0.85)" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <!-- 3D Runners Layer: Characters Burst Toward the Screen! -->
+      <div class="portal-runners" id="portal-runners"></div>
+    </div>
+
+    <!-- Intro Copy & CTA -->
+    <div class="portal-ui" id="portal-ui">
+      <div class="eyebrow-pill">INTERACTIVE 3D SHOWCASE</div>
+      <h1 class="portal-title">
+        <span class="pt-top">Save Me:</span>
+        <span class="pt-main">Rising Tide</span>
+      </h1>
+      <p class="portal-desc">Sular yükseliyor! Kapıyı aç, kahramanlar ekrana doğru özgürlüğe koşsun.</p>
+      <div class="portal-actions">
+        <button id="btn-open-portal" class="btn-gold-3d btn-pulse" type="button">
+          <span>Kapıyı Aç &amp; Giriş Yap</span>
+          <span class="btn-ico">➜</span>
+        </button>
+        <button id="btn-skip-intro" class="btn-ghost-link" type="button">Doğrudan Siteye Geç</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN 3D WEBSITE ==================== -->
+  <div id="site-main" class="site-main">
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sticky Glass Navbar -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="#top" class="brand-logo">
+          <span class="brand-gem" id="nav-brand-gem"></span>
+          <span class="brand-text">
+            <strong>Save Me:</strong>
+            <small>Rising Tide</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" id="nav-links">
+          <a href="../index.html#projects" class="nav-pill-btn">← Portfolyo</a>
+          <a href="#features">Özellikler</a>
+          <a href="#heroes">18 Kahraman</a>
+          <a href="#play-live">Canlı Oyna</a>
+          <button id="btn-replay-intro" class="nav-pill-btn" type="button">3D Girişi İzle</button>
+          <a href="play.html" class="nav-cta-btn">Tam Ekran Oyna</a>
+        </nav>
+
+        <button id="btn-mobile-menu" class="mobile-menu-btn" type="button" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ==================== HERO SECTION ==================== -->
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">MOBİL BULMACA &amp; KURTARMA OYUNU</div>
+          <h2 class="hero-title">
+            <span class="ht-gold">Sular Yükselmeden</span>
+            <span class="ht-ice">Kahramanını Kurtar!</span>
+          </h2>
+          <p class="hero-lead">
+            Taşları eşleştirip suları tahliye et, doğru demirleri çekip lavları söndür.
+            50 bölümlük zekâ dolu macerada 18 sevimli kahraman seni bekliyor.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong>50</strong>
+              <span>Bölüm</span>
+            </div>
+            <div class="stat-chip">
+              <strong>18</strong>
+              <span>Kahraman</span>
+            </div>
+            <div class="stat-chip">
+              <strong>2</strong>
+              <span>Ana Mekanik</span>
+            </div>
+            <div class="stat-chip">
+              <strong>5 Can</strong>
+              <span>+ Sınırsız</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#play-live" class="btn-gold-3d">
+              <span>Hemen Oyna</span>
+              <span class="btn-ico">➜</span>
+            </a>
+            <a href="play.html" class="btn-glass">Tam Ekran Başlat</a>
+            <button id="btn-hero-replay" class="btn-glass" type="button">3D Kapıyı Aç</button>
+          </div>
+        </div>
+
+        <!-- 3D Floating Interactive Stage Showcase -->
+        <div class="hero-3d-wrap">
+          <div class="hero-3d-stage" id="hero-3d-stage">
+            <div class="stage-orbit ring-1"></div>
+            <div class="stage-orbit ring-2"></div>
+
+            <!-- Floating 3D Gem Satellites -->
+            <div class="float-gem g1" id="hero-gem-0"></div>
+            <div class="float-gem g2" id="hero-gem-1"></div>
+            <div class="float-gem g3" id="hero-gem-2"></div>
+            <div class="float-gem g4" id="hero-gem-3"></div>
+
+            <!-- 3D Tilting Showcase Card -->
+            <div class="hero-device-card">
+              <div class="device-top-bar">
+                <span class="dot red"></span>
+                <span class="dot amber"></span>
+                <span class="dot green"></span>
+                <span class="device-label">LIVE 3D PREVIEW</span>
+              </div>
+
+              <div class="device-stage-room">
+                <div class="mini-door-glow"></div>
+                <div class="hero-trio">
+                  <div class="trio-char c-left" id="hero-char-cat"></div>
+                  <div class="trio-char c-center" id="hero-char-princess"></div>
+                  <div class="trio-char c-right" id="hero-char-dog"></div>
+                </div>
+                <div class="device-tide">
+                  <svg viewBox="0 0 400 32" preserveAspectRatio="none">
+                    <path d="M0,16 Q50,2 100,16 T200,16 T300,16 T400,16 L400,32 L0,32 Z" fill="rgba(56,189,248,0.82)" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="device-bottom-info">
+                <div class="d-pill">5 Bölge • 5 Boss</div>
+                <a href="play.html" class="d-play-link">Oyuna Gir ➜</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FEATURES SECTION ==================== -->
+      <section id="features" class="features-section section-wrap">
+        <div class="section-head">
+          <div class="eyebrow-pill">OYUN MEKANİKLERİ</div>
+          <h3>Basitten Zora İlerleyen İki Güçlü Mekanik</h3>
+          <p>Her bölümde tempo yükselir; doğru stratejiyle suyu düşür ve kapıyı aç.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card tilt-card">
+            <div class="f-icon" id="feat-gem-icon"></div>
+            <h4>Taş Eşleştirme &amp; Tahliye</h4>
+            <p>6×6 tahtada taşları eşleştirerek suyu düşür. 4’lü eşleşmede Pompa Taşı, 5’lide Süper Tahliye patlat.</p>
+          </article>
+
+          <article class="feature-card tilt-card">
+            <div class="f-icon">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <rect x="10" y="26" width="44" height="12" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>
+                <circle cx="48" cy="32" r="11" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
+                <circle cx="48" cy="32" r="4.5" fill="#0f172a"/>
+              </svg>
+            </div>
+            <h4>Demir Çekme &amp; Lav Fiziği</h4>
+            <p>Pimleri doğru sırayla çekerek suları gidere yönlendir, suyu lavla buluşturup güvenli taş köprüler kur.</p>
+          </article>
+
+          <article class="feature-card tilt-card">
+            <div class="f-icon">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <path d="M14 48 L18 20 L32 30 L46 20 L50 48 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="18" cy="18" r="4" fill="#38bdf8"/>
+                <circle cx="32" cy="12" r="4.5" fill="#fb7185"/>
+                <circle cx="46" cy="18" r="4" fill="#4ade80"/>
+              </svg>
+            </div>
+            <h4>50 Bölüm • 5 Bölge • Boss</h4>
+            <p>Taş Zindan’dan Kraliyet Zirvesi’ne 5 farklı tema, buzlu/kilitli engeller ve her 10. bölümde çift aşamalı Boss.</p>
+          </article>
+
+          <article class="feature-card tilt-card">
+            <div class="f-icon">
+              <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+                <path d="M32 54 C32 54 10 39 10 23 C10 15 16 10 23 10 C27.5 10 30.5 12.5 32 15.5 C33.5 12.5 36.5 10 41 10 C48 10 54 15 54 23 C54 39 32 54 32 54 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+                <path d="M23 21 Q25 16 30 17" stroke="#ffe4e6" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>5 Can &amp; Sınırsız Paket</h4>
+            <p>5 dakikalık otomatik can yenilenmesi ve tek dokunuşla açılabilen Sınırsız Can desteğiyle kesintisiz oyun.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== 18 HEROES GALLERY ==================== -->
+      <section id="heroes" class="heroes-section section-wrap">
+        <div class="section-head">
+          <div class="eyebrow-pill">18 CANLI KAHRAMAN</div>
+          <h3>Tepkilerini Canlı Olarak Test Et</h3>
+          <p>Duygu durumunu değiştirerek her karakterin sakin, endişeli, panik ve mutlu animasyonlarını incele.</p>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="filter-group" id="hero-filters">
+            <button class="ctrl-pill active" data-filter="all" type="button">Tümü (18)</button>
+            <button class="ctrl-pill" data-filter="free" type="button">Başlangıç (3)</button>
+            <button class="ctrl-pill" data-filter="level" type="button">Seviye İle (8)</button>
+            <button class="ctrl-pill" data-filter="paid" type="button">Premium (7)</button>
+          </div>
+
+          <div class="mood-group" id="hero-moods">
+            <span class="mood-label">Duygu:</span>
+            <button class="ctrl-pill active" data-mood="calm" type="button">Sakin</button>
+            <button class="ctrl-pill" data-mood="worried" type="button">Endişeli</button>
+            <button class="ctrl-pill" data-mood="panic" type="button">Panik</button>
+            <button class="ctrl-pill" data-mood="happy" type="button">Mutlu</button>
+          </div>
+        </div>
+
+        <div class="heroes-grid" id="heroes-gallery-grid"></div>
+      </section>
+
+      <!-- ==================== LIVE PLAYABLE ARENA ==================== -->
+      <section id="play-live" class="play-section section-wrap">
+        <div class="section-head">
+          <div class="eyebrow-pill">TARAYICIDA TEST ET</div>
+          <h3>Oyunu Hemen Şimdi Oyna</h3>
+          <p>Doğrudan aşağıdaki mobil ekrandan oynayabilir veya tam ekran moduna geçebilirsin.</p>
+        </div>
+
+        <div class="arena-wrap">
+          <div class="arena-phone-bezel">
+            <iframe
+              id="game-iframe"
+              src="play.html"
+              title="Save Me: Rising Tide — Oynanabilir Sürüm"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div class="arena-side-panel">
+            <div class="arena-tip-card">
+              <h4>Kontroller</h4>
+              <ul>
+                <li>Taşlara dokun veya kaydırarak 3+ eşleştirme yap.</li>
+                <li>4 taş = <strong>Pompa Taşı</strong>, 5 taş = <strong>Süper Prizma</strong>.</li>
+                <li>Demir çekme bölümlerinde önce suyu gidere yönlendir.</li>
+                <li>Seviye 3, 5, 10, 15, 20, 30, 40 ve 50’de yeni kahramanlar açılır!</li>
+              </ul>
+              <a href="play.html" class="btn-gold-3d btn-full-w">
+                <span>Tam Ekran Oyna</span>
+                <span class="btn-ico">➜</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>Save Me: Rising Tide</strong>
+          <span>Geliştirici: Muhammed Hattab Güneş</span>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html#projects">Portfolyo</a>
+          <a href="#features">Özellikler</a>
+          <a href="#heroes">Kahramanlar</a>
+          <a href="play.html">Tam Ekran Oyun</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="gems.js"></script>
+  <script src="characters.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>

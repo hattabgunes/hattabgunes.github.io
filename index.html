@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio | Computer Engineer</title>
-  <link rel="stylesheet" href="style.css?v=20261218_1"/>
+  <link rel="stylesheet" href="style.css?v=20261218_2"/>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -159,6 +159,25 @@
         <span class="title-comment">// </span>Projeler
       </h2>
       <div class="projects-grid">
+
+        <div class="project-card featured tide-card">
+          <div class="project-badge tide-badge"><i class="fas fa-lock"></i> Özel Repo · 3D Mobil Oyun</div>
+          <div class="project-top">
+            <div class="project-icon tide-icon"><i class="fas fa-water"></i></div>
+            <div class="project-links">
+              <a href="save-me-rising-tide/play.html" title="Doğrudan Tam Ekran Oyna"><i class="fas fa-gamepad"></i></a>
+              <a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" title="Save Me: Rising Tide 3D Vitrinini Aç"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3><a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" class="project-title-link">Save Me: Rising Tide — 3D Kurtarma Bulmacası</a></h3>
+          <p>Yükselen sulara karşı zamana yarışılan 50 bölümlük mobil bulmaca oyunu. 6×6 Match-3 su tahliyesi (Pompa Taşı &amp; Süper Prizma), lav/su fizikli Demir Çekme odaları, 5 temalı bölge &amp; Boss savaşları, 18 animasyonlu kahraman, 5 dakikalık can yenilenmesi ve Sınırsız Can sistemi bir arada. (Kaynak kodu özel repo olarak korunmaktadır.)</p>
+          <div class="project-tags">
+            <span>HTML5 / JS</span><span>CSS 3D &amp; SVG</span><span>Match-3 Engine</span><span>Pull-the-Pin</span><span>50 Bölüm</span><span>18 Kahraman</span>
+          </div>
+          <a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" class="project-cta tide-cta">
+            <i class="fas fa-dungeon"></i> Kapıyı Aç · 3D Oyun Sitesine Gir <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
 
         <div class="project-card featured urfa-card">
           <div class="project-badge urfa-badge"><i class="fas fa-rocket"></i> Çok Yakında Yayında</div>
@@ -399,6 +418,30 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261218_1"></script>
+  <!-- 3D CHARACTER ESCAPE TRANSITION OVERLAY (SAVE ME: RISING TIDE) -->
+  <div class="tide-escape-overlay" id="tideEscapeOverlay" aria-hidden="true">
+    <div class="tide-escape-flash"></div>
+    <div class="tide-escape-arch">
+      <div class="tide-arch-opening">
+        <div class="tide-arch-glow"></div>
+        <div class="tide-door-wing left"></div>
+        <div class="tide-door-wing right"></div>
+      </div>
+    </div>
+    <div class="tide-escape-runners" id="tideEscapeRunners"></div>
+    <div class="tide-escape-waves">
+      <svg viewBox="0 0 600 40" preserveAspectRatio="none">
+        <path d="M0,20 Q75,4 150,20 T300,20 T450,20 T600,20 L600,40 L0,40 Z" fill="rgba(56,189,248,0.78)"/>
+      </svg>
+    </div>
+    <div class="tide-escape-text">
+      <span class="tide-escape-kicker">SULAR YÜKSELİYOR · KAHRAMANLAR KAÇIYOR!</span>
+      <strong class="tide-escape-title">SAVE ME: RISING TIDE</strong>
+      <span class="tide-escape-sub">3D Oyun Vitrini Açılıyor...</span>
+    </div>
+  </div>
+
+  <script src="save-me-rising-tide/characters.js"></script>
+  <script src="script.js?v=20261218_2"></script>
 </body>
 </html>

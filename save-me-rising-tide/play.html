@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#10203d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Save Me: Rising Tide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-shell">
+    <div id="app" class="app-container">
+
+      <!-- ==================== SCREEN 1: TITLE & CHARACTER SELECT ==================== -->
+      <section id="screen-select" class="screen active">
+        <div class="select-rays" aria-hidden="true"></div>
+        <div class="bg-bubbles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="title-header">
+          <div class="badge-pill">RESCUE PUZZLE ADVENTURE</div>
+          <h1 class="game-title">
+            <span class="title-top">Save Me:</span>
+            <span class="title-main">Rising Tide</span>
+          </h1>
+          <p class="subtitle">Sular yükseliyor! Kurtarmak istediğin kahramanı seç.</p>
+          <div class="char-counter-pill" id="char-counter-pill">3 / 18 Kahraman Açık</div>
+        </div>
+
+        <div class="character-scroll">
+          <div class="character-grid" id="character-grid"></div>
+        </div>
+
+        <div class="select-footer">
+          <button id="btn-start-adventure" class="btn-primary btn-pulse" type="button">
+            <span>Maceraya Başla</span>
+            <span class="btn-arrow">➜</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: LEVEL MAP ==================== -->
+      <section id="screen-map" class="screen">
+        <header class="map-header">
+          <button id="btn-change-char" class="icon-chip" type="button" title="Karakter Değiştir">
+            <span id="map-char-mini"></span>
+            <span class="chip-label">Değiştir</span>
+          </button>
+          <div class="map-title-wrap">
+            <h2>50 Bölüm</h2>
+            <div class="total-stars-badge">★ <span id="total-stars">0</span> / 150</div>
+          </div>
+          <div class="map-right-group">
+            <button id="btn-map-sound" class="icon-btn" type="button" title="Ses Aç/Kapat">🔊</button>
+          </div>
+        </header>
+
+        <div class="map-lives-bar">
+          <div class="lives-pill" id="map-lives-pill" title="Her 5 dakikada 1 can yenilenir">
+            <span class="heart-icon">♥</span>
+            <span id="map-lives-count">5</span>
+            <span class="lives-timer" id="map-lives-timer">TAM</span>
+          </div>
+          <button id="btn-buy-unlimited" class="btn-unlimited-pill" type="button">
+            <span>∞ Sınırsız Can</span>
+            <span class="unlimited-price-tag">₺199.99</span>
+          </button>
+        </div>
+
+        <div class="map-scroll">
+          <div class="level-grid" id="level-grid"></div>
+        </div>
+
+        <footer class="map-footer">
+          <div class="map-legend">
+            <span>◆ Taş Eşleştirme</span>
+            <span>⚙ Demir Çekme</span>
+            <span>♛ Boss</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SCREEN 3: GAMEPLAY ==================== -->
+      <section id="screen-game" class="screen">
+        <!-- Top HUD -->
+        <header class="game-hud">
+          <button id="btn-back-map" class="icon-btn" type="button" title="Haritaya Dön">←</button>
+          <div class="hud-center">
+            <div class="hud-level-title" id="hud-level-title">Seviye 1</div>
+            <div class="hud-level-sub" id="hud-level-sub">Taşları eşleştir, suyu boşalt!</div>
+          </div>
+          <div class="hud-right">
+            <div class="lives-pill compact" id="game-lives-pill" title="Kalan Can">
+              <span class="heart-icon">♥</span>
+              <span id="game-lives-count">5</span>
+            </div>
+            <button id="btn-restart-level" class="icon-btn" type="button" title="Yeniden Başla">↻</button>
+            <button id="btn-game-sound" class="icon-btn" type="button" title="Ses Aç/Kapat">🔊</button>
+          </div>
+        </header>
+
+        <!-- TOP 36%: STUDIO RESCUE STAGE -->
+        <div class="rescue-stage theme-dungeon" id="rescue-stage">
+          <div class="stone-brick-bg"></div>
+          <div class="stage-ambient-glow"></div>
+          <div class="danger-vignette" id="danger-vignette"></div>
+
+          <!-- Arched Stone Window with Moonlight -->
+          <div class="stage-window">
+            <div class="window-moon"></div>
+            <div class="window-bars"></div>
+            <div class="window-ray"></div>
+          </div>
+
+          <!-- Flickering Wall Torch -->
+          <div class="wall-torch" aria-hidden="true">
+            <div class="torch-glow"></div>
+            <div class="torch-flame"></div>
+            <div class="torch-bracket"></div>
+          </div>
+
+          <!-- Ceiling Pipe & Water Drip -->
+          <div class="ceiling-pipe" id="ceiling-pipe">
+            <div class="pipe-ring"></div>
+            <div class="drip-drop" id="drip-drop"></div>
+          </div>
+
+          <!-- Ornate Escape Door -->
+          <div class="escape-door" id="escape-door">
+            <div class="door-frame"></div>
+            <div class="door-light-spill"></div>
+            <div class="door-light"></div>
+            <div class="door-panel">
+              <div class="door-plank"></div>
+              <div class="door-iron-band top"></div>
+              <div class="door-iron-band bottom"></div>
+              <div class="door-handle"></div>
+            </div>
+          </div>
+
+          <!-- Stone Floor & Pedestal -->
+          <div class="room-floor"></div>
+          <div class="pedestal-base"></div>
+
+          <!-- Character Actor (Moves independently to run into the door!) -->
+          <div class="character-actor" id="character-actor">
+            <div class="speech-bubble" id="speech-bubble">İmdat!</div>
+            <div class="stage-character" id="stage-character"></div>
+          </div>
+
+          <!-- Multi-Layered Animated Water -->
+          <div class="water-layer" id="water-layer" style="height: 15%;">
+            <svg class="water-svg-wave wave-back" viewBox="0 0 600 40" preserveAspectRatio="none">
+              <path d="M0,20 Q75,4 150,20 T300,20 T450,20 T600,20 L600,40 L0,40 Z" fill="rgba(14, 165, 233, 0.55)" />
+            </svg>
+            <svg class="water-svg-wave wave-front" viewBox="0 0 600 40" preserveAspectRatio="none">
+              <path d="M0,22 Q75,6 150,22 T300,22 T450,22 T600,22 L600,40 L0,40 Z" fill="rgba(56, 189, 248, 0.78)" />
+              <path d="M0,22 Q75,6 150,22 T300,22 T450,22 T600,22" fill="none" stroke="rgba(224, 242, 254, 0.85)" stroke-width="3" />
+            </svg>
+            <div class="water-body">
+              <div class="water-caustics"></div>
+              <div class="water-bubbles" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Water Meter + Star Thresholds -->
+          <div class="water-meter-pill" id="water-meter-pill">
+            <span class="water-drop-dot"></span>
+            <span id="water-percent-text">15%</span>
+          </div>
+
+          <!-- Floating Feedback & Particle Layer -->
+          <div class="stage-fx" id="stage-fx"></div>
+        </div>
+
+        <!-- BOTTOM 64%: PUZZLE AREA -->
+        <div class="puzzle-zone">
+          <!-- Drain Progress Bar (Match-3) -->
+          <div class="progress-bar-wrap" id="match3-progress-wrap">
+            <div class="progress-label">
+              <span>TAHLİYE GÜCÜ</span>
+              <span id="drain-progress-text">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="drain-progress-fill" style="width: 0%;">
+                <div class="progress-shine"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pin Puzzle Hint Bar -->
+          <div class="pin-info-bar hidden" id="pin-info-bar">
+            <span class="pin-info-dot"></span>
+            <span id="pin-info-text">Doğru sırayla demirleri çek!</span>
+          </div>
+
+          <!-- Match-3 Board -->
+          <div class="board-container" id="match3-container">
+            <div class="board-frame">
+              <div class="match3-board" id="match3-board"></div>
+              <div class="board-fx" id="board-fx"></div>
+            </div>
+          </div>
+
+          <!-- Pull-the-Pin Board -->
+          <div class="pin-container hidden" id="pin-container"></div>
+        </div>
+
+        <!-- Boss Stage Transition Banner -->
+        <div class="stage-banner hidden" id="stage-banner">
+          <div class="stage-banner-card">
+            <div class="banner-kicker">AŞAMA 1 TAMAMLANDI!</div>
+            <div class="banner-title">Şimdi Doğru Demirleri Çek!</div>
+          </div>
+        </div>
+
+        <!-- Result Modal (Victory / Defeat) -->
+        <div class="modal-backdrop hidden" id="result-modal">
+          <div class="modal-card" id="result-card">
+            <div class="modal-confetti" id="modal-confetti"></div>
+            <div class="modal-stars" id="modal-stars">
+              <span class="star">★</span>
+              <span class="star">★</span>
+              <span class="star">★</span>
+            </div>
+            <div class="modal-char" id="modal-char"></div>
+            <h3 class="modal-title" id="modal-title">Kurtardın!</h3>
+            <p class="modal-desc" id="modal-desc">Harika bir zamanlama ile suyu boşalttın.</p>
+            <div class="modal-life-note hidden" id="modal-life-note">♥ -1 Can (Kalan: 4/5)</div>
+            <div class="modal-actions">
+              <button id="btn-modal-map" class="btn-secondary" type="button">Harita</button>
+              <button id="btn-modal-retry" class="btn-secondary" type="button">Tekrar</button>
+              <button id="btn-modal-next" class="btn-primary" type="button">Sonraki ➜</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Out-of-Lives Global Modal -->
+      <div class="modal-backdrop hidden" id="nolives-modal">
+        <div class="modal-card">
+          <div class="nolives-heart">♥</div>
+          <h3 class="modal-title">Canın Kalmadı!</h3>
+          <p class="modal-desc">Her 5 dakikada bir yeni can kazanırsın. Yeni canın dolması için kalan süre:</p>
+          <div class="nolives-timer-box" id="nolives-timer-text">05:00</div>
+          <div class="modal-actions">
+            <button id="btn-nolives-buy" class="btn-primary" type="button">∞ Sınırsız Can Al — ₺199.99</button>
+            <button id="btn-nolives-ok" class="btn-secondary btn-full" type="button">Haritaya Dön</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Character Locked Info Modal -->
+      <div class="modal-backdrop hidden" id="char-unlock-modal">
+        <div class="modal-card">
+          <div class="unlock-badge" id="unlock-modal-badge">KİLİTLİ</div>
+          <div class="modal-char" id="unlock-modal-char"></div>
+          <h3 class="modal-title" id="unlock-modal-title">Karakter Adı</h3>
+          <p class="modal-desc" id="unlock-modal-desc">Kilit bilgisi</p>
+          <div class="unlock-price-box hidden" id="unlock-modal-price">₺49.99</div>
+          <div class="modal-actions">
+            <button id="btn-unlock-close" class="btn-primary" type="button">Tamam</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlimited Lives Purchase Modal -->
+      <div class="modal-backdrop hidden" id="unlimited-lives-modal">
+        <div class="modal-card">
+          <div class="unlock-badge is-paid">SINIRSIZ PAKET</div>
+          <div class="unlimited-heart">♥ ∞</div>
+          <h3 class="modal-title">Sınırsız Can</h3>
+          <p class="modal-desc">5 dakika beklemeden tüm 50 bölümü özgürce oyna. Bir kez al, sonsuza kadar sınırsız canın olsun!</p>
+          <div class="unlock-price-box">₺199.99</div>
+          <div class="modal-actions">
+            <button id="btn-unlimited-confirm" class="btn-primary" type="button">Satın Al — ₺199.99</button>
+            <button id="btn-unlimited-cancel" class="btn-secondary btn-full" type="button">Vazgeç</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="gems.js"></script>
+  <script src="characters.js"></script>
+  <script src="levels.js"></script>
+  <script src="match3.js"></script>
+  <script src="pinpuzzle.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

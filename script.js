@@ -764,3 +764,98 @@ updateScrollIndicator();
     });
   });
 })();
+
+
+// ===========================
+//  SAVE ME: RISING TIDE — 3D CHARACTER ESCAPE TRANSITION
+// ===========================
+(() => {
+  const overlay = document.getElementById('tideEscapeOverlay');
+  const runners = document.getElementById('tideEscapeRunners');
+  if (!overlay || !runners) return;
+
+  const RUNNER_IDS = ['princess', 'cat', 'dog', 'bunny', 'dragon', 'unicorn', 'robot', 'phoenix'];
+  let running = false;
+
+  window.addEventListener('pageshow', () => {
+    running = false;
+    overlay.classList.remove('active');
+    runners.innerHTML = '';
+  });
+
+  function playEscapeChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ac = new AudioCtx();
+      const now = ac.currentTime;
+      [380, 523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = idx === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.085 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.085 + 0.35);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now + idx * 0.085);
+        osc.stop(now + idx * 0.085 + 0.38);
+      });
+    } catch (_) {
+      // ignore autoplay blocks
+    }
+  }
+
+  function spawnEscapeWave() {
+    runners.innerHTML = '';
+
+    for (let s = 0; s < 20; s++) {
+      const sp = document.createElement('div');
+      sp.className = 'tide-spark';
+      const ang = (Math.PI * 2 * s) / 20;
+      const dist = 130 + Math.random() * 230;
+      sp.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+      sp.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+      sp.style.animationDelay = `${Math.random() * 0.25}s`;
+      runners.appendChild(sp);
+    }
+
+    if (typeof Characters === 'undefined') return;
+
+    RUNNER_IDS.forEach((charId, idx) => {
+      const actor = document.createElement('div');
+      actor.className = 'tide-runner';
+      const spreadX = (idx - 3.5) * 70 + (Math.random() * 32 - 16);
+      const startX = (idx - 3.5) * 14;
+      const endY = -28 + ((idx % 3) - 1) * 56;
+      const rot = (idx % 2 === 0 ? 1 : -1) * (5 + Math.random() * 6);
+
+      actor.style.setProperty('--sx', `${startX}px`);
+      actor.style.setProperty('--ex', `${spreadX}px`);
+      actor.style.setProperty('--ey', `${endY}px`);
+      actor.style.setProperty('--rot', `${rot}deg`);
+      actor.style.animationDelay = `${0.16 + idx * 0.09}s`;
+      actor.innerHTML = Characters.render(charId, 'rescued');
+      runners.appendChild(actor);
+    });
+  }
+
+  document.querySelectorAll('[data-tide-transition]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if (running) return;
+      running = true;
+
+      const targetUrl = link.getAttribute('data-tide-transition') || link.getAttribute('href');
+      overlay.classList.add('active');
+      playEscapeChime();
+      setTimeout(spawnEscapeWave, 150);
+
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 1950);
+    });
+  });
+})();
