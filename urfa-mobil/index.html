@@ -372,7 +372,29 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-light);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-toggle:hover,
+    .nav-toggle.open {
+      border-color: var(--gold);
+      background: rgba(232, 163, 73, 0.16);
     }
 
     .nav-btn {
@@ -975,10 +997,66 @@
       .landmarks-grid, .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 10px 16px;
+        min-height: 58px;
+      }
+      .nav-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+      }
+      .nav-brand {
+        gap: 9px;
+      }
+      .nav-brand-text strong {
+        font-size: 0.98rem;
+      }
+      .nav-brand-text span {
+        display: none;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .nav-actions {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 12px;
+        right: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 18px;
+        background: rgba(16, 13, 10, 0.96);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(232, 163, 73, 0.3);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+      .nav-actions.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .nav-btn {
+        justify-content: center;
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 0.88rem;
+      }
+      main {
+        padding-top: 66px;
+      }
+    }
+
     @media (max-width: 640px) {
-      .navbar { padding: 12px 16px; }
       .landmarks-grid, .features-grid { grid-template-columns: 1fr; }
-      .nav-brand-text span { display: none; }
     }
   </style>
 </head>
@@ -1023,7 +1101,10 @@
         <span>Şanlıurfa Akıllı Şehir Rehberi</span>
       </div>
     </a>
-    <div class="nav-actions">
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="nav-actions" id="navActions">
       <button type="button" class="nav-btn" id="replayIntroBtn">
         <i class="fas fa-cube"></i> 3D Girişi İzle
       </button>
@@ -1501,6 +1582,36 @@
       btn.addEventListener('click', () => renderPhone(btn.dataset.screen));
     });
     renderPhone('home');
+
+    // Mobile navbar toggle
+    const navToggle = document.getElementById('navToggle');
+    const navActions = document.getElementById('navActions');
+    if (navToggle && navActions) {
+      const closeNav = () => {
+        navActions.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      };
+
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navActions.classList.toggle('open');
+        navToggle.classList.toggle('open', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.innerHTML = isOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+      });
+
+      navActions.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('click', closeNav);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navActions.contains(e.target) && !navToggle.contains(e.target)) {
+          closeNav();
+        }
+      });
+    }
   </script>
 </body>
 </html>
