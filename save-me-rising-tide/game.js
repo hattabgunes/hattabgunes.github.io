@@ -22,6 +22,9 @@ const Game = (() => {
   let currentLevel = null;
   let bossStage = 1;
   let waterLevel = 15;
+  let visualWaterLevel = 15;
+  let lastWaterPct = -1;
+  let lastWaterDanger = null;
   let drainProgress = 0;
   let running = false;
   let isMatch3Active = false;
@@ -923,6 +926,9 @@ const Game = (() => {
     bossStage = 1;
     revivedThisAttempt = false;
     waterLevel = Math.max(6, currentLevel.waterStart + (power.startWaterDelta || 0));
+    visualWaterLevel = waterLevel;
+    lastWaterPct = -1;
+    lastWaterDanger = null;
     drainProgress = 0;
     currentMood = 'calm';
     moodLockUntil = 0;
@@ -932,13 +938,14 @@ const Game = (() => {
     els.stageBanner.classList.add('hidden');
     els.escapeDoor.classList.remove('open');
     els.charActor.classList.remove('escaping', 'entered-door');
+    els.waterLayer.classList.remove('water-smooth');
     els.rescueStage.className = `rescue-stage theme-${currentLevel.theme || 'dungeon'}`;
     els.hudTitle.textContent = `Seviye ${currentLevel.id} • ${currentLevel.name}`;
     els.hudSub.textContent = currentLevel.subtitle;
     if (els.hudPowerText) els.hudPowerText.textContent = power.title || '';
 
     updateCharacterVisual('calm', true);
-    updateWaterUI();
+    updateWaterUI(true);
     updateDrainUI();
     showScreen('game');
 
@@ -1071,11 +1078,12 @@ const Game = (() => {
       }
 
       els.resultModal.classList.add('hidden');
+      els.waterLayer.classList.remove('water-smooth');
       waterLevel = isMatch3Active
         ? Math.max(15, waterLevel - 40)
         : Math.min(35, Math.max(15, waterLevel - 40));
 
-      updateWaterUI();
+      updateWaterUI(true);
       updateCharacterVisual('happy', true);
       showSpeech('Sular çekildi, devam ediyoruz!');
       spawnFloatText('-40% SU! DEVAM!');
@@ -1195,8 +1203,9 @@ const Game = (() => {
     els.stageBanner.classList.remove('hidden');
     const t = setTimeout(() => {
       els.stageBanner.classList.add('hidden');
+      els.waterLayer.classList.remove('water-smooth');
       waterLevel = Math.max(18, Math.min(waterLevel, 32));
-      updateWaterUI();
+      updateWaterUI(true);
       els.hudSub.textContent = 'Aşama 2: Lavı söndür, suyu boşalt, kapıyı aç!';
       activatePinMode(currentLevel.pinPuzzleId);
       running = true;
@@ -1219,25 +1228,38 @@ const Game = (() => {
     waterLevel += speed * dt;
     if (waterLevel >= 100) {
       waterLevel = 100;
-      updateWaterUI();
+      updateWaterUI(true);
       handleDefeat('Sular çok yükseldi! Biraz daha hızlı hamle yap.');
       return;
     }
 
-    updateWaterUI();
+    const diff = waterLevel - visualWaterLevel;
+    if (Math.abs(diff) < 0.08) visualWaterLevel = waterLevel;
+    else visualWaterLevel += diff * Math.min(1, dt * 11);
+
+    updateWaterUI(false);
     updateAutoMood(ts);
     rafId = requestAnimationFrame(gameLoop);
   }
 
-  function updateWaterUI() {
+  function updateWaterUI(snap = false) {
+    if (snap) visualWaterLevel = waterLevel;
+    const clamped = Math.min(96, Math.max(6, visualWaterLevel));
+    els.waterLayer.style.transform = `translate3d(0, ${(100 - clamped).toFixed(2)}%, 0)`;
+
     const pct = Math.round(waterLevel);
-    els.waterLayer.style.height = `${Math.min(96, Math.max(6, waterLevel))}%`;
-    els.waterPercentText.textContent = `${pct}%`;
+    if (pct !== lastWaterPct) {
+      lastWaterPct = pct;
+      els.waterPercentText.textContent = `${pct}%`;
+    }
 
     const isDanger = waterLevel >= 70;
-    els.dangerVignette.classList.toggle('active', isDanger);
-    els.waterMeterPill.classList.toggle('danger', isDanger);
-    if (running) SoundFX.setMusicIntensity(isDanger ? 'danger' : 'normal');
+    if (isDanger !== lastWaterDanger) {
+      lastWaterDanger = isDanger;
+      els.dangerVignette.classList.toggle('active', isDanger);
+      els.waterMeterPill.classList.toggle('danger', isDanger);
+      if (running) SoundFX.setMusicIntensity(isDanger ? 'danger' : 'normal');
+    }
   }
 
   function updateDrainUI() {
@@ -1329,8 +1351,9 @@ const Game = (() => {
 
     // Step 1: Drain water + Swing Escape Door Open + Character Celebrates
     els.escapeDoor.classList.add('open');
+    els.waterLayer.classList.add('water-smooth');
     waterLevel = 6;
-    updateWaterUI();
+    updateWaterUI(true);
     updateCharacterVisual('rescued', true);
     showSpeech('Kapı açıldı! Kurtuldum!');
     spawnFloatText('KURTULDU!');

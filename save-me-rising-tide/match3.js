@@ -198,13 +198,13 @@ const Match3Engine = (() => {
     const yPct = ((r + 0.5) / SIZE) * 100;
     const col = GemArt.SHARD_COLORS[colorIndex] || '#fde047';
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 4; i++) {
       const s = document.createElement('div');
       s.className = 'shard-particle';
       s.style.left = `${xPct}%`;
       s.style.top = `${yPct}%`;
       s.style.background = col;
-      const ang = (Math.PI * 2 * i) / 6 + (Math.random() * 0.5);
+      const ang = (Math.PI * 2 * i) / 4 + (Math.random() * 0.5);
       const dist = 24 + Math.random() * 28;
       s.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
       s.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
