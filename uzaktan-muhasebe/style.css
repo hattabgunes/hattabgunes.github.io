@@ -1,0 +1,1064 @@
+:root {
+  --bg: #050a14;
+  --bg-card: rgba(13, 22, 40, 0.78);
+  --bg-card-solid: #0d1628;
+  --border: rgba(56, 189, 248, 0.18);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --emerald: #10b981;
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --violet: #8b5cf6;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body.portal-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+code {
+  font-family: 'Fira Code', monospace;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--cyan);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   1. 3D UÇAN SAYILAR PORTALI
+   ========================================= */
+.portal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: radial-gradient(circle at 50% 45%, #0c1b33 0%, #050a14 72%, #02050a 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  perspective: 1100px;
+  transition: opacity 0.7s ease, visibility 0.7s ease, transform 0.7s ease;
+}
+
+.portal-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.06);
+}
+
+#portalCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.portal-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(2, 5, 10, 0.78) 100%);
+  pointer-events: none;
+}
+
+.portal-top-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.portal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.portal-back:hover {
+  border-color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+.portal-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+  animation: pulseDot 1.6s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.55; }
+}
+
+.portal-center {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.portal-card-3d {
+  position: relative;
+  width: 100%;
+  max-width: 610px;
+  background: rgba(10, 18, 34, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 26px;
+  padding: 36px 32px;
+  text-align: center;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(16, 185, 129, 0.12);
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+}
+
+.portal-card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(56, 189, 248, 0.15), rgba(245, 158, 11, 0.2));
+  z-index: -1;
+  filter: blur(16px);
+  opacity: 0.65;
+}
+
+.portal-chip-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.p-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.portal-title {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.title-accent {
+  background: linear-gradient(135deg, var(--emerald), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.portal-subtitle {
+  color: #cbd5e1;
+  font-size: clamp(0.95rem, 2.2vw, 1.06rem);
+  max-width: 500px;
+  margin: 0 auto 24px;
+}
+
+.portal-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.pm-item {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 14px;
+  padding: 12px 10px;
+}
+
+.pm-val {
+  display: block;
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--emerald);
+}
+
+.pm-lbl {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.portal-enter-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 390px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 26px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10b981, #0ea5e9);
+  color: #03120e;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(16, 185, 129, 0.38);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.portal-enter-btn:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 18px 42px rgba(56, 189, 248, 0.45);
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-22deg);
+  animation: shineMove 3.2s infinite;
+}
+
+@keyframes shineMove {
+  0% { left: -80%; }
+  45%, 100% { left: 140%; }
+}
+
+.portal-note-mini {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: #fcd34d;
+  opacity: 0.9;
+}
+
+/* =========================================
+   2. ANA VİTRİN & NAVBAR
+   ========================================= */
+.showcase-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+#bgAmbientCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5, 10, 20, 0.84);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--cyan);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.04rem;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--emerald), var(--cyan));
+  color: #04130f;
+}
+
+.section-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.section-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.section-nav a:hover {
+  color: var(--text);
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.replay-btn:hover {
+  background: rgba(56, 189, 248, 0.24);
+}
+
+.mobile-section-bar {
+  display: none;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 8px 16px 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.mobile-section-bar a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.main-content {
+  position: relative;
+  z-index: 2;
+}
+
+.section {
+  padding: 56px 0;
+}
+
+/* =========================================
+   BÖLÜM 1: ASKIDA DURUM & MAİL KARTI
+   ========================================= */
+.status-banner-card {
+  background: linear-gradient(145deg, rgba(13, 22, 40, 0.92), rgba(8, 15, 30, 0.95));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.status-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status-pill.paused {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+.status-pill.ready {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.hero-heading {
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #fcd34d, var(--emerald), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.founder-note-box {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 26px;
+}
+
+.note-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.note-body h3 {
+  font-size: 1.02rem;
+  color: #fde68a;
+  margin-bottom: 6px;
+}
+
+.note-body p {
+  color: #e2e8f0;
+  font-size: 0.96rem;
+}
+
+.action-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-mail-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f59e0b, #10b981);
+  color: #06110e;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.28);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-mail-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(16, 185, 129, 0.35);
+}
+
+.btn-copy-mail,
+.btn-github-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.btn-copy-mail:hover,
+.btn-github-outline:hover {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+/* =========================================
+   BÖLÜM HEADERS
+   ========================================= */
+.section-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 34px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+/* =========================================
+   BÖLÜM 2: CANLI SİMÜLATÖR
+   ========================================= */
+.sim-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(13, 22, 40, 0.85);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sim-btn.active,
+.sim-btn:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.22));
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pipe-node {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.pipe-node.active {
+  border-color: var(--emerald);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.22);
+}
+
+.node-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.pipe-node.active .node-icon {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--emerald);
+}
+
+.pipe-node h4 {
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.pipe-node p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.node-status {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
+.pipe-node.active .node-status {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.pipe-connector {
+  position: relative;
+  height: 4px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pipe-connector .packet {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--emerald), var(--cyan));
+  opacity: 0;
+}
+
+.pipe-connector.flowing .packet {
+  opacity: 1;
+  animation: packetFlow 0.75s linear infinite;
+}
+
+@keyframes packetFlow {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+.sim-terminal {
+  background: #040811;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.term-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #10b981; }
+
+.term-title {
+  margin-left: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.term-body {
+  padding: 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.84rem;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.term-line {
+  color: #e2e8f0;
+  word-break: break-word;
+}
+.term-line.ok { color: #6ee7b7; }
+.term-line.info { color: #7dd3fc; }
+.term-line.muted { color: var(--muted); }
+
+/* =========================================
+   BÖLÜM 3: TASLAK BORDRO HESAPLAYICI
+   ========================================= */
+.calc-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+}
+
+.calc-input-col label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.gross-display {
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--emerald);
+  margin-bottom: 14px;
+}
+
+#grossRange {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+.range-limits {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 6px;
+  margin-bottom: 18px;
+}
+
+.calc-disclaimer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: #fcd34d;
+  font-size: 0.83rem;
+}
+
+.calc-output-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.92rem;
+}
+
+.calc-row strong {
+  font-family: 'Fira Code', monospace;
+  color: var(--text);
+}
+
+.calc-row.total {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.14));
+  border-color: rgba(16, 185, 129, 0.42);
+  font-weight: 700;
+}
+
+.calc-row.total strong {
+  color: #6ee7b7;
+  font-size: 1.08rem;
+}
+
+/* =========================================
+   BÖLÜM 4: HAZIR ALTYAPI MODÜLLERİ
+   ========================================= */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: transform 0.22s, border-color 0.22s;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+}
+
+.mod-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+}
+
+.module-card h3 {
+  font-size: 1.02rem;
+  margin-bottom: 8px;
+}
+
+.module-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.bottom-help-box {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.12));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 22px;
+  padding: 34px 24px;
+}
+
+.bottom-help-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.bottom-help-box p {
+  color: #cbd5e1;
+  max-width: 620px;
+  margin: 0 auto 20px;
+  font-size: 0.95rem;
+}
+
+.showcase-footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.showcase-footer a {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.toast-msg {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  border: 1px solid var(--emerald);
+  color: #ecfdf5;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1200;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================
+   MOBİL UYUMLULUK (RESPONSIVE)
+   ========================================= */
+@media (max-width: 960px) {
+  .pipeline-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .pipe-connector {
+    width: 4px;
+    height: 28px;
+    margin: 0 auto;
+  }
+  .pipe-connector.flowing .packet {
+    width: 100%;
+    height: 45%;
+    left: 0;
+    animation: packetFlowVertical 0.75s linear infinite;
+  }
+  .modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@keyframes packetFlowVertical {
+  0% { top: -45%; }
+  100% { top: 100%; }
+}
+
+@media (max-width: 768px) {
+  .section-nav {
+    display: none;
+  }
+  .mobile-section-bar {
+    display: flex;
+  }
+  .calc-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .status-banner-card {
+    padding: 22px 18px;
+  }
+  .founder-note-box {
+    flex-direction: column;
+  }
+  .portal-card-3d {
+    padding: 24px 18px;
+  }
+  .portal-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+  .action-cta-row a,
+  .action-cta-row button {
+    width: 100%;
+  }
+  .replay-btn span,
+  .back-link span {
+    display: none;
+  }
+}

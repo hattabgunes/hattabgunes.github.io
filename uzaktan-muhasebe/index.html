@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzaktan Muhasebe | 3D Taslak &amp; Mimari Vitrini</title>
+  <meta name="description" content="Uzaktan Muhasebe: Cep telefonundan ofis bilgisayarına otomatik bordro, evrak ve arşiv motoru. Şu an muhasebe alan bilgisi toplama aşamasında askıda (taslak) ve veritabanı hazır." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="portal-locked">
+
+  <!-- =================================================
+       1. 3D UÇAN SAYILAR & MUHASEBE TERİMLERİ GİRİŞ PORTALI
+       ================================================= -->
+  <div class="portal-overlay" id="portalOverlay" role="dialog" aria-label="Uzaktan Muhasebe 3D Giriş">
+    <canvas id="portalCanvas" aria-hidden="true"></canvas>
+    <div class="portal-vignette" aria-hidden="true"></div>
+
+    <div class="portal-top-bar">
+      <a href="../index.html#projects" class="portal-back">
+        <i class="fas fa-arrow-left"></i> <span>Portföye Dön</span>
+      </a>
+      <span class="portal-status-pill">
+        <span class="pulse-dot"></span> ASKIDA · TASLAK &amp; VERİTABANI HAZIR
+      </span>
+    </div>
+
+    <div class="portal-center">
+      <div class="portal-card-3d" id="portalCard3d">
+        <div class="portal-card-glow"></div>
+        <div class="portal-chip-row">
+          <span class="p-chip"><i class="fas fa-database"></i> PostgreSQL Hazır</span>
+          <span class="p-chip"><i class="fas fa-mobile-screen"></i> Mobil + Masaüstü Ajan</span>
+        </div>
+        <h1 class="portal-title">
+          <span class="title-accent">Uzaktan</span> Muhasebe
+        </h1>
+        <p class="portal-subtitle">
+          3D sayılar, matematiksel işlemler ve muhasebe terimleri arasından geçerek
+          taslak mimariyi, canlı veri akışı simülatörünü ve veritabanı yapısını keşfedin.
+        </p>
+
+        <div class="portal-metrics-strip">
+          <div class="pm-item">
+            <span class="pm-val">8 Tablo</span>
+            <span class="pm-lbl">PostgreSQL Şeması</span>
+          </div>
+          <div class="pm-item">
+            <span class="pm-val">Brüt → Net</span>
+            <span class="pm-lbl">Taslak Bordro Motoru</span>
+          </div>
+          <div class="pm-item">
+            <span class="pm-val">Otomatik</span>
+            <span class="pm-lbl">PC Arşiv Ajanı</span>
+          </div>
+        </div>
+
+        <button type="button" class="portal-enter-btn" id="enterShowcaseBtn">
+          <span class="btn-shine"></span>
+          <i class="fas fa-rocket"></i>
+          <span>3D Evrene Gir &amp; Projeyi İncele</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <p class="portal-note-mini">
+          <i class="fas fa-circle-info"></i> Muhasebe mevzuatı hakkında bilgi toplamak amacıyla şu an askıda (taslak) tutulmaktadır.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================
+       2. ANA İNTERAKTİF VİTRİN
+       ================================================= -->
+  <div class="showcase-shell" id="showcaseShell">
+    <canvas id="bgAmbientCanvas" aria-hidden="true"></canvas>
+
+    <!-- ÜST MENÜ -->
+    <header class="app-nav">
+      <div class="nav-inner">
+        <a href="../index.html#projects" class="back-link">
+          <i class="fas fa-arrow-left"></i> <span>Portföy</span>
+        </a>
+        <div class="brand">
+          <span class="brand-icon"><i class="fas fa-calculator"></i></span>
+          <span class="brand-name">Uzaktan Muhasebe</span>
+        </div>
+        <nav class="section-nav" aria-label="Bölümler">
+          <a href="#durum">Proje Durumu</a>
+          <a href="#simulator">Canlı Mimari</a>
+          <a href="#bordro">Taslak Hesaplayıcı</a>
+          <a href="#altyapi">Hazır Altyapı</a>
+        </nav>
+        <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Uçan Sayılar Girişini Tekrar İzle">
+          <i class="fas fa-cube"></i> <span>3D Giriş</span>
+        </button>
+      </div>
+      <nav class="mobile-section-bar" aria-label="Mobil Gezinme">
+        <a href="#durum"><i class="fas fa-pause-circle"></i> Durum</a>
+        <a href="#simulator"><i class="fas fa-diagram-project"></i> Mimari</a>
+        <a href="#bordro"><i class="fas fa-percent"></i> Bordro</a>
+        <a href="#altyapi"><i class="fas fa-layer-group"></i> Altyapı</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+
+      <!-- BÖLÜM 1: ASKIDA / TASLAK NOTU VE MAİL BUTONU -->
+      <section class="section hero-section" id="durum">
+        <div class="container">
+          <div class="status-banner-card">
+            <div class="status-badge-row">
+              <span class="status-pill paused">
+                <i class="fas fa-pause-circle"></i> PROJE ŞU AN ASKIDA (TASLAK)
+              </span>
+              <span class="status-pill ready">
+                <i class="fas fa-database"></i> VERİTABANI &amp; ALTYAPI HAZIR
+              </span>
+            </div>
+
+            <h2 class="hero-heading">
+              Muhasebe İşlemleri İçin <span class="gradient-text">Doğru Bilgi &amp; Uzman Desteği</span> Aranıyor
+            </h2>
+
+            <div class="founder-note-box">
+              <div class="note-icon"><i class="fas fa-bullhorn"></i></div>
+              <div class="note-body">
+                <h3>Geliştirici Notu</h3>
+                <p>
+                  Şu an muhasebe ile alakalı çok bir bilgim olmadığından hatalı bir ürün çıkarmamak adına bu uygulamayı
+                  <strong>askıya aldım</strong>. Uygulamanın <strong>taslak arayüzü</strong>, <strong>PostgreSQL veritabanı</strong>
+                  ve <strong>ofis bilgisayarı dosya arşivleme ajanı</strong> hazır durumdadır; ancak gerçek işlevselliği ve
+                  mevzuat kurallarını doğru kurgulamak için muhasebecilerden / alan uzmanlarından bilgi toplamam gerekiyor.
+                </p>
+              </div>
+            </div>
+
+            <div class="action-cta-row">
+              <a
+                href="mailto:gunesyazilim00@gmail.com?subject=Uzaktan%20Muhasebe%20Projesi%20-%20Bilgi%20Deste%C4%9Fi&body=Merhaba%20Muhammed%2C%0A%0AUzaktan%20Muhasebe%20projen%20hakk%C4%B1nda%20muhasebe%20s%C3%BCre%C3%A7leri%20ve%20mevzuat%20konusunda%20yard%C4%B1mc%C4%B1%20olmak%20isterim%3A%0A"
+                class="btn-mail-primary"
+              >
+                <i class="fas fa-envelope-open-text"></i>
+                <span>Yardımcı Olmak İçin Mail Atabilirsiniz</span>
+              </a>
+
+              <button type="button" class="btn-copy-mail" id="copyEmailBtn" data-email="gunesyazilim00@gmail.com">
+                <i class="fas fa-copy"></i>
+                <span>gunesyazilim00@gmail.com</span>
+              </button>
+
+              <a href="https://github.com/hattabgunes/uzaktan-muhasebe" target="_blank" rel="noopener noreferrer" class="btn-github-outline">
+                <i class="fab fa-github"></i>
+                <span>GitHub Kaynak Kodu</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 2: CANLI İNTERAKTİF MİMARİ & VERİ AKIŞI SİMÜLATÖRÜ -->
+      <section class="section" id="simulator">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-bolt"></i> İNTERAKTİF SİSTEM SİMÜLASYONU</span>
+            <h2>Cep Telefonundan Ofis Bilgisayarına Anlık Akış</h2>
+            <p>Aşağıdaki butonlardan birine tıklayarak verinin mobil uygulamadan PostgreSQL'e ve bilgisayarınızdaki arşiv klasörüne nasıl aktığını canlı izleyin.</p>
+          </div>
+
+          <div class="sim-controls">
+            <button type="button" class="sim-btn active" id="simPayrollBtn">
+              <i class="fas fa-file-invoice-dollar"></i> Bordro Üret &amp; Arşivle
+            </button>
+            <button type="button" class="sim-btn" id="simBorcuBtn">
+              <i class="fas fa-file-shield"></i> Borcu Yoktur Belgesi İşle
+            </button>
+          </div>
+
+          <div class="pipeline-grid">
+            <div class="pipe-node" id="nodeMobile">
+              <div class="node-icon"><i class="fas fa-mobile-screen-button"></i></div>
+              <h4>1. Mobil / Web Kumanda</h4>
+              <p>Tek dokunuşla komut kuyruğa gönderilir.</p>
+              <span class="node-status">Beklemede</span>
+            </div>
+
+            <div class="pipe-connector" id="conn1"><span class="packet"></span></div>
+
+            <div class="pipe-node" id="nodeBackend">
+              <div class="node-icon"><i class="fas fa-server"></i></div>
+              <h4>2. Node.js &amp; TS API</h4>
+              <p>PDF üretir, kuyruğu ve eşleşmeyi yönetir.</p>
+              <span class="node-status">Beklemede</span>
+            </div>
+
+            <div class="pipe-connector" id="conn2"><span class="packet"></span></div>
+
+            <div class="pipe-node" id="nodeDb">
+              <div class="node-icon"><i class="fas fa-database"></i></div>
+              <h4>3. PostgreSQL</h4>
+              <p>Mükellef, personel ve evrak kaydını saklar.</p>
+              <span class="node-status">Hazır (8 Tablo)</span>
+            </div>
+
+            <div class="pipe-connector" id="conn3"><span class="packet"></span></div>
+
+            <div class="pipe-node" id="nodeAgent">
+              <div class="node-icon"><i class="fas fa-desktop"></i></div>
+              <h4>4. Ofis PC Ajanı</h4>
+              <p>Dosyayı otomatik firma klasörüne yerleştirir.</p>
+              <span class="node-status">Beklemede</span>
+            </div>
+          </div>
+
+          <div class="sim-terminal">
+            <div class="term-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="term-title">Canlı Sistem &amp; Arşiv Çıktısı</span>
+            </div>
+            <div class="term-body" id="simTerminalBody">
+              <div class="term-line muted">&gt; Simülasyonu başlatmak için yukarıdaki butonlardan birine tıklayın...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 3: İNTERAKTİF TASLAK BORDRO HESAPLAYICI -->
+      <section class="section" id="bordro">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-calculator"></i> İNTERAKTİF TASLAK ÖNİZLEME</span>
+            <h2>Taslak Brüt → Net Bordro Simülatörü</h2>
+            <p>Uygulama içindeki taslak hesaplama motorunun çalışma mantığını deneyin. <em>(Gerçek mevzuat oranları ve kümülatif vergi dilimleri uzman desteğiyle güncellenecektir.)</em></p>
+          </div>
+
+          <div class="calc-card">
+            <div class="calc-input-col">
+              <label for="grossRange">Örnek Brüt Maaş (₺)</label>
+              <div class="gross-display" id="grossDisplay">35.000 ₺</div>
+              <input type="range" id="grossRange" min="20000" max="150000" step="500" value="35000" />
+              <div class="range-limits">
+                <span>20.000 ₺</span>
+                <span>150.000 ₺</span>
+              </div>
+              <div class="calc-disclaimer">
+                <i class="fas fa-triangle-exclamation"></i>
+                <span>Taslak formül simülasyonudur; resmi bordro yerine geçmez.</span>
+              </div>
+            </div>
+
+            <div class="calc-output-col">
+              <div class="calc-row">
+                <span>SGK İşçi Payı (%14)</span>
+                <strong id="valSgk">4.900,00 ₺</strong>
+              </div>
+              <div class="calc-row">
+                <span>İşsizlik Sigortası (%1)</span>
+                <strong id="valUnemployment">350,00 ₺</strong>
+              </div>
+              <div class="calc-row">
+                <span>Tahmini Gelir Vergisi (%15 dilim)</span>
+                <strong id="valIncomeTax">4.462,50 ₺</strong>
+              </div>
+              <div class="calc-row">
+                <span>Damga Vergisi (%0,759)</span>
+                <strong id="valStamp">265,65 ₺</strong>
+              </div>
+              <div class="calc-row total">
+                <span>Tahmini Net Ele Geçen</span>
+                <strong id="valNet">25.021,85 ₺</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BÖLÜM 4: HAZIR OLAN ALTYAPI & VERİTABANI MODÜLLERİ -->
+      <section class="section" id="altyapi">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow"><i class="fas fa-cubes"></i> MEVCUT TEKNİK ALTYAPI</span>
+            <h2>Projede Şu Ana Kadar Hazırlanan Bileşenler</h2>
+            <p>Uygulama askıya alınmadan önce kodlanan ve test edilen tüm teknik katmanlar:</p>
+          </div>
+
+          <div class="modules-grid">
+            <div class="module-card">
+              <div class="mod-icon"><i class="fas fa-database"></i></div>
+              <h3>PostgreSQL Veritabanı (8 Tablo)</h3>
+              <p><code>clients</code>, <code>employees</code>, <code>documents</code>, <code>payroll_runs</code>, <code>desktop_jobs</code>, <code>tax_filings</code>, <code>client_requests</code> ve <code>activity_logs</code> tabloları hazır.</p>
+            </div>
+
+            <div class="module-card">
+              <div class="mod-icon"><i class="fas fa-folder-tree"></i></div>
+              <h3>Masaüstü Arşiv Ajanı</h3>
+              <p>Üretilen PDF belgeleri ofis PC'sinde otomatik olarak <code>Muhasebe_Arsiv / Firma / Yıl / Ay / Tür</code> klasörlerine ayırır.</p>
+            </div>
+
+            <div class="module-card">
+              <div class="mod-icon"><i class="fas fa-qrcode"></i></div>
+              <h3>6 Haneli PC Eşleştirme &amp; Bulut</h3>
+              <p>Yerel Wi-Fi üzerinden anlık bağlantı, şehir dışında ise Cloudflare HTTPS tüneli üzerinden uzaktan erişim altyapısı.</p>
+            </div>
+
+            <div class="module-card">
+              <div class="mod-icon"><i class="fas fa-file-excel"></i></div>
+              <h3>Luca, Zirve &amp; Excel İçe Aktarım</h3>
+              <p>Mükellef ve personel listelerini tek seferde Excel / CSV çıktılarından tanıyan esnek başlık eşleştirme servisi.</p>
+            </div>
+
+            <div class="module-card">
+              <div class="mod-icon"><i class="fas fa-file-pdf"></i></div>
+              <h3>PDF Üretimi &amp; E-Posta Kuyruğu</h3>
+              <p>Bordro çıktılarının sunucuda PDF'e dönüştürülmesi ve SMTP / yerel outbox üzerinden çıkış kuyruğuna alınması.</p>
+            </div>
+
+            <div class="module-card">
+              <div class="mod-icon"><i class="fas fa-mobile-alt"></i></div>
+              <h3>React Native + Expo Arayüzü</h3>
+              <p>Özet, Mükellefler, Bordro, Takvim, Evraklar ve Ayarlar sekmelerinden oluşan hem mobil hem web uyumlu taslak arayüz.</p>
+            </div>
+          </div>
+
+          <!-- ALT DESTEK ÇAĞRISI -->
+          <div class="bottom-help-box">
+            <h3>Muhasebe Süreçleri Hakkında Fikir veya Bilgi Paylaşmak İster misiniz?</h3>
+            <p>Doğru vergi hesaplamaları, beyanname akışları veya muhasebeci işleyişi hakkında her türlü yönlendirmeniz projeyi hayata geçirmeme büyük katkı sağlar.</p>
+            <a
+              href="mailto:gunesyazilim00@gmail.com?subject=Uzaktan%20Muhasebe%20Projesi%20-%20Bilgi%20Deste%C4%9Fi"
+              class="btn-mail-primary"
+            >
+              <i class="fas fa-paper-plane"></i> Yardımcı Olmak İçin Mail Atabilirsiniz
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="showcase-footer">
+      <div class="container">
+        <p>Uzaktan Muhasebe (Askıda / Taslak) · Muhammed Hattab Güneş · <a href="../index.html#projects">Portföye Dön</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
