@@ -7,7 +7,7 @@
   <meta name="description" content="Muhammed Hattab Güneş tarafından geliştirilen FitLab mobil uygulamasının etkileşimli 3D tanıtım ve özellik vitrini: Fotoğrafla Kalori Analizi, Ağrı Dostu AI Koçu, Adım ve Rutin Takibi." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="app.css?v=20261209" />
+  <link rel="stylesheet" href="app.css?v=20261222" />
 </head>
 <body class="portal-locked">
 
@@ -25,7 +25,9 @@
       <a href="../index.html#projects" class="portal-back">
         <i class="fas fa-arrow-left"></i> Portföye Dön
       </a>
-      <span class="portal-badge"><i class="fas fa-lock"></i> Özel Repo · FitLab Mobil Vitrini</span>
+      <a href="https://play.google.com/store/apps/details?id=com.saglikliyasam.app" target="_blank" rel="noopener noreferrer" class="portal-badge portal-play-link">
+        <i class="fab fa-google-play"></i> Google Play'de Yayında · Hemen İndir
+      </a>
     </div>
 
     <div class="portal-stage">
@@ -64,6 +66,10 @@
       <p class="portal-hint">
         <i class="fas fa-cube"></i> FitLab’in içine girip özellikleri keşfetmek için 3D telefona dokunun
       </p>
+      <a href="https://play.google.com/store/apps/details?id=com.saglikliyasam.app" target="_blank" rel="noopener noreferrer" class="gplay-btn gplay-portal">
+        <i class="fab fa-google-play"></i>
+        <span><small>Android için</small><strong>Google Play'den İndir</strong></span>
+      </a>
     </div>
   </div>
 
@@ -89,9 +95,14 @@
           <a href="#ai-coach">AI Koç</a>
           <a href="#gallery">Tüm Görseller</a>
         </nav>
-        <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Girişi Tekrar İzle">
-          <i class="fas fa-cube"></i> <span>3D Giriş</span>
-        </button>
+        <div class="nav-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.saglikliyasam.app" target="_blank" rel="noopener noreferrer" class="nav-play-btn" title="Google Play'den İndir">
+            <i class="fab fa-google-play"></i> <span>İndir</span>
+          </a>
+          <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Girişi Tekrar İzle">
+            <i class="fas fa-cube"></i> <span>3D Giriş</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -159,6 +170,12 @@
           <div class="screen-tabs" data-target="overviewPhone" data-copy="overviewCopy">
             <button type="button" class="tab-btn active" data-key="overview-home" data-img="assets/fitlab-anasayfa.png" data-caption="Günlük Sağlık Özeti, Kalori Dengesi & AI Kısayolları">Ana Sayfa</button>
             <button type="button" class="tab-btn" data-key="overview-login" data-img="assets/fitlab-giris.png" data-caption="Tek Dokunuşla Google ile Giriş & E-posta Senkronizasyonu">Google ile Giriş</button>
+          </div>
+          <div class="store-cta-row">
+            <a href="https://play.google.com/store/apps/details?id=com.saglikliyasam.app" target="_blank" rel="noopener noreferrer" class="gplay-btn">
+              <i class="fab fa-google-play"></i>
+              <span><small>Google Play'de Yayında</small><strong>Hemen Ücretsiz İndir</strong></span>
+            </a>
           </div>
         </div>
 
@@ -488,6 +505,7 @@
       <div class="container footer-inner">
         <p><strong>FitLab</strong> · Muhammed Hattab Güneş</p>
         <div class="footer-links">
+          <a href="https://play.google.com/store/apps/details?id=com.saglikliyasam.app" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-play"></i> Google Play</a>
           <a href="../index.html#projects"><i class="fas fa-arrow-left"></i> Portföye Dön</a>
           <a href="index.html"><i class="fas fa-shield-alt"></i> Gizlilik Politikası</a>
         </div>

@@ -361,6 +361,87 @@ body.portal-locked {
 }
 .replay-btn:hover { background: #17a464; color: #fff; }
 
+.portal-play-link {
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+.portal-play-link:hover {
+  background: rgba(23, 164, 100, 0.35);
+  transform: translateY(-2px);
+}
+
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #17a464, #059669);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(23, 164, 100, 0.28);
+  transition: all 0.2s ease;
+}
+.nav-play-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(23, 164, 100, 0.4);
+}
+
+.store-cta-row {
+  margin-top: 1.25rem;
+}
+
+.gplay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(23, 164, 100, 0.45);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+  transition: all 0.25s ease;
+}
+.gplay-btn i {
+  font-size: 1.45rem;
+  color: #34d399;
+}
+.gplay-btn span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+.gplay-btn small {
+  font-size: 0.7rem;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+.gplay-btn strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.gplay-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #0b3b27, #17a464);
+  box-shadow: 0 14px 32px rgba(23, 164, 100, 0.32);
+}
+
+.gplay-portal {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);
+}
+
 /* ============================================
    3. BÖLÜMLER & ARKA PLANLAR
    ============================================ */

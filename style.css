@@ -575,6 +575,31 @@ section {
   box-shadow: 0 6px 20px rgba(0,212,255,0.3);
 }
 
+.project-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+.project-cta-group .project-cta {
+  margin-top: 0;
+}
+
+.project-badge.fitlab-badge {
+  background: linear-gradient(135deg, #17a464, #0ea5e9);
+}
+
+.project-cta.play-cta {
+  background: linear-gradient(135deg, rgba(23,164,100,0.18), rgba(16,185,129,0.28));
+  border-color: rgba(23,164,100,0.5);
+  color: #a7f3d0;
+}
+.project-cta.play-cta:hover {
+  background: linear-gradient(135deg, #17a464, #059669);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(23,164,100,0.38);
+}
+
 /* HALISAHA 3D SPECIAL CARD & BALL IMPACT TRANSITION */
 .project-card.halisaha-card {
   border-color: rgba(30, 240, 170, 0.5);
