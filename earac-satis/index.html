@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eAraç Satış (OTOAPEX) | Mobil &amp; Web 3D Tanıtım</title>
+  <meta name="description" content="Muhammed Hattab Güneş tarafından hem Mobil Uygulama hem de Web Sitesi olarak 2 kulvarda geliştirilen OTOAPEX eAraç Satış platformunun 3D tanıtım ve canlı demo sayfası." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="app.css?v=20261222" />
+</head>
+<body class="portal-locked">
+
+  <!-- =================================================
+       1. EKRAN ORTASINDA 3D DRİFT GİRİŞ SAHNESİ
+       ================================================= -->
+  <div class="drift-portal" id="driftPortal" role="dialog" aria-label="eAraç Satış 3D Drift Girişi">
+    <canvas class="drift-canvas" id="driftCanvas"></canvas>
+
+    <div class="drift-topbar">
+      <a href="../index.html#projects" class="drift-back">
+        <i class="fas fa-arrow-left"></i> Portföye Dön
+      </a>
+      <span class="drift-brand-pill">
+        <i class="fas fa-car-side"></i> OTOAPEX · eAraç Satış 3D Giriş
+      </span>
+      <button type="button" class="drift-skip-btn" id="skipDriftBtn">
+        <span>Tanıtımı Hemen Aç</span> <i class="fas fa-forward"></i>
+      </button>
+    </div>
+
+    <div class="drift-center-caption">
+      <h1><span>OTOAPEX</span> · eAraç Satış</h1>
+      <p>Mobil Uygulama &amp; Web Sitesi — İnteraktif 3D Vitrin Açılıyor...</p>
+    </div>
+
+    <div class="drift-bottom-hud">
+      <div class="telemetry-panel">
+        <div class="tele-item">
+          <span class="tele-label">Hız</span>
+          <span class="tele-val" id="teleSpeed">0 km/h</span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">Drift Açısı</span>
+          <span class="tele-val cyan" id="teleAngle">0°</span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">Mod</span>
+          <span class="tele-val">SPORT+</span>
+        </div>
+      </div>
+
+      <div class="drift-progress-wrap">
+        <div class="drift-progress-head">
+          <span id="driftStatusText">Drift Başlatılıyor...</span>
+          <span id="driftPercent">0%</span>
+        </div>
+        <div class="drift-progress-track">
+          <div class="drift-progress-fill" id="driftProgressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================
+       2. EN ÜST DEMO ŞERİDİ ("eAraç Satış sitesine bir göz at")
+       ================================================= -->
+  <div class="demo-top-ribbon">
+    <div class="container demo-ribbon-inner">
+      <div class="demo-ribbon-text">
+        <span class="demo-chip">İnteraktif Demo</span>
+        <span>
+          <strong>eAraç Satış (OTOAPEX)</strong> canlı demo sürümüdür; göstermelik ilanlar ve
+          <code>1544 000 00 00</code> örnek iletişim hatları ile çalışır.
+        </span>
+      </div>
+      <a href="./demo/index.html" target="_blank" rel="noopener noreferrer" class="demo-cta-mini">
+        <i class="fas fa-eye"></i> eAraç Satış Sitesine Bir Göz At <i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="app-nav">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="../index.html#projects" class="back-link">
+          <i class="fas fa-arrow-left"></i> <span>Portföy</span>
+        </a>
+        <div class="brand-mark">
+          <div class="brand-badge-icon"><i class="fas fa-car"></i></div>
+          <div>
+            <span class="brand-title">OTOAPEX</span>
+            <span class="brand-sub">eAraç Satış · Mobil &amp; Web</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="section-nav" aria-label="Bölümler">
+        <a href="#dual-track">2 Kulvar Mimarisi</a>
+        <a href="#studio">3D Özellik Stüdyosu</a>
+        <a href="#modules">Öne Çıkan Modüller</a>
+        <a href="#demo-cta">Canlı Demo</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="replay-drift-btn" id="replayDriftBtn" title="3D Drift Girişini Tekrar İzle">
+          <i class="fas fa-rotate-left"></i> <span>3D Drift İzle</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================
+         3. HERO: ÜST CTA + 3D ÇİFT CİHAZ (WEB + MOBİL)
+         ================================================= -->
+    <section class="hero-section">
+      <div class="container">
+
+        <!-- En Üst Belirgin "eAraç Satış Sitesine Bir Göz At" + Demo Notu -->
+        <div class="hero-top-cta reveal">
+          <div class="hero-top-info">
+            <h2><i class="fas fa-flask"></i> Canlı Demo Vitrini Hazır</h2>
+            <p>
+              Bu proje <strong>veritabanı bağlantısı olmadan çalışan interaktif bir demo</strong> sürümüdür;
+              örnek araçlar, manuel filtreler ve <code>1544 000 00 00</code> göstermelik satıcı numaralarıyla deneyebilirsiniz.
+            </p>
+          </div>
+          <a href="./demo/index.html" target="_blank" rel="noopener noreferrer" class="btn-eye-demo">
+            <i class="fas fa-car-side"></i>
+            <span>eAraç Satış Sitesine Bir Göz At (Demo)</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow-group">
+              <span class="pill pill-amber"><i class="fas fa-mobile-screen-button"></i> Mobil Uygulama</span>
+              <span class="pill pill-cyan"><i class="fas fa-globe"></i> Web Sitesi</span>
+              <span class="pill pill-emerald"><i class="fas fa-layer-group"></i> 2 Kulvarda Üretildi</span>
+            </div>
+
+            <h1>
+              Hem <span class="grad">Mobil Uygulama</span> Hem <span class="grad">Web Sitesi</span> Olarak Tasarlanan Akıllı Araç Satış Platformu
+            </h1>
+
+            <p class="hero-lead">
+              <strong>OTOAPEX (eAraç Satış)</strong>; tek bir modern mimari üzerinde
+              <strong>hem mobil uygulama hem de web platformu olmak üzere 2 kulvarda</strong> geliştirildi.
+              Manuel fiyat/km/yıl filtreleri, boya–değişen–ağır hasar ekspertizi, yan yana kıyaslama,
+              taksit simülasyonu ve görünür satıcı telefonları ile uçtan uca araç alım–satım deneyimi sunar.
+            </p>
+
+            <div class="dual-track-badges">
+              <div class="track-box">
+                <strong><i class="fas fa-mobile-alt" style="color:var(--amber-hot);"></i> 1. Kulvar: Mobil Uygulama</strong>
+                <p>Android &amp; iOS odaklı alt gezinme barı, tek elle kullanım, galeriden çoklu araç fotoğrafı yükleme.</p>
+              </div>
+              <div class="track-box">
+                <strong><i class="fas fa-laptop-code" style="color:var(--cyan);"></i> 2. Kulvar: Web Sitesi</strong>
+                <p>Geniş ekranlara uyumlu sol NavigationRail menü, çok sütunlu vitrin, tek tık numara kopyalama.</p>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a href="./demo/index.html" target="_blank" rel="noopener noreferrer" class="btn-eye-demo">
+                <i class="fas fa-rocket"></i> eAraç Satış Sitesine Bir Göz At
+              </a>
+              <a href="#studio" class="btn-secondary-glass">
+                <i class="fas fa-cube"></i> 3D Özellikleri İncele
+              </a>
+            </div>
+          </div>
+
+          <!-- 3D Mouse-Reactive Dual Device Stage -->
+          <div class="stage-3d-wrap reveal">
+            <div class="dual-device-stage" id="dualDeviceStage">
+
+              <!-- 3D WEB BROWSER / DESKTOP GÖRÜNÜMÜ -->
+              <div class="web-device-3d">
+                <div class="browser-bar">
+                  <div class="browser-dots">
+                    <span style="background:#ef4444;"></span>
+                    <span style="background:#f59e0b;"></span>
+                    <span style="background:#10b981;"></span>
+                  </div>
+                  <div class="browser-url">otoapex.app/web · Web Kulvarı (Demo)</div>
+                </div>
+                <div class="web-body">
+                  <div class="web-rail">
+                    <div class="rail-dot active"><i class="fas fa-car"></i></div>
+                    <div class="rail-dot"><i class="fas fa-heart"></i></div>
+                    <div class="rail-dot"><i class="fas fa-plus"></i></div>
+                    <div class="rail-dot"><i class="fas fa-user"></i></div>
+                  </div>
+                  <div class="web-content">
+                    <div class="web-hero-mini">
+                      <div>
+                        <strong style="color:var(--amber-hot);">OTOAPEX Web Vitrini</strong>
+                        <div style="color:var(--text-dim);font-size:0.68rem;">En Düşük / Yüksek Fiyat · Manuel KM &amp; Yıl · Boya / Ağır Hasar</div>
+                      </div>
+                      <span class="demo-chip">DEMO</span>
+                    </div>
+                    <div class="web-cards-mini">
+                      <div class="mini-car-card">
+                        <img src="assets/bmw2.jpg" alt="BMW M4 Competition" />
+                        <div class="mini-car-meta">
+                          <h4>BMW M4 Competition</h4>
+                          <div class="mini-car-price">2.450.000 ₺</div>
+                          <div class="mini-car-phone"><i class="fas fa-phone"></i> 1544 000 00 00</div>
+                        </div>
+                      </div>
+                      <div class="mini-car-card">
+                        <img src="assets/mercedes2.jpg" alt="Mercedes AMG Sport" />
+                        <div class="mini-car-meta">
+                          <h4>Mercedes AMG Sport</h4>
+                          <div class="mini-car-price">1.890.000 ₺</div>
+                          <div class="mini-car-phone"><i class="fas fa-phone"></i> 1544 000 00 00</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3D MOBİL UYGULAMA CİHAZI -->
+              <div class="mobile-device-3d">
+                <div class="mobile-notch"></div>
+                <div class="mobile-screen-card">
+                  <img src="assets/toyota2.jpg" alt="Toyota Corolla Touch" />
+                  <div class="mobile-screen-body">
+                    <strong>Toyota Corolla Touch</strong>
+                    <div class="mini-car-price">695.000 ₺</div>
+                    <div class="mobile-tags">
+                      <span class="danger">Ağır Hasar Kayıtlı</span>
+                      <span>2018 · 112.000 km</span>
+                    </div>
+                    <div class="mini-car-phone"><i class="fas fa-phone"></i> 1544 000 00 00</div>
+                  </div>
+                  <div class="mobile-bottom-nav">
+                    <i class="fas fa-car active"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-circle-plus"></i>
+                    <i class="fas fa-user"></i>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         4. 2 KULVAR MİMARİSİ (MOBİL + WEB)
+         ================================================= -->
+    <section class="section" id="dual-track">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">// Çift Platform Mimarisi</div>
+          <h2>2 Kulvarda Geliştirildi: Mobil Uygulama &amp; Web Sitesi</h2>
+          <p>
+            OTOAPEX, yalnızca tek bir ekrana sığan statik bir şablon değildir. Hem telefonunuzdan uygulama
+            gibi yönetebileceğiniz hem de tarayıcıdan geniş masaüstü konforuyla kullanabileceğiniz çift kulvarlı bir yapıya sahiptir.
+          </p>
+        </div>
+
+        <div class="dual-cards-grid">
+          <div class="card-3d reveal">
+            <div class="card-icon amber"><i class="fas fa-mobile-screen"></i></div>
+            <h3>1. Kulvar · Mobil Uygulama (Android &amp; iOS)</h3>
+            <p>
+              Sahada, galeride ya da yolda tek elle hızlıca araç arayıp saniyeler içinde yeni ilan oluşturmak üzere optimize edildi.
+            </p>
+            <ul class="feature-checklist">
+              <li><i class="fas fa-check-circle"></i> Mobil alt gezinme çubuğu (Vitrin, Favori &amp; Kıyas, İlan Ver, Profil)</li>
+              <li><i class="fas fa-check-circle"></i> Galeriden tek seferde çoklu araç fotoğrafı yükleme</li>
+              <li><i class="fas fa-check-circle"></i> Dokunmatik kaydırmalı filtre &amp; parça bazlı ekspertiz seçimi</li>
+              <li><i class="fas fa-check-circle"></i> Her kartın altında satıcı adı ve doğrudan arama/iletişim numarası</li>
+            </ul>
+          </div>
+
+          <div class="card-3d reveal">
+            <div class="card-icon cyan"><i class="fas fa-display"></i></div>
+            <h3>2. Kulvar · Web Platformu (Tarayıcı &amp; Masaüstü)</h3>
+            <p>
+              Geniş ekranlarda (<code>900px+</code>) otomatik olarak sol NavigationRail yan menüsüne ve çok sütunlu vitrin ızgarasına geçer.
+            </p>
+            <ul class="feature-checklist">
+              <li><i class="fas fa-check-circle"></i> 2 ve 3 sütunlu akıllı duyarlı web grid yerleşimi</li>
+              <li><i class="fas fa-check-circle"></i> Klavye ile hızlı manuel Min–Max Fiyat, KM ve Model Yılı girişi</li>
+              <li><i class="fas fa-check-circle"></i> Tek tıkla satıcı telefon numarasını panoya kopyalama (Clipboard)</li>
+              <li><i class="fas fa-check-circle"></i> Demo olarak doğrudan bu web sitesi üzerinden anında çalıştırılabilir</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         5. İNTERAKTİF 3D ÖZELLİK STÜDYOSU
+         ================================================= -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">// Canlı Deneyim Önizlemesi</div>
+          <h2>Sarı / Mavi / Lacivert Rakiplerden Öteye Geçen Özellikler</h2>
+          <p>Sekmelere tıklayarak OTOAPEX içinde aktif olan tüm gelişmiş ekranları aşağıda canlı önizleyin.</p>
+        </div>
+
+        <div class="interactive-studio reveal">
+          <div class="studio-tabs" id="studioTabs">
+            <button type="button" class="studio-tab active" data-tab="filter">
+              <i class="fas fa-sliders"></i> Manuel Filtre &amp; Sıralama
+            </button>
+            <button type="button" class="studio-tab" data-tab="ekspertiz">
+              <i class="fas fa-clipboard-check"></i> Boya, Değişen &amp; Ağır Hasar
+            </button>
+            <button type="button" class="studio-tab" data-tab="compare">
+              <i class="fas fa-code-compare"></i> 2 Araç Yan Yana Kıyas
+            </button>
+            <button type="button" class="studio-tab" data-tab="seller">
+              <i class="fas fa-phone-volume"></i> İlan Ekleme &amp; Satıcı İletişimi
+            </button>
+          </div>
+
+          <div class="studio-grid" id="studioContent">
+            <!-- JS ile dinamik doldurulur -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         6. 4 TEMEL MODÜL
+         ================================================= -->
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker">// Öne Çıkan Modüller</div>
+          <h2>Modern Araç Alım–Satım İçin Eksiksiz Paket</h2>
+        </div>
+
+        <div class="features-4-grid">
+          <div class="mini-feature-card reveal">
+            <i class="fas fa-arrow-up-9-1"></i>
+            <h4>Fiyat &amp; Manuel Filtre</h4>
+            <p>En düşükten yükseğe, en yüksekten düşüğe fiyat sıralaması; manuel Min–Max Fiyat, KM ve Yıl aralığı girişi.</p>
+          </div>
+          <div class="mini-feature-card reveal">
+            <i class="fas fa-car-burst"></i>
+            <h4>Ekspertiz &amp; Ağır Hasar</h4>
+            <p>Kaput, tavan, bagaj ve yanlar için Orijinal / Boyalı / Değişen seçimi ve Ağır Hasar Kayıtlı filtrelemesi.</p>
+          </div>
+          <div class="mini-feature-card reveal">
+            <i class="fas fa-calculator"></i>
+            <h4>Taksit &amp; Piyasa Skoru</h4>
+            <p>Piyasa ortalamasına göre fırsat yüzdesi ve peşinat / vade kaydırıcısıyla anlık aylık taksit hesabı.</p>
+          </div>
+          <div class="mini-feature-card reveal">
+            <i class="fas fa-headset"></i>
+            <h4>Görünür Satıcı Hattı</h4>
+            <p>Hem web vitrininde hem mobilde satıcı adı ve telefonu (demo: <code>1544 000 00 00</code>) anında görünür ve kopyalanır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================
+         7. EN ALT "eAraç Satış Sitesine Bir Göz At" DEMO BÖLÜMÜ
+         ================================================= -->
+    <section class="section" id="demo-cta">
+      <div class="container">
+        <div class="bottom-demo-banner reveal">
+          <div class="bottom-demo-copy">
+            <span class="pill pill-amber"><i class="fas fa-flask"></i> İnteraktif Demo Sürümü · Mobil &amp; Web</span>
+            <h2>eAraç Satış Sitesine Bir Göz At</h2>
+            <p>
+              Platformun hem masaüstü web düzenini hem de mobil arayüzünü gerçek çalışan demo üzerinden hemen test edin.
+              <em>Not:</em> Mevcut ilanlar ve altındaki <code>1544 000 00 00</code> numaraları demo amaçlıdır; veritabanı bağlantısı ilerleyen aşamada eklenecektir.
+            </p>
+          </div>
+          <a href="./demo/index.html" target="_blank" rel="noopener noreferrer" class="btn-eye-demo">
+            <i class="fas fa-eye"></i>
+            <span>eAraç Satış Sitesine Bir Göz At</span>
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="showcase-footer">
+    <div class="container">
+      <p>
+        <strong>OTOAPEX · eAraç Satış</strong> — Muhammed Hattab Güneş tarafından
+        <strong>Mobil Uygulama &amp; Web Sitesi</strong> olarak 2 kulvarda geliştirildi · Demo Sürümü · 2026
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js?v=20261222"></script>
+</body>
+</html>
