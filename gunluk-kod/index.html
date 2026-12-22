@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Her Gün 1 Kod | suncode.dev</title>
+  <meta name="description" content="Instagram @suncode.dev 'Her Gün 1 Kod' serisinin ücretsiz, kopyala-yapıştır UI bileşenleri ve web animasyonları kütüphanesi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand" aria-label="Ana sayfaya dön">
+        <span class="brand-bracket">&lt;</span>
+        <span class="brand-name">suncode.dev</span>
+        <span class="brand-bracket">/&gt;</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="https://www.instagram.com/suncode.dev/" target="_blank" rel="noopener noreferrer" class="ig-pill">
+          <i class="fa-brands fa-instagram"></i>
+          <span>@suncode.dev</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>Her Gün 1 Ücretsiz UI &amp; Animasyon Kodu</span>
+      </div>
+      <h1>Web siteni <span class="gradient-text">10x daha iyi</span> yapacak hazır kodlar.</h1>
+      <p class="hero-subtitle">
+        Instagram Reels serimde paylaştığım tüm animasyon ve bileşenlerin canlı önizlemeleri ve tek tıkla kopyalanabilir kaynak kodları burada.
+      </p>
+      <div class="hero-cta-row">
+        <a href="https://www.instagram.com/suncode.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Yarınki Kodu Kaçırmamak İçin Takip Et</span>
+        </a>
+        <a href="#catalog" class="btn btn-ghost">
+          <i class="fa-solid fa-code"></i>
+          <span>Kodları İncele</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="controls" id="catalog" aria-label="Kod filtreleme">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Gün veya bileşen ara (örn: #01, Glow, Buton)..." autocomplete="off" />
+      </div>
+      <div class="filter-chips" id="filterChips" role="tablist" aria-label="Kategoriler">
+        <button type="button" class="chip active" data-category="all">Tümü</button>
+        <button type="button" class="chip" data-category="button">Butonlar</button>
+        <button type="button" class="chip" data-category="card">Kartlar</button>
+        <button type="button" class="chip" data-category="effect">Efektler</button>
+      </div>
+    </section>
+
+    <section class="grid" id="componentsGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>suncode.dev</strong> &mdash; Her gün 1 yeni kod ile ücretsiz geliştirici kütüphanesi.
+      </p>
+      <a href="https://www.instagram.com/suncode.dev/" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <i class="fa-brands fa-instagram"></i> Instagram'da Takip Et
+      </a>
+    </div>
+  </footer>
+
+  <!-- Code Viewer Modal -->
+  <div class="modal-backdrop" id="codeModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-day" id="modalDay">Gün #01</span>
+          <h2 class="modal-title" id="modalTitle">Bileşen Başlığı</h2>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Kapat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="full">Tam Kod (HTML)</button>
+        <button type="button" class="tab-btn" data-tab="html">HTML</button>
+        <button type="button" class="tab-btn" data-tab="css">CSS</button>
+        <button type="button" class="tab-btn" data-tab="js">JS</button>
+      </div>
+
+      <div class="modal-code-wrap">
+        <button type="button" class="copy-floating" id="modalCopyBtn">
+          <i class="fa-regular fa-copy"></i>
+          <span>Kopyala</span>
+        </button>
+        <pre class="code-block"><code id="modalCodeContent"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">Kod panoya kopyalandı!</span>
+  </div>
+
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

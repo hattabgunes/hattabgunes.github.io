@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reels Stüdyosu — Gün #01 | suncode.dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #04060b;
+      --panel: #0d121f;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #11192e 0%, #04060b 65%);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 20px;
+    }
+
+    /* Control Panel */
+    .controls-panel {
+      width: 320px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-badge {
+      font-family: "Fira Code", monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #04060b;
+      border: none;
+    }
+
+    .ctrl-btn.record {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      color: #fff;
+      border: none;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 9:16 Reels Frame */
+    .reels-stage {
+      position: relative;
+      height: min(92vh, 800px);
+      aspect-ratio: 9 / 16;
+      background: #060911;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Top 46% - Hook & Live Component */
+    .stage-top {
+      height: 46%;
+      padding: 26px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 65%, rgba(56, 189, 248, 0.14), transparent 68%);
+    }
+
+    .top-tag {
+      font-family: "Fira Code", monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hook-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 96%;
+    }
+
+    .hook-title .hl {
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .demo-wrap {
+      padding: 12px 0 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Gün #01 Border Glow Button */
+    .glow-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 999px;
+      background: #0b0f19;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.22);
+      animation: subtleFloat 3s ease-in-out infinite;
+    }
+
+    .glow-btn::before {
+      content: "";
+      position: absolute;
+      inset: -2.5px;
+      z-index: -2;
+      background: conic-gradient(
+        from var(--angle, 0deg),
+        transparent 62%,
+        #38bdf8 80%,
+        #a855f7 95%,
+        transparent 100%
+      );
+      animation: spinGlow 2.4s linear infinite;
+    }
+
+    .glow-btn::after {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(180deg, #141c2f, #090d17);
+    }
+
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinGlow {
+      to { --angle: 360deg; }
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* Bottom 54% - VS Code Flow */
+    .stage-bottom {
+      height: 54%;
+      padding: 0 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vscode-win {
+      flex: 1;
+      background: #0b0f19;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .vscode-bar {
+      height: 34px;
+      padding: 0 12px;
+      background: #111726;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #22c55e; }
+
+    .file-tab {
+      font-family: "Fira Code", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 2px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      transition: width 0.08s linear;
+    }
+
+    .code-area {
+      flex: 1;
+      padding: 12px 14px;
+      font-family: "Fira Code", monospace;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      overflow: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tok-sel { color: #38bdf8; }
+    .tok-prop { color: #93c5fd; }
+    .tok-val { color: #c084fc; }
+    .tok-str { color: #86efac; }
+    .tok-kw { color: #f472b6; }
+    .tok-com { color: #64748b; }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: middle;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Final 2s CTA Overlay */
+    .cta-overlay {
+      position: absolute;
+      inset: auto 14px 16px 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(9, 13, 24, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .cta-overlay.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-main {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .cta-sub {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Record mode hides panel */
+    body.record-mode {
+      background: #000;
+      padding: 0;
+    }
+
+    body.record-mode .controls-panel {
+      display: none;
+    }
+
+    body.record-mode .reels-stage {
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+    }
+
+    .exit-record {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 99;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.72rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    body.record-mode .exit-record {
+      display: block;
+      opacity: 0.25;
+    }
+
+    body.record-mode .exit-record:hover {
+      opacity: 1;
+    }
+
+    @media (max-width: 820px) {
+      body {
+        flex-direction: column;
+      }
+      .controls-panel {
+        width: 100%;
+        max-width: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="exit-record" id="exitRecordBtn">ESC: Çık</button>
+
+  <aside class="controls-panel">
+    <div class="panel-title">
+      <span>Reels Kayıt Stüdyosu</span>
+      <span class="panel-badge">9:16</span>
+    </div>
+
+    <div class="field">
+      <label for="hookInput">Üst Kanca Başlığı</label>
+      <input type="text" id="hookInput" value="Siteni 10x daha pahalı gösterecek 1 buton" />
+    </div>
+
+    <div class="field">
+      <label for="btnLabelInput">Buton Yazısı</label>
+      <input type="text" id="btnLabelInput" value="Hemen Başla" />
+    </div>
+
+    <div class="field">
+      <label for="speedSelect">Kod Akış Hızı</label>
+      <select id="speedSelect">
+        <option value="18">Hızlı (~7 sn)</option>
+        <option value="28" selected>Normal (~10 sn)</option>
+        <option value="42">Yavaş (~14 sn)</option>
+      </select>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="ctrl-btn primary" id="replayBtn">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span>Baştan Oynat</span>
+      </button>
+      <button type="button" class="ctrl-btn" id="toggleCtaBtn">
+        <i class="fa-solid fa-eye"></i>
+        <span>CTA Göster</span>
+      </button>
+      <button type="button" class="ctrl-btn record" id="recordModeBtn">
+        <i class="fa-solid fa-video"></i>
+        <span>Kayıt Modu (Paneli Gizle)</span>
+      </button>
+    </div>
+
+    <p class="hint">
+      <strong>İpucu:</strong> "Kayıt Modu"na basıp ekran kaydını başlat, ardından <strong>Boşluk (Space)</strong> tuşuna basarak animasyonu sıfırdan oynatabilirsin.
+    </p>
+
+    <a href="index.html" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>/gunluk-kod Vitrinine Dön</span>
+    </a>
+  </aside>
+
+  <main class="reels-stage" id="reelsStage">
+    <section class="stage-top">
+      <span class="top-tag">GÜN #01 &bull; @SUNCODE.DEV</span>
+      <h1 class="hook-title" id="hookDisplay">
+        Siteni <span class="hl">10x daha pahalı</span> gösterecek 1 buton
+      </h1>
+      <div class="demo-wrap">
+        <button type="button" class="glow-btn">
+          <span id="btnLabelDisplay">Hemen Başla</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="stage-bottom">
+      <div class="vscode-win">
+        <div class="vscode-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="file-tab">glow-button.css</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="code-area" id="codeArea"></div>
+      </div>
+    </section>
+
+    <div class="cta-overlay" id="ctaOverlay">
+      <div class="cta-main">Ücretsiz hazır kodu profildeki linkte 👇</div>
+      <div class="cta-sub">Yarınki #02 kodu kaçırmamak için takip et (@suncode.dev)</div>
+    </div>
+  </main>
+
+  <script>
+    const CODE_SNIPPET = `.glow-btn {
+  position: relative;
+  border-radius: 999px;
+  background: #0b0f19;
+  overflow: hidden;
+}
+
+.glow-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 65%,
+    #38bdf8 82%,
+    #a855f7 95%
+  );
+  animation: spinGlow 2.4s linear infinite;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinGlow {
+  to { --angle: 360deg; }
+}`;
+
+    const codeArea = document.getElementById("codeArea");
+    const progressFill = document.getElementById("progressFill");
+    const ctaOverlay = document.getElementById("ctaOverlay");
+    const hookInput = document.getElementById("hookInput");
+    const hookDisplay = document.getElementById("hookDisplay");
+    const btnLabelInput = document.getElementById("btnLabelInput");
+    const btnLabelDisplay = document.getElementById("btnLabelDisplay");
+    const speedSelect = document.getElementById("speedSelect");
+    const replayBtn = document.getElementById("replayBtn");
+    const toggleCtaBtn = document.getElementById("toggleCtaBtn");
+    const recordModeBtn = document.getElementById("recordModeBtn");
+    const exitRecordBtn = document.getElementById("exitRecordBtn");
+
+    let typingTimer = null;
+    let index = 0;
+
+    function highlightCode(raw) {
+      const escaped = raw
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      return escaped
+        .replace(/(\.glow-btn(?:::before)?|@property|@keyframes)/g, '<span class="tok-sel">$1</span>')
+        .replace(/(--angle|conic-gradient|spinGlow)/g, '<span class="tok-val">$1</span>')
+        .replace(/(#0b0f19|#38bdf8|#a855f7|999px|0deg|360deg|2\.4s|infinite|linear)/g, '<span class="tok-str">$1</span>');
+    }
+
+    function startTyping() {
+      clearTimeout(typingTimer);
+      index = 0;
+      ctaOverlay.classList.remove("visible");
+      progressFill.style.width = "0%";
+      codeArea.innerHTML = '<span class="caret"></span>';
+
+      const stepMs = Number(speedSelect.value);
+
+      function tick() {
+        if (index <= CODE_SNIPPET.length) {
+          const slice = CODE_SNIPPET.slice(0, index);
+          codeArea.innerHTML = highlightCode(slice) + '<span class="caret"></span>';
+          codeArea.scrollTop = codeArea.scrollHeight;
+          progressFill.style.width = `${Math.round((index / CODE_SNIPPET.length) * 100)}%`;
+          index += 1;
+          typingTimer = setTimeout(tick, stepMs);
+        } else {
+          setTimeout(() => {
+            ctaOverlay.classList.add("visible");
+          }, 450);
+        }
+      }
+
+      tick();
+    }
+
+    hookInput.addEventListener("input", () => {
+      const val = hookInput.value.trim();
+      hookDisplay.innerHTML = val.replace(/(10x[^ ]*(?:\s+daha\s+pahalı)?)/i, '<span class="hl">$1</span>');
+    });
+
+    btnLabelInput.addEventListener("input", () => {
+      btnLabelDisplay.textContent = btnLabelInput.value || "Hemen Başla";
+    });
+
+    replayBtn.addEventListener("click", startTyping);
+    speedSelect.addEventListener("change", startTyping);
+
+    toggleCtaBtn.addEventListener("click", () => {
+      ctaOverlay.classList.toggle("visible");
+    });
+
+    recordModeBtn.addEventListener("click", () => {
+      document.body.classList.add("record-mode");
+      startTyping();
+    });
+
+    exitRecordBtn.addEventListener("click", () => {
+      document.body.classList.remove("record-mode");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.body.classList.remove("record-mode");
+      } else if (e.code === "Space" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        startTyping();
+      }
+    });
+
+    startTyping();
+  </script>
+</body>
+</html>
