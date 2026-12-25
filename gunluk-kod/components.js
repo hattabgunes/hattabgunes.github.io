@@ -3,289 +3,340 @@ const DAILY_COMPONENTS = [
   {
     id: "day-03",
     day: "Gün #03",
-    title: "Web Dynamic Island Bar",
+    title: "iOS Dynamic Island",
     category: "effect",
     categoryLabel: "Efektler",
-    description: "iPhone Dynamic Island tarzı elastik yay fiziğiyle (spring) genişleyen, canlı ekolayzır, müzik çalar ve bildirim modlu akıllı kapsül.",
-    html: `<div class="island" id="dynamicIsland" data-mode="compact" title="Mod değiştirmek için tıkla">
-  <!-- Compact Mod -->
-  <div class="island-view view-compact">
-    <div class="disc"><span>♪</span></div>
-    <span class="compact-label">Çalıyor</span>
-    <div class="eq"><i></i><i></i><i></i><i></i></div>
+    description: "Gerçek iOS yay fiziği (spring), SVG ikon seti, müzik çalar ve gelen arama modlarıyla birebir Apple Dynamic Island bileşeni.",
+    html: `<div class="di" id="dynamicIsland" data-state="compact">
+  <!-- 1. Kompakt Mod -->
+  <div class="di-layer di-compact">
+    <div class="di-thumb">
+      <div class="di-vinyl"></div>
+    </div>
+    <div class="di-wave"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 
-  <!-- Müzik Çalar Modu -->
-  <div class="island-view view-music">
-    <div class="music-top">
-      <div class="album-art">✦</div>
-      <div class="track-meta">
-        <strong>Midnight Coding</strong>
-        <span>@suncode.dev • Canlı</span>
+  <!-- 2. Müzik Çalar Modu -->
+  <div class="di-layer di-music">
+    <div class="di-music-head">
+      <div class="di-cover">
+        <div class="di-vinyl"></div>
       </div>
-      <div class="eq"><i></i><i></i><i></i><i></i></div>
+      <div class="di-track">
+        <strong>Blinding Lights</strong>
+        <span>The Weeknd</span>
+      </div>
+      <div class="di-wave"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="music-bar">
-      <span>01:42</span>
-      <div class="bar-track"><div class="bar-fill"></div></div>
-      <span>03:15</span>
+
+    <div class="di-progress">
+      <span>1:24</span>
+      <div class="di-bar"><div class="di-bar-fill"></div></div>
+      <span>-1:56</span>
     </div>
-    <div class="music-ctrls">
-      <span>⏮</span>
-      <span class="play-pill">⏸</span>
-      <span>⏭</span>
+
+    <div class="di-controls">
+      <button type="button" aria-label="Önceki">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button type="button" class="di-play" aria-label="Duraklat">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button type="button" aria-label="Sonraki">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
     </div>
   </div>
 
-  <!-- Bildirim Modu -->
-  <div class="island-view view-notify">
-    <div class="notify-icon">⚡</div>
-    <div class="notify-text">
-      <strong>Yeni Kod Yayında!</strong>
-      <span>Gün #03 • Tek tıkla kopyala</span>
+  <!-- 3. Gelen Arama Modu -->
+  <div class="di-layer di-call">
+    <div class="di-avatar">AY</div>
+    <div class="di-caller">
+      <span>iPhone • Gelen Arama</span>
+      <strong>Ahmet Yılmaz</strong>
     </div>
-    <span class="notify-btn">Aç</span>
+    <div class="di-call-btns">
+      <span class="di-btn-decline">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1 0-1.41C3.36 8.77 7.46 7 12 7s8.64 1.77 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.66-1.85.99.99 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+      </span>
+      <span class="di-btn-accept">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </span>
+    </div>
   </div>
 </div>`,
-    css: `.island {
+    css: `.di {
   position: relative;
-  width: 172px;
-  height: 42px;
+  width: 164px;
+  height: 38px;
   border-radius: 999px;
-  background: #05070c;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #f8fafc;
-  font-family: Inter, system-ui, sans-serif;
+  background: #000000;
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
+    0 16px 36px rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
   cursor: pointer;
   overflow: hidden;
   user-select: none;
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.7),
-    0 0 0 1px rgba(56, 189, 248, 0.12),
-    0 0 28px rgba(56, 189, 248, 0.18);
   transition:
-    width 0.55s cubic-bezier(0.32, 1.35, 0.45, 1),
-    height 0.55s cubic-bezier(0.32, 1.35, 0.45, 1),
-    border-radius 0.55s cubic-bezier(0.32, 1.35, 0.45, 1),
-    box-shadow 0.4s ease;
+    width 0.52s cubic-bezier(0.32, 1.32, 0.42, 1),
+    height 0.52s cubic-bezier(0.32, 1.32, 0.42, 1),
+    border-radius 0.52s cubic-bezier(0.32, 1.32, 0.42, 1);
 }
 
-.island[data-mode="music"] {
-  width: 286px;
-  height: 132px;
-  border-radius: 28px;
-  box-shadow:
-    0 24px 50px rgba(0, 0, 0, 0.8),
-    0 0 36px rgba(168, 85, 247, 0.28);
+.di[data-state="music"] {
+  width: 298px;
+  height: 144px;
+  border-radius: 34px;
 }
 
-.island[data-mode="notify"] {
-  width: 272px;
+.di[data-state="call"] {
+  width: 288px;
   height: 66px;
-  border-radius: 24px;
-  box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.75),
-    0 0 32px rgba(56, 189, 248, 0.3);
+  border-radius: 33px;
 }
 
-.island-view {
+.di-layer {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(0.92);
+  transform: scale(0.94);
   pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.35s ease;
+  transition: opacity 0.22s ease, transform 0.32s ease;
 }
 
-.island[data-mode="compact"] .view-compact,
-.island[data-mode="music"] .view-music,
-.island[data-mode="notify"] .view-notify {
+.di[data-state="compact"] .di-compact,
+.di[data-state="music"] .di-music,
+.di[data-state="call"] .di-call {
   opacity: 1;
   transform: scale(1);
   pointer-events: auto;
-  transition-delay: 0.1s;
+  transition-delay: 0.08s;
 }
 
-/* Compact */
-.view-compact {
+/* Kompakt */
+.di-compact {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 0 11px;
 }
 
-.disc {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #38bdf8, #a855f7);
+.di-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #dc2626, #7c2d12);
   display: grid;
   place-items: center;
-  font-size: 11px;
-  animation: spinDisc 4s linear infinite;
 }
 
-.compact-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #cbd5e1;
+.di-vinyl {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
 }
 
-/* Equalizer */
-.eq {
+/* Ses Dalgaları */
+.di-wave {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 2.5px;
   height: 14px;
 }
 
-.eq i {
+.di-wave i {
   display: block;
-  width: 3px;
+  width: 2.5px;
   border-radius: 99px;
-  background: linear-gradient(180deg, #38bdf8, #a855f7);
-  animation: eqBounce 0.85s ease-in-out infinite alternate;
+  background: #f97316;
+  animation: waveAnim 0.75s ease-in-out infinite alternate;
 }
 
-.eq i:nth-child(1) { height: 6px; animation-delay: 0s; }
-.eq i:nth-child(2) { height: 13px; animation-delay: 0.18s; }
-.eq i:nth-child(3) { height: 8px; animation-delay: 0.34s; }
-.eq i:nth-child(4) { height: 11px; animation-delay: 0.5s; }
+.di-wave i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.di-wave i:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+.di-wave i:nth-child(3) { height: 8px; animation-delay: 0.3s; }
+.di-wave i:nth-child(4) { height: 14px; animation-delay: 0.12s; }
+.di-wave i:nth-child(5) { height: 6px; animation-delay: 0.28s; }
 
-/* Music */
-.view-music {
-  padding: 14px 16px;
+/* Müzik */
+.di-music {
+  padding: 15px 18px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-.music-top {
+.di-music-head {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
-.album-art {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #38bdf8, #9333ea);
+.di-cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #ef4444, #9a3412);
   display: grid;
   place-items: center;
-  font-size: 17px;
-  box-shadow: 0 6px 18px rgba(147, 51, 234, 0.4);
+  flex-shrink: 0;
 }
 
-.track-meta {
+.di-cover .di-vinyl {
+  width: 18px;
+  height: 18px;
+  border-width: 3px;
+}
+
+.di-track {
   flex: 1;
   display: flex;
   flex-direction: column;
   text-align: left;
+  min-width: 0;
 }
 
-.track-meta strong { font-size: 13.5px; font-weight: 700; }
-.track-meta span { font-size: 11px; color: #94a3b8; }
+.di-track strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-.music-bar {
+.di-track span {
+  font-size: 11.5px;
+  color: #8e8e93;
+}
+
+.di-progress {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
-  color: #94a3b8;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: #8e8e93;
 }
 
-.bar-track {
+.di-bar {
   flex: 1;
   height: 4px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.2);
   overflow: hidden;
 }
 
-.bar-fill {
+.di-bar-fill {
   height: 100%;
-  width: 58%;
+  width: 46%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #38bdf8, #c084fc);
-  animation: progressPulse 3s ease-in-out infinite alternate;
+  background: #ffffff;
+  animation: scrubAnim 4s linear infinite alternate;
 }
 
-.music-ctrls {
+.di-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 22px;
-  font-size: 13px;
-  color: #e2e8f0;
+  gap: 28px;
 }
 
-.play-pill {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
+.di-controls button {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  padding: 0;
+  opacity: 0.92;
 }
 
-/* Notify */
-.view-notify {
+/* Gelen Arama */
+.di-call {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 0 14px;
+  padding: 0 13px;
 }
 
-.notify-icon {
-  width: 36px;
-  height: 36px;
+.di-avatar {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #2c2c2e;
+  color: #e5e5ea;
+  font-size: 13px;
+  font-weight: 600;
   display: grid;
   place-items: center;
-  font-size: 15px;
+  flex-shrink: 0;
 }
 
-.notify-text {
+.di-caller {
   flex: 1;
   display: flex;
   flex-direction: column;
   text-align: left;
 }
 
-.notify-text strong { font-size: 12.5px; font-weight: 700; }
-.notify-text span { font-size: 10.8px; color: #94a3b8; }
+.di-caller span {
+  font-size: 10.5px;
+  color: #8e8e93;
+}
 
-.notify-btn {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #38bdf8, #a855f7);
+.di-caller strong {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.di-call-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.di-btn-decline,
+.di-btn-accept {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
   color: #fff;
-  font-size: 11px;
-  font-weight: 700;
 }
 
-@keyframes spinDisc { to { transform: rotate(360deg); } }
-@keyframes eqBounce { from { height: 4px; } to { height: 14px; } }
-@keyframes progressPulse { from { width: 42%; } to { width: 78%; } }`,
+.di-btn-decline { background: #ff3b30; }
+.di-btn-accept { background: #30d158; }
+
+@keyframes waveAnim {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(1.15); }
+}
+
+@keyframes scrubAnim {
+  from { width: 38%; }
+  to { width: 64%; }
+}`,
     js: `const island = document.getElementById("dynamicIsland");
-const modes = ["compact", "music", "notify"];
-let idx = 0;
+const states = ["compact", "music", "call"];
+let i = 0;
 
-function nextMode() {
-  idx = (idx + 1) % modes.length;
-  island.dataset.mode = modes[idx];
+function cycle() {
+  i = (i + 1) % states.length;
+  island.dataset.state = states[i];
 }
 
-let timer = setInterval(nextMode, 2200);
+let loop = setInterval(cycle, 2200);
 
 island.addEventListener("click", () => {
-  clearInterval(timer);
-  nextMode();
-  timer = setInterval(nextMode, 2600);
+  clearInterval(loop);
+  cycle();
+  loop = setInterval(cycle, 2600);
 });`
   },
   {
