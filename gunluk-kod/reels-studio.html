@@ -326,6 +326,157 @@
       color: #cbd5e1;
     }
 
+    /* Day 03 Web Dynamic Island */
+    .island {
+      position: relative;
+      width: 172px;
+      height: 42px;
+      border-radius: 999px;
+      background: #05070c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(56, 189, 248, 0.14),
+        0 0 30px rgba(56, 189, 248, 0.22);
+      transition:
+        width 0.55s cubic-bezier(0.32, 1.35, 0.45, 1),
+        height 0.55s cubic-bezier(0.32, 1.35, 0.45, 1),
+        border-radius 0.55s cubic-bezier(0.32, 1.35, 0.45, 1),
+        box-shadow 0.4s ease;
+    }
+
+    .island[data-mode="music"] {
+      width: 282px;
+      height: 130px;
+      border-radius: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 38px rgba(168, 85, 247, 0.32);
+    }
+
+    .island[data-mode="notify"] {
+      width: 268px;
+      height: 66px;
+      border-radius: 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.8), 0 0 34px rgba(56, 189, 248, 0.34);
+    }
+
+    .island-view {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+
+    .island[data-mode="compact"] .view-compact,
+    .island[data-mode="music"] .view-music,
+    .island[data-mode="notify"] .view-notify {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      transition-delay: 0.08s;
+    }
+
+    .view-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+
+    .disc {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      animation: spinDisc 4s linear infinite;
+    }
+
+    .compact-label { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+
+    .eq { display: flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+    .eq i {
+      display: block;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #38bdf8, #a855f7);
+      animation: eqBounce 0.8s ease-in-out infinite alternate;
+    }
+    .eq i:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .eq i:nth-child(2) { height: 13px; animation-delay: 0.18s; }
+    .eq i:nth-child(3) { height: 8px; animation-delay: 0.34s; }
+    .eq i:nth-child(4) { height: 11px; animation-delay: 0.5s; }
+
+    .view-music {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .music-top { display: flex; align-items: center; gap: 10px; }
+    .album-art {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #9333ea);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 6px 18px rgba(147, 51, 234, 0.45);
+    }
+
+    .track-meta { flex: 1; display: flex; flex-direction: column; text-align: left; }
+    .track-meta strong { font-size: 13px; font-weight: 700; }
+    .track-meta span { font-size: 10.5px; color: #94a3b8; }
+
+    .music-bar { display: flex; align-items: center; gap: 8px; font-size: 10px; color: #94a3b8; }
+    .bar-track { flex: 1; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      width: 58%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      animation: progressPulse 3s ease-in-out infinite alternate;
+    }
+
+    .music-ctrls { display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 12.5px; color: #e2e8f0; }
+    .play-pill { width: 25px; height: 25px; border-radius: 50%; background: rgba(255, 255, 255, 0.13); display: grid; place-items: center; font-size: 10.5px; }
+
+    .view-notify { display: flex; align-items: center; gap: 10px; padding: 0 13px; }
+    .notify-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .notify-text { flex: 1; display: flex; flex-direction: column; text-align: left; }
+    .notify-text strong { font-size: 12px; font-weight: 700; }
+    .notify-text span { font-size: 10.5px; color: #94a3b8; }
+    .notify-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    @keyframes spinDisc { to { transform: rotate(360deg); } }
+    @keyframes eqBounce { from { height: 4px; } to { height: 14px; } }
+    @keyframes progressPulse { from { width: 42%; } to { width: 78%; } }
+
     /* Bottom 52% - VS Code Flow */
     .stage-bottom {
       height: 52%;
@@ -465,7 +616,8 @@
     <div class="field">
       <label for="daySelect">Gün Seçimi</label>
       <select id="daySelect">
-        <option value="day02" selected>Gün #02 — 3D Holografik Kart</option>
+        <option value="day03" selected>Gün #03 — Web Dynamic Island</option>
+        <option value="day02">Gün #02 — 3D Holografik Kart</option>
         <option value="day01">Gün #01 — Border Glow Buton</option>
       </select>
     </div>
@@ -539,6 +691,73 @@
 
   <script>
     const PRESETS = {
+      day03: {
+        tag: "GÜN #03 • @SUNCODE.DEV",
+        hook: "iPhone Dynamic Island'ı web sitene ekle",
+        highlight: "Dynamic Island'ı",
+        file: "dynamic-island.css",
+        ctaSub: "Yarınki #04 kodu kaçırmamak için takip et (@suncode.dev)",
+        demoHtml: `<div class="island" id="dynamicIsland" data-mode="compact">
+          <div class="island-view view-compact">
+            <div class="disc"><span>♪</span></div>
+            <span class="compact-label">Çalıyor</span>
+            <div class="eq"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="island-view view-music">
+            <div class="music-top">
+              <div class="album-art">✦</div>
+              <div class="track-meta">
+                <strong>Midnight Coding</strong>
+                <span>@suncode.dev • Canlı</span>
+              </div>
+              <div class="eq"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="music-bar">
+              <span>01:42</span>
+              <div class="bar-track"><div class="bar-fill"></div></div>
+              <span>03:15</span>
+            </div>
+            <div class="music-ctrls">
+              <span>⏮</span>
+              <span class="play-pill">⏸</span>
+              <span>⏭</span>
+            </div>
+          </div>
+          <div class="island-view view-notify">
+            <div class="notify-icon">⚡</div>
+            <div class="notify-text">
+              <strong>Yeni Kod Yayında!</strong>
+              <span>Gün #03 • Tek tıkla kopyala</span>
+            </div>
+            <span class="notify-btn">Aç</span>
+          </div>
+        </div>`,
+        code: `.island {
+  width: 172px;
+  height: 42px;
+  border-radius: 999px;
+  transition: all 0.55s
+    cubic-bezier(0.32, 1.35, 0.45, 1);
+}
+
+.island[data-mode="music"] {
+  width: 282px;
+  height: 130px;
+  border-radius: 28px;
+}
+
+.island[data-mode="notify"] {
+  width: 268px;
+  height: 66px;
+  border-radius: 24px;
+}
+
+const modes = ["compact", "music", "notify"];
+setInterval(() => {
+  idx = (idx + 1) % modes.length;
+  island.dataset.mode = modes[idx];
+}, 2000);`
+      },
       day02: {
         tag: "GÜN #02 • @SUNCODE.DEV",
         hook: "Sıradan kartları çöpe atacak 3D efekt",
@@ -643,9 +862,10 @@ card.addEventListener("mousemove", (e) => {
     const recordModeBtn = document.getElementById("recordModeBtn");
     const exitRecordBtn = document.getElementById("exitRecordBtn");
 
-    let activePreset = PRESETS.day02;
+    let activePreset = PRESETS.day03;
     let typingTimer = null;
     let animFrame = null;
+    let islandTimer = null;
     let index = 0;
 
     function renderHook(text, hlWord) {
@@ -689,12 +909,33 @@ card.addEventListener("mousemove", (e) => {
       orbit();
     }
 
+    function setupIslandCycle() {
+      clearInterval(islandTimer);
+      const island = document.getElementById("dynamicIsland");
+      if (!island) return;
+      const modes = ["compact", "music", "notify"];
+      let mIdx = 0;
+      island.dataset.mode = modes[0];
+
+      function step() {
+        mIdx = (mIdx + 1) % modes.length;
+        island.dataset.mode = modes[mIdx];
+      }
+
+      islandTimer = setInterval(step, 2000);
+      island.addEventListener("click", () => {
+        clearInterval(islandTimer);
+        step();
+        islandTimer = setInterval(step, 2400);
+      });
+    }
+
     function highlightCode(raw) {
       const escaped = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       return escaped
-        .replace(/(\.holo-card|\.holo-glow|\.glow-btn(?:::before)?|@property|@keyframes|addEventListener|setProperty)/g, '<span class="tok-sel">$1</span>')
-        .replace(/(--rx|--ry|--mx|--my|--angle|perspective|rotateX|rotateY|radial-gradient|conic-gradient|spinGlow)/g, '<span class="tok-val">$1</span>')
-        .replace(/(#0b0f19|#38bdf8|#a855f7|999px|900px|220px|0deg|360deg|2\.4s|mousemove)/g, '<span class="tok-str">$1</span>');
+        .replace(/(\.island|\bdata-mode\b|\.holo-card|\.holo-glow|\.glow-btn(?:::before)?|@property|@keyframes|addEventListener|setProperty|setInterval)/g, '<span class="tok-sel">$1</span>')
+        .replace(/(--rx|--ry|--mx|--my|--angle|cubic-bezier|perspective|rotateX|rotateY|radial-gradient|conic-gradient|spinGlow|dataset)/g, '<span class="tok-val">$1</span>')
+        .replace(/(#0b0f19|#38bdf8|#a855f7|999px|900px|282px|268px|172px|130px|28px|24px|220px|0deg|360deg|0\.55s|2\.4s|2000|compact|music|notify|mousemove)/g, '<span class="tok-str">$1</span>');
     }
 
     function startTyping() {
@@ -703,6 +944,7 @@ card.addEventListener("mousemove", (e) => {
       ctaOverlay.classList.remove("visible");
       progressFill.style.width = "0%";
       codeArea.innerHTML = '<span class="caret"></span>';
+      setupIslandCycle();
 
       const stepMs = Number(speedSelect.value);
       const codeText = activePreset.code;
@@ -732,6 +974,7 @@ card.addEventListener("mousemove", (e) => {
       ctaSub.textContent = activePreset.ctaSub;
       demoWrap.innerHTML = activePreset.demoHtml;
       setupHoloOrbit();
+      setupIslandCycle();
       startTyping();
     }
 
@@ -755,7 +998,7 @@ card.addEventListener("mousemove", (e) => {
       }
     });
 
-    loadPreset("day02");
+    loadPreset("day03");
   </script>
 </body>
 </html>
