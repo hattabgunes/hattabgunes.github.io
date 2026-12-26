@@ -1,16 +1,60 @@
-function getGpuInfo() {
+const scanBtn = document.getElementById("scanBtn");
+const scanBtnText = document.getElementById("scanBtnText");
+const scanProgressWrap = document.getElementById("scanProgressWrap");
+const scanStepLabel = document.getElementById("scanStepLabel");
+const scanPercent = document.getElementById("scanPercent");
+const scanFill = document.getElementById("scanFill");
+const fpRow = document.getElementById("fpRow");
+const fpHash = document.getElementById("fpHash");
+const verdictBanner = document.getElementById("verdictBanner");
+const verdictIcon = document.getElementById("verdictIcon");
+const verdictTitle = document.getElementById("verdictTitle");
+const verdictDesc = document.getElementById("verdictDesc");
+const verdictScore = document.getElementById("verdictScore");
+const grid = document.getElementById("scannerGrid");
+
+const PLACEHOLDERS = [
+  { icon: "fa-mobile-screen-button", label: "1. Cihaz & Uygulama Kimliği" },
+  { icon: "fa-microchip", label: "2. Ekran Kartı (GPU) Sızıntısı" },
+  { icon: "fa-battery-half", label: "3. Şarj Seviyesi Erişimi" },
+  { icon: "fa-memory", label: "4. RAM & İşlemci Bilgisi" },
+  { icon: "fa-key", label: "5. Tarayıcı İzinleri & Takip Koruması" },
+  { icon: "fa-globe", label: "6. Bölge, Çözünürlük & Ağ İzi" }
+];
+
+function renderPlaceholders() {
+  grid.innerHTML = "";
+  PLACEHOLDERS.forEach((p) => {
+    const card = document.createElement("article");
+    card.className = "info-card locked";
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-icon"><i class="fa-solid ${p.icon}"></i></div>
+        <span class="status-dot waiting">BEKLİYOR</span>
+      </div>
+      <div class="card-label">${p.label}</div>
+      <div class="card-value">Testi başlatın...</div>
+      <div class="card-why">Butona bastığınızda tarayıcınızın bu veriyi açık verip vermediği kontrol edilecek.</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function getGpuData() {
   try {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    if (!gl) return "WebGL Kapalı";
+    if (!gl) return { text: "WebGL Kapatılmış (Gizli)", exposed: false };
     const ext = gl.getExtension("WEBGL_debug_renderer_info");
     if (ext) {
-      const renderer = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
-      return renderer.replace(/ANGLE \((.+)\)/, "$1");
+      const raw = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "";
+      const clean = raw.replace(/ANGLE \((.+)\)/, "$1");
+      const isGeneric = /Apple GPU|Generic|SwiftShader/i.test(clean);
+      return { text: clean || "Standart GPU", exposed: !isGeneric };
     }
-    return gl.getParameter(gl.RENDERER) || "Standart GPU";
+    return { text: "Tarayıcı GPU modelini maskeliyor", exposed: false };
   } catch {
-    return "Gizlenmiş GPU";
+    return { text: "Korumalı", exposed: false };
   }
 }
 
@@ -34,7 +78,7 @@ function getCanvasFingerprint() {
     }
     return "#" + Math.abs(hash).toString(16).toUpperCase().padStart(8, "0");
   } catch {
-    return "#AF92C04E";
+    return "Engellendi (Korumalı)";
   }
 }
 
@@ -48,91 +92,183 @@ function detectOsBrowser() {
   else if (/Linux/.test(ua)) os = "Linux";
 
   let browser = "Tarayıcı";
-  if (/Edg\//.test(ua)) browser = "Microsoft Edge";
+  if (/Instagram/.test(ua)) browser = "Instagram İçi Tarayıcı";
+  else if (/Edg\//.test(ua)) browser = "Microsoft Edge";
   else if (/Chrome\//.test(ua) && !/Chromium/.test(ua)) browser = "Google Chrome";
   else if (/Safari\//.test(ua) && !/Chrome/.test(ua)) browser = "Apple Safari";
   else if (/Firefox\//.test(ua)) browser = "Mozilla Firefox";
-  if (/Instagram/.test(ua)) browser = "Instagram Uygulama İçi Tarayıcı";
 
   return `${os} • ${browser}`;
 }
 
-async function getBatteryStatus() {
+async function getBatteryData() {
   if (!navigator.getBattery) {
-    return "Tarayıcı Korumalı (Safari/iOS gizliyor)";
+    return { text: "Gizlendi (Tarayıcın pil verisini engelliyor)", exposed: false };
   }
   try {
     const bat = await navigator.getBattery();
     const level = Math.round(bat.level * 100);
     const state = bat.charging ? "Şarjda" : "Pil Kullanımda";
-    return `%${level} • ${state}`;
+    return { text: `%${level} • ${state}`, exposed: true };
   } catch {
-    return "Korumalı";
+    return { text: "Gizlendi (Korumalı)", exposed: false };
   }
 }
 
-async function renderScanner() {
-  document.getElementById("fpHash").textContent = getCanvasFingerprint();
+async function checkPermissionsAndDnt() {
+  const grantedList = [];
+  const names = [
+    { key: "geolocation", tr: "Konum" },
+    { key: "notifications", tr: "Bildirim" },
+    { key: "camera", tr: "Kamera" },
+    { key: "microphone", tr: "Mikrofon" }
+  ];
 
-  const batteryText = await getBatteryStatus();
-  const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Çekirdek İşlemci` : "Çok Çekirdekli";
-  const ram = navigator.deviceMemory ? `~${navigator.deviceMemory} GB+ RAM` : "Tarayıcı tarafından gizlendi";
+  if (navigator.permissions && navigator.permissions.query) {
+    for (const item of names) {
+      try {
+        const res = await navigator.permissions.query({ name: item.key });
+        if (res.state === "granted") grantedList.push(item.tr);
+      } catch {
+        // Bazı tarayıcılar kamera/mikrofon sorgusunu desteklemez
+      }
+    }
+  }
+
+  const dnt =
+    navigator.doNotTrack === "1" ||
+    window.doNotTrack === "1" ||
+    navigator.globalPrivacyControl === true;
+
+  if (grantedList.length > 0) {
+    return {
+      text: `Açık İzinler: ${grantedList.join(", ")}`,
+      exposed: true,
+      hasOpenPerms: true
+    };
+  }
+
+  if (!dnt) {
+    return {
+      text: "İzleme Koruması (Do Not Track) Kapalı",
+      exposed: true,
+      hasOpenPerms: false
+    };
+  }
+
+  return {
+    text: "Açık İzin Yok • Takip Koruması Aktif",
+    exposed: false,
+    hasOpenPerms: false
+  };
+}
+
+function wait(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function runPrivacyTest() {
+  scanBtn.disabled = true;
+  scanBtnText.textContent = "Cihazın Taranıyor...";
+  verdictBanner.hidden = true;
+  fpRow.hidden = true;
+  scanProgressWrap.hidden = false;
+  renderPlaceholders();
+
+  const steps = [
+    { pct: 18, msg: "Cihaz ve uygulama kimliği okunuyor..." },
+    { pct: 38, msg: "WebGL ekran kartı sızıntısı test ediliyor..." },
+    { pct: 58, msg: "Pil ve donanım belleği erişimi kontrol ediliyor..." },
+    { pct: 80, msg: "Tarayıcı izinleri ve takip koruması taranıyor..." },
+    { pct: 100, msg: "Gizlilik raporu oluşturuldu!" }
+  ];
+
+  const [battery, permData] = await Promise.all([
+    getBatteryData(),
+    checkPermissionsAndDnt()
+  ]);
+
+  const gpu = getGpuData();
+  const hasRamLeak = Boolean(navigator.deviceMemory);
+  const cores = navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency} Çekirdek` : "Gizli";
+  const ram = hasRamLeak ? `~${navigator.deviceMemory} GB+ RAM` : "RAM Gizlendi";
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const netInfo = conn
-    ? `${(conn.effectiveType || "4g").toUpperCase()} • ~${conn.downlink || "?"} Mbps`
-    : (navigator.onLine ? "Çevrimiçi Aktif Bağlantı" : "Çevrimdışı");
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Bilinmiyor";
-  const screenInfo = `${window.screen.width}×${window.screen.height} px (${window.devicePixelRatio || 1}x Piksel Yoğunluğu)`;
+  const netInfo = conn && conn.effectiveType ? `${conn.effectiveType.toUpperCase()} Bağlantı` : "Ağ Hızı Gizlendi";
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Standart";
+  const screenInfo = `${window.screen.width}×${window.screen.height} px`;
 
-  const items = [
+  for (const s of steps) {
+    scanStepLabel.textContent = s.msg;
+    scanPercent.textContent = `${s.pct}%`;
+    scanFill.style.width = `${s.pct}%`;
+    await wait(340);
+  }
+
+  const results = [
     {
-      icon: "fa-microchip",
-      label: "1. Cihaz & Tarayıcı Kimliğin",
+      icon: "fa-mobile-screen-button",
+      label: "1. Cihaz & Uygulama Kimliği",
       value: detectOsBrowser(),
-      why: "Siteye girdiğin an hangi cihazdan ve hangi uygulama içinden tıkladığın görünür."
+      exposed: true,
+      why: "Standart User-Agent bilgisi tüm web sitelerine otomatik gönderilir."
     },
     {
-      icon: "fa-display",
-      label: "2. Ekran Kartı (GPU) Modelin",
-      value: getGpuInfo(),
-      why: "WebGL çizim motoru sayesinde donanım modelin hiçbir izin sorulmadan okunur."
+      icon: "fa-microchip",
+      label: "2. Ekran Kartı (GPU) Sızıntısı",
+      value: gpu.text,
+      exposed: gpu.exposed,
+      why: gpu.exposed
+        ? "Tam ekran kartı modelin maskelenmeden sitelere açık görünüyor."
+        : "Tarayıcın gerçek GPU modelini başarıyla maskeliyor."
     },
     {
       icon: "fa-battery-half",
-      label: "3. Şarj Seviyen & Güç Durumu",
-      value: batteryText,
-      why: "Destekleyen tarayıcılarda siteler pil yüzdesini ve telefonun şarjda olup olmadığını görebilir."
+      label: "3. Şarj Seviyesi Erişimi",
+      value: battery.text,
+      exposed: battery.exposed,
+      why: battery.exposed
+        ? "Tarayıcın pil yüzdesini ve şarj durumunu sitelerin okumasına izin veriyor."
+        : "Harika! Tarayıcın pil seviyesi takibini engelliyor."
     },
     {
       icon: "fa-memory",
-      label: "4. İşlemci & Bellek Kapasiten",
+      label: "4. RAM & İşlemci Bilgisi",
       value: `${cores} • ${ram}`,
-      why: "Cihazının üst segment mi yoksa giriş seviyesi mi olduğunu tahmin etmek için kullanılır."
+      exposed: hasRamLeak,
+      why: hasRamLeak
+        ? "Bellek kapasiten cihaz parmak izi çıkarmak için okunabiliyor."
+        : "Tarayıcın bellek (RAM) miktarını sitelerden gizliyor."
+    },
+    {
+      icon: "fa-key",
+      label: "5. Tarayıcı İzinleri & Takip Koruması",
+      value: permData.text,
+      exposed: permData.exposed,
+      why: permData.exposed
+        ? "Tarayıcı ayarlarından 'İzleme Koruması / Do Not Track' özelliğini açman ve site izinlerini kontrol etmen önerilir."
+        : "Açık unutulmuş hassas izin bulunamadı ve takip koruması aktif."
     },
     {
       icon: "fa-globe",
-      label: "5. Saat Dilimin & Sistem Dilin",
-      value: `${tz} • ${navigator.language}`,
-      why: "Konum izni kapalı olsa bile saat dilimi ve IP üzerinden hangi bölgede olduğun anlaşılır."
-    },
-    {
-      icon: "fa-wifi",
-      label: "6. Ekran Boyutu & Ağ Hızın",
-      value: `${screenInfo} • ${netInfo}`,
-      why: "Ekranının tam çözünürlüğü ve anlık internet bant genişliğin saniyesinde ölçülür."
+      label: "6. Bölge, Çözünürlük & Ağ İzi",
+      value: `${tz} • ${screenInfo} • ${netInfo}`,
+      exposed: Boolean(conn && conn.effectiveType),
+      why: "Saat dilimi ve ekran boyutu sayfa uyumu için paylaşılır; ağ hızı ise bazı tarayıcılarda açıktır."
     }
   ];
 
-  const grid = document.getElementById("scannerGrid");
+  // Kartları sırayla aç
   grid.innerHTML = "";
-  items.forEach((item, idx) => {
+  results.forEach((item, idx) => {
     const card = document.createElement("article");
     card.className = "info-card";
     card.style.animationDelay = `${idx * 0.08}s`;
     card.innerHTML = `
       <div class="card-head">
         <div class="card-icon"><i class="fa-solid ${item.icon}"></i></div>
-        <span class="status-dot">AÇIK VERİ</span>
+        <span class="status-dot ${item.exposed ? "exposed" : "protected"}">
+          ${item.exposed ? "AÇIK VERİ" : "KORUMALI"}
+        </span>
       </div>
       <div class="card-label">${item.label}</div>
       <div class="card-value">${item.value}</div>
@@ -140,6 +276,32 @@ async function renderScanner() {
     `;
     grid.appendChild(card);
   });
+
+  fpHash.textContent = getCanvasFingerprint();
+  fpRow.hidden = false;
+
+  // Güvenlik Kararı: Hassas sızıntı sayısı (Cihaz User-Agent hariç diğer 5 kalemden kaçı açık?)
+  const sensitiveExposures = results.slice(1).filter((r) => r.exposed).length;
+  const isSafe = !permData.hasOpenPerms && sensitiveExposures <= 1;
+
+  verdictBanner.hidden = false;
+  if (isSafe) {
+    verdictBanner.className = "verdict-banner safe";
+    verdictIcon.innerHTML = '<i class="fa-solid fa-shield-check fa-shield-halved"></i>';
+    verdictTitle.textContent = "Güvendesin! Tarayıcın Hassas Verilerin Çoğunu Koruyor";
+    verdictDesc.textContent = "Tarayıcın pil durumu, bellek ve hassas donanım sızıntılarının büyük kısmını maskeliyor. Yine de bilmediğin linklere karşı dikkatli ol.";
+    verdictScore.textContent = `${6 - sensitiveExposures - 1}/5 Korumalı`;
+  } else {
+    verdictBanner.className = "verdict-banner warn";
+    verdictIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+    verdictTitle.textContent = "Tarayıcındaki İzinleri ve Gizlilik Ayarlarını Kontrol Et!";
+    verdictDesc.textContent = `Tarayıcın ${sensitiveExposures + 1} farklı cihaz ve takip verisini sitelere açık sunuyor. Tarayıcı Ayarları > Gizlilik ve Güvenlik > Site İzinleri kısmından izleme korumasını artırmanı öneririz.`;
+    verdictScore.textContent = `${sensitiveExposures + 1}/6 Açık Veri`;
+  }
+
+  scanBtn.disabled = false;
+  scanBtnText.textContent = "Tekrar Test Et";
 }
 
-renderScanner();
+scanBtn.addEventListener("click", runPrivacyTest);
+renderPlaceholders();

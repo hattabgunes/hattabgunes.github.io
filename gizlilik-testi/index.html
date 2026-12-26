@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siteler Senin Hakkında Ne Görüyor? | suncode.dev</title>
-  <meta name="description" content="Hiçbir izne onay vermesen bile girdiğin web sitelerinin 1 saniyede cihazın hakkında görebildiği bilgileri canlı test et." />
+  <title>Tarayıcı Gizlilik &amp; İzin Testi | suncode.dev</title>
+  <meta name="description" content="Tek tıkla tarayıcının sitelere hangi bilgileri açık verdiğini ve izin durumunu canlı test et." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <header class="topbar">
@@ -27,28 +27,57 @@
   <main class="container">
     <section class="hero">
       <div class="trust-pill">
-        <i class="fa-solid fa-shield-halved"></i>
-        <span>%100 Güvenli • Veriler hiçbir sunucuya gönderilmez, cihazında okunur</span>
+        <i class="fa-solid fa-lock"></i>
+        <span>%100 Güvenli • Veriler hiçbir yere kaydedilmez, kendi cihazında kontrol edilir</span>
       </div>
-      <h1>Bir siteye girdiğin <span class="accent">ilk 1 saniyede</span> senin hakkında görünenler:</h1>
+
+      <h1>Siteler senin hakkında <span class="accent">neleri görebiliyor?</span></h1>
       <p class="subtitle">
-        Hiçbir kamera, konum veya çerez iznine "Evet" dememiş olsan bile tarayıcın bu bilgileri her siteye otomatik sunar.
+        Aşağıdaki butona basarak tarayıcının web sitelerine otomatik sunduğu donanım izlerini ve izin durumunu canlı test et.
       </p>
-      <div class="fingerprint-box">
-        <span class="fp-label">TARAYICI PARMAK İZİ (CANVAS HASH)</span>
-        <code class="fp-code" id="fpHash">Hesaplanıyor...</code>
-        <span class="fp-note">Gizli sekmede olsan bile ekran kartının çizim farkından üretilen benzersiz kimlik.</span>
+
+      <!-- Üst Sonuç Kutusu (Tarama bitince açılır) -->
+      <div class="verdict-banner" id="verdictBanner" hidden>
+        <div class="verdict-icon" id="verdictIcon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="verdict-body">
+          <strong id="verdictTitle">Sonuç Başlığı</strong>
+          <p id="verdictDesc">Sonuç açıklaması</p>
+        </div>
+        <div class="verdict-score" id="verdictScore">0/6</div>
+      </div>
+
+      <!-- Tarama Kontrol Kutusu -->
+      <div class="scan-panel" id="scanPanel">
+        <button type="button" class="scan-btn" id="scanBtn">
+          <i class="fa-solid fa-radar fa-bullseye"></i>
+          <span id="scanBtnText">Cihazımı Şimdi Test Et</span>
+        </button>
+
+        <div class="scan-progress-wrap" id="scanProgressWrap" hidden>
+          <div class="scan-status-row">
+            <span id="scanStepLabel">Tarayıcı kontrol ediliyor...</span>
+            <span id="scanPercent">0%</span>
+          </div>
+          <div class="scan-track">
+            <div class="scan-fill" id="scanFill"></div>
+          </div>
+        </div>
+
+        <div class="fp-row" id="fpRow" hidden>
+          <span class="fp-label">TARAYICI PARMAK İZİN:</span>
+          <code class="fp-code" id="fpHash">#--------</code>
+        </div>
       </div>
     </section>
 
-    <section class="cards-grid" id="scannerGrid" aria-live="polite">
-      <!-- JS tarafından canlı doldurulur -->
-    </section>
+    <section class="cards-grid" id="scannerGrid" aria-live="polite"></section>
 
     <section class="cta-card">
       <div class="cta-text">
-        <h2>Bu tarz siber güvenlik ve yazılım içerikleri hoşuna gitti mi?</h2>
-        <p>Her hafta yeni interaktif araçlar, gizlilik testleri ve ücretsiz kaynak kodlar paylaşıyorum.</p>
+        <h2>Bu tarz siber güvenlik ve yazılım testleri hoşuna gitti mi?</h2>
+        <p>Yeni ücretsiz araçlar, gizlilik ipuçları ve günlük kaynak kodlar için Instagram'da takip etmeyi unutma.</p>
       </div>
       <div class="cta-actions">
         <a href="https://www.instagram.com/suncode.dev/" target="_blank" rel="noopener noreferrer" class="btn-ig">
@@ -63,6 +92,6 @@
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
