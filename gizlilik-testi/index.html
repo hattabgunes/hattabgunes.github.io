@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siteler Senin Hakkında Ne Görüyor? | suncode.dev</title>
+  <meta name="description" content="Hiçbir izne onay vermesen bile girdiğin web sitelerinin 1 saniyede cihazın hakkında görebildiği bilgileri canlı test et." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../gunluk-kod/" class="brand">
+        <span class="bracket">&lt;</span>suncode.dev<span class="bracket">/&gt;</span>
+      </a>
+      <a href="https://www.instagram.com/suncode.dev/" target="_blank" rel="noopener noreferrer" class="ig-btn">
+        <i class="fa-brands fa-instagram"></i>
+        <span>@suncode.dev</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="trust-pill">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>%100 Güvenli • Veriler hiçbir sunucuya gönderilmez, cihazında okunur</span>
+      </div>
+      <h1>Bir siteye girdiğin <span class="accent">ilk 1 saniyede</span> senin hakkında görünenler:</h1>
+      <p class="subtitle">
+        Hiçbir kamera, konum veya çerez iznine "Evet" dememiş olsan bile tarayıcın bu bilgileri her siteye otomatik sunar.
+      </p>
+      <div class="fingerprint-box">
+        <span class="fp-label">TARAYICI PARMAK İZİ (CANVAS HASH)</span>
+        <code class="fp-code" id="fpHash">Hesaplanıyor...</code>
+        <span class="fp-note">Gizli sekmede olsan bile ekran kartının çizim farkından üretilen benzersiz kimlik.</span>
+      </div>
+    </section>
+
+    <section class="cards-grid" id="scannerGrid" aria-live="polite">
+      <!-- JS tarafından canlı doldurulur -->
+    </section>
+
+    <section class="cta-card">
+      <div class="cta-text">
+        <h2>Bu tarz siber güvenlik ve yazılım içerikleri hoşuna gitti mi?</h2>
+        <p>Her hafta yeni interaktif araçlar, gizlilik testleri ve ücretsiz kaynak kodlar paylaşıyorum.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://www.instagram.com/suncode.dev/" target="_blank" rel="noopener noreferrer" class="btn-ig">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram'da Takip Et (@suncode.dev)</span>
+        </a>
+        <a href="../gunluk-kod/" class="btn-sec">
+          <i class="fa-solid fa-code"></i>
+          <span>Ücretsiz Kod Kütüphanesi</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
