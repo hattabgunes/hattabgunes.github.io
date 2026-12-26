@@ -508,6 +508,36 @@
       font-weight: 700;
     }
 
+    /* Click-to-enable audio prompt when browser blocks autoplay on first load */
+    .sound-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .sound-gate[hidden] { display: none; }
+    .sound-gate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--amber);
+      background: #0f172a;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 25px rgba(245, 158, 11, 0.25);
+    }
+    .sound-gate-btn i { color: var(--amber); font-size: 1.05rem; }
+
     /* Record mode */
     body.record-mode { background: #000; padding: 0; }
     body.record-mode .controls-panel { display: none; }
@@ -546,11 +576,21 @@
     </div>
 
     <div class="field">
-      <label for="speedSelect">Kart Geçiş Süresi</label>
+      <label for="voiceToggle">Seslendirme &amp; Efektler</label>
+      <select id="voiceToggle">
+        <option value="all" selected>Seslendirme + Efektler Açık</option>
+        <option value="voice">Sadece Karakter Sesi</option>
+        <option value="sfx">Sadece Geçiş Efektleri</option>
+        <option value="mute">Sessiz</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="speedSelect">Konuşma Hızı</label>
       <select id="speedSelect">
-        <option value="2400">Hızlı (~16 sn toplam — Keşfet İdeal)</option>
-        <option value="3100" selected>Normal (~21 sn toplam)</option>
-        <option value="4000">Yavaş (~26 sn — Rahat Okuma / Seslendirme)</option>
+        <option value="1.15">Hızlı (1.15x — Reels Keşfet Temposu)</option>
+        <option value="1.05" selected>Normal (1.05x — Doğal Akıcı)</option>
+        <option value="0.95">Sakin (0.95x)</option>
       </select>
     </div>
 
@@ -713,6 +753,14 @@
       <h2>Senin telefonunda şu an neler açık görünüyor?</h2>
       <p>Kendi cihazını test etmek için profildeki linke tıkla 👇<br />@suncode.dev</p>
     </div>
+
+    <!-- Autoplay Unlock Overlay -->
+    <div class="sound-gate" id="soundGate">
+      <button type="button" class="sound-gate-btn" id="soundGateBtn">
+        <i class="fa-solid fa-volume-high"></i>
+        <span>Sesli Başlatmak İçin Tıkla</span>
+      </button>
+    </div>
   </main>
 
   <script>
@@ -723,7 +771,8 @@
         title: "Cihaz & Uygulama Kimliğin",
         sample: "iPhone 15 Pro • Instagram İçi Tarayıcı",
         desc: "Linke tıkladığın salisede telefon modelin, işletim sistemin ve hangi uygulamadan geldiğin okunur.",
-        speech: "\"Linke dokunduğun an hangi telefondan girdiğini zaten biliyorlar.\""
+        speech: "\"Hiçbir izne evet demesen bile, hangi telefondan girdiğini ilk saniyede görüyorlar.\"",
+        audio: "audio/step-0.mp3"
       },
       {
         step: "BİLGİ 02 / 06",
@@ -731,7 +780,8 @@
         title: "Ekran Kartı (GPU) Modelin",
         sample: "Apple A17 GPU / NVIDIA RTX 4060",
         desc: "WebGL çizim motoru sayesinde cihazının içindeki ekran kartı modeli izin sorulmadan görünür.",
-        speech: "\"Telefonunun içindeki ekran kartı çipine kadar izin istemeden okunur!\""
+        speech: "\"Telefonunun içindeki ekran kartı modeline kadar izin istemeden okunur!\"",
+        audio: "audio/step-1.mp3"
       },
       {
         step: "BİLGİ 03 / 06",
@@ -739,7 +789,8 @@
         title: "Şarj Yüzden & Şarj Durumun",
         sample: "Pil: %18 • Şarjda Değil",
         desc: "Destekleyen tarayıcılarda siteler pil seviyeni ve şarjda olup olmadığını anlık takip edebilir.",
-        speech: "\"Hatta şarjının %18 kaldığını görüp aciliyet analizi bile yapabilirler.\""
+        speech: "\"Bazı tarayıcılarda şarjının yüzde kaç kaldığını ve şarjda olup olmadığını bile görürler.\"",
+        audio: "audio/step-2.mp3"
       },
       {
         step: "BİLGİ 04 / 06",
@@ -747,7 +798,8 @@
         title: "Yaklaşık Konumun & İnternetin",
         sample: "İstanbul • 4.5G • ~62 Mbps",
         desc: "GPS izni kapalı olsa bile IP adresin ve saat diliminden hangi şehirde olduğun tahmin edilir.",
-        speech: "\"Konum iznini kapatsan bile IP ve saat diliminden şehrin kabak gibi ortada.\""
+        speech: "\"Konum iznini kapatsan bile IP adresin ve saat diliminden şehrin ortadadır.\"",
+        audio: "audio/step-3.mp3"
       },
       {
         step: "BİLGİ 05 / 06",
@@ -755,7 +807,8 @@
         title: "Gizli Sekme Sökmez: Parmak İzi",
         sample: "Canvas ID: #8F4C91A2 (Benzersiz)",
         desc: "Çerezleri silsen veya gizli sekme açsan bile ekranının piksel çizim farkından seni yine tanırlar.",
-        speech: "\"Gizli sekme açtım sanma; tarayıcı parmak izinden seni yine tanıyorlar.\""
+        speech: "\"Gizli sekme açsan da kurtulamazsın; tarayıcı parmak iziyle seni yine tanırlar.\"",
+        audio: "audio/step-4.mp3"
       },
       {
         step: "BİLGİ 06 / 06",
@@ -763,9 +816,12 @@
         title: "Parmağının Duraksadığı Her Saniye",
         sample: "Kaydırma Hızı • Odak Süresi: 4.2 sn",
         desc: "Sayfanın neresinde duraksadığın, nereye dokunduğun ve okuma hızın milisaniyesiyle ölçülebilir.",
-        speech: "\"Peki senin telefonunda şu an neler görünüyor? Profildeki linkten kendin bak!\""
+        speech: "\"Ekranda parmağının nerede duraksadığı bile saniyesiyle ölçülür.\"",
+        audio: "audio/step-5.mp3"
       }
     ];
+
+    const CTA_AUDIO = "audio/cta.mp3";
 
     const floatingCard = document.getElementById("floatingCard");
     const fcIcon = document.getElementById("fcIcon");
@@ -779,61 +835,131 @@
     const miniChips = document.querySelectorAll(".mini-chip");
     const segFills = document.querySelectorAll(".story-seg > i");
 
+    const voiceToggle = document.getElementById("voiceToggle");
     const speedSelect = document.getElementById("speedSelect");
     const replayBtn = document.getElementById("replayBtn");
     const nextStepBtn = document.getElementById("nextStepBtn");
     const recordModeBtn = document.getElementById("recordModeBtn");
     const exitRecordBtn = document.getElementById("exitRecordBtn");
+    const soundGate = document.getElementById("soundGate");
+    const soundGateBtn = document.getElementById("soundGateBtn");
 
     let currentIdx = 0;
     let stepTimer = null;
-    let talkTimer = null;
     let progressTimer = null;
+    let activeAudio = new Audio();
+    let audioCtx = null;
+    let runToken = 0;
 
-    function showCard(idx) {
-      const item = CARDS[idx];
-      fcStep.textContent = item.step;
-      fcIcon.innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
-      fcTitle.textContent = item.title;
-      fcSample.textContent = item.sample;
-      fcDesc.textContent = item.desc;
-
-      // Re-trigger pop animation
-      floatingCard.classList.remove("pop");
-      void floatingCard.offsetWidth;
-      floatingCard.classList.add("pop");
-
-      // Update mini floating chips
-      miniChips.forEach((chip, i) => {
-        chip.classList.toggle("unlocked", i < idx);
-        chip.classList.toggle("current", i === idx);
-      });
-
-      // Speech & character gesture
-      speechBubble.textContent = item.speech;
-      speechBubble.classList.remove("bounce");
-      void speechBubble.offsetWidth;
-      speechBubble.classList.add("bounce");
-
-      charSvg.classList.remove("idle");
-      charSvg.classList.add("pointing");
-
-      clearTimeout(talkTimer);
-      talkTimer = setTimeout(() => {
-        charSvg.classList.add("idle");
-        charSvg.classList.remove("pointing");
-      }, 1500);
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
     }
 
-    function animateSegment(idx, durationMs) {
+    // Subtle sci-fi hologram card materialize whoosh/chime
+    function playCardSfx(isCta = false) {
+      const mode = voiceToggle.value;
+      if (mode === "mute" || mode === "voice") return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = isCta ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(isCta ? 340 : 240, now);
+      osc.frequency.exponentialRampToValueAtTime(isCta ? 680 : 520, now + 0.14);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.075, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    }
+
+    function stopCurrentAudio() {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+      activeAudio.onended = null;
+      charSvg.classList.add("idle");
+      charSvg.classList.remove("pointing");
+    }
+
+    function speakClip(src, token, onDone) {
+      const mode = voiceToggle.value;
+      const rate = Number(speedSelect.value) || 1.05;
+
+      if (mode === "mute" || mode === "sfx") {
+        charSvg.classList.remove("idle");
+        setTimeout(() => {
+          if (token === runToken) charSvg.classList.add("idle");
+        }, 1400);
+        const silentMs = Math.round(3100 / rate);
+        animateSegmentForCurrent(silentMs);
+        stepTimer = setTimeout(() => {
+          if (token === runToken) onDone();
+        }, silentMs);
+        return;
+      }
+
+      activeAudio = new Audio(src);
+      activeAudio.playbackRate = rate;
+
+      activeAudio.onloadedmetadata = () => {
+        if (token !== runToken) return;
+        const durMs = ((activeAudio.duration || 3.2) / rate) * 1000 + 260;
+        animateSegmentForCurrent(durMs);
+      };
+
+      activeAudio.onplay = () => {
+        if (token !== runToken) return;
+        soundGate.hidden = true;
+        charSvg.classList.remove("idle");
+      };
+
+      activeAudio.onended = () => {
+        if (token !== runToken) return;
+        charSvg.classList.add("idle");
+        charSvg.classList.remove("pointing");
+        stepTimer = setTimeout(() => {
+          if (token === runToken) onDone();
+        }, 260);
+      };
+
+      activeAudio.onerror = () => {
+        if (token !== runToken) return;
+        charSvg.classList.add("idle");
+        stepTimer = setTimeout(() => {
+          if (token === runToken) onDone();
+        }, 2800);
+      };
+
+      activeAudio.play().catch(() => {
+        // Browser requires 1 user click before playing sound
+        soundGate.hidden = false;
+        charSvg.classList.add("idle");
+      });
+    }
+
+    let activeSegIdx = -1;
+
+    function animateSegmentForCurrent(durationMs) {
       clearInterval(progressTimer);
+      if (activeSegIdx < 0 || activeSegIdx >= segFills.length) return;
       segFills.forEach((bar, i) => {
         bar.style.transition = "none";
-        bar.style.width = i < idx ? "100%" : "0%";
+        bar.style.width = i < activeSegIdx ? "100%" : "0%";
       });
 
-      const activeBar = segFills[idx];
-      if (!activeBar) return;
+      const activeBar = segFills[activeSegIdx];
       const start = performance.now();
       progressTimer = setInterval(() => {
         const pct = Math.min(100, ((performance.now() - start) / durationMs) * 100);
@@ -842,50 +968,112 @@
       }, 40);
     }
 
+    function showCardVisuals(idx) {
+      const item = CARDS[idx];
+      fcStep.textContent = item.step;
+      fcIcon.innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
+      fcTitle.textContent = item.title;
+      fcSample.textContent = item.sample;
+      fcDesc.textContent = item.desc;
+
+      floatingCard.classList.remove("pop");
+      void floatingCard.offsetWidth;
+      floatingCard.classList.add("pop");
+
+      miniChips.forEach((chip, i) => {
+        chip.classList.toggle("unlocked", i < idx);
+        chip.classList.toggle("current", i === idx);
+      });
+
+      speechBubble.textContent = item.speech;
+      speechBubble.classList.remove("bounce");
+      void speechBubble.offsetWidth;
+      speechBubble.classList.add("bounce");
+
+      charSvg.classList.add("pointing");
+      playCardSfx(false);
+    }
+
     function playStory() {
+      runToken += 1;
+      const myToken = runToken;
       clearTimeout(stepTimer);
       clearInterval(progressTimer);
+      stopCurrentAudio();
       ctaModal.classList.remove("visible");
       currentIdx = 0;
 
-      const stepMs = Number(speedSelect.value);
-
       function runStep() {
+        if (myToken !== runToken) return;
         if (currentIdx < CARDS.length) {
-          showCard(currentIdx, stepMs);
-          animateSegment(currentIdx, stepMs);
+          const idx = currentIdx;
+          activeSegIdx = idx;
+          showCardVisuals(idx);
           currentIdx += 1;
-          stepTimer = setTimeout(runStep, stepMs);
+          speakClip(CARDS[idx].audio, myToken, runStep);
         } else {
-          // Final CTA
+          activeSegIdx = -1;
+          segFills.forEach((b) => { b.style.width = "100%"; });
           miniChips.forEach((c) => {
             c.classList.remove("current");
             c.classList.add("unlocked");
           });
+          speechBubble.textContent = "\"Peki senin telefonunda şu an neler görünüyor? Profildeki linkten canlı test et!\"";
           charSvg.classList.add("pointing");
           ctaModal.classList.add("visible");
+          playCardSfx(true);
+          speakClip(CTA_AUDIO, myToken, () => {});
         }
       }
 
       runStep();
     }
 
-    replayBtn.addEventListener("click", playStory);
-    speedSelect.addEventListener("change", playStory);
+    soundGateBtn.addEventListener("click", () => {
+      soundGate.hidden = true;
+      ensureAudioCtx();
+      playStory();
+    });
+
+    replayBtn.addEventListener("click", () => {
+      soundGate.hidden = true;
+      ensureAudioCtx();
+      playStory();
+    });
+
+    voiceToggle.addEventListener("change", () => {
+      soundGate.hidden = true;
+      playStory();
+    });
+
+    speedSelect.addEventListener("change", () => {
+      soundGate.hidden = true;
+      playStory();
+    });
 
     nextStepBtn.addEventListener("click", () => {
+      soundGate.hidden = true;
+      ensureAudioCtx();
+      runToken += 1;
+      const myToken = runToken;
       clearTimeout(stepTimer);
       clearInterval(progressTimer);
+      stopCurrentAudio();
       if (currentIdx >= CARDS.length) {
         playStory();
       } else {
-        showCard(currentIdx);
-        segFills.forEach((b, i) => { b.style.width = i <= currentIdx ? "100%" : "0%"; });
+        const idx = currentIdx;
+        activeSegIdx = idx;
+        showCardVisuals(idx);
+        segFills.forEach((b, i) => { b.style.width = i <= idx ? "100%" : "0%"; });
         currentIdx += 1;
+        speakClip(CARDS[idx].audio, myToken, () => {});
       }
     });
 
     recordModeBtn.addEventListener("click", () => {
+      soundGate.hidden = true;
+      ensureAudioCtx();
       document.body.classList.add("record-mode");
       playStory();
     });
@@ -898,10 +1086,13 @@
       if (e.key === "Escape") document.body.classList.remove("record-mode");
       else if (e.code === "Space" && document.activeElement.tagName !== "INPUT") {
         e.preventDefault();
+        soundGate.hidden = true;
+        ensureAudioCtx();
         playStory();
       }
     });
 
+    charSvg.classList.add("idle");
     playStory();
   </script>
 </body>
