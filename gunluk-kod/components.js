@@ -50,10 +50,10 @@ const DAILY_COMPONENTS = [
 
   <!-- 3. Gelen Arama Modu -->
   <div class="di-layer di-call">
-    <div class="di-avatar">AY</div>
+    <div class="di-avatar">MG</div>
     <div class="di-caller">
       <span>iPhone • Gelen Arama</span>
-      <strong>Ahmet Yılmaz</strong>
+      <strong>Muhammed Güneş</strong>
     </div>
     <div class="di-call-btns">
       <span class="di-btn-decline">
