@@ -863,6 +863,46 @@ body.impact-shaking {
 .form-group input::placeholder,
 .form-group textarea::placeholder { color: var(--text-dim); opacity: 0.5; }
 
+.form-status {
+  display: none;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.form-status.visible { display: block; }
+.form-status.success {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+.form-status.info {
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  color: #bae6fd;
+}
+.form-status.error {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+.form-status .mailto-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+.form-status .mailto-fallback:hover {
+  background: rgba(0, 212, 255, 0.25);
+}
+
 /* ========= FOOTER ========= */
 .footer {
   position: relative;

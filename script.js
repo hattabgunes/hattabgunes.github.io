@@ -230,21 +230,91 @@ skillFills.forEach(el => skillObserver.observe(el));
 
 
 // ===========================
-//  CONTACT FORM
+//  CONTACT FORM (FormSubmit AJAX + Mailto Yedek)
 // ===========================
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const btn = this.querySelector('button[type="submit"]');
-  btn.innerHTML = '<i class="fas fa-check"></i> Gönderildi!';
-  btn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
-  btn.disabled = true;
-  setTimeout(() => {
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Gönder';
-    btn.style.background = '';
-    btn.disabled = false;
-    this.reset();
-  }, 3000);
-});
+const contactForm = document.getElementById('contactForm');
+const formStatus  = document.getElementById('formStatus');
+
+function setFormStatus(type, html) {
+  if (!formStatus) return;
+  formStatus.className = `form-status visible ${type}`;
+  formStatus.innerHTML = html;
+}
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const btn     = document.getElementById('contactSubmitBtn') || this.querySelector('button[type="submit"]');
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    const subject   = encodeURIComponent(`Portföy İletişim · ${name}`);
+    const body      = encodeURIComponent(`Gönderen: ${name} (${email})\n\nMesaj:\n${message}`);
+    const mailtoUrl = `mailto:gunesyazilim00@gmail.com?subject=${subject}&body=${body}`;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
+    setFormStatus('info', 'Mesajınız <strong>gunesyazilim00@gmail.com</strong> adresine iletiliyor...');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/gunesyazilim00@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portföy Sitenizden Yeni Mesaj - ${name}`,
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isOk = response.ok && (data.success === true || data.success === 'true');
+      const needsActivation =
+        typeof data.message === 'string' &&
+        data.message.toLowerCase().includes('activation');
+
+      if (isOk) {
+        btn.innerHTML = '<i class="fas fa-check"></i> Gönderildi!';
+        btn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
+        setFormStatus(
+          'success',
+          '<i class="fas fa-check-circle"></i> Mesajınız başarıyla <strong>gunesyazilim00@gmail.com</strong> adresine gönderildi!'
+        );
+        this.reset();
+      } else if (needsActivation) {
+        btn.innerHTML = '<i class="fas fa-envelope-open-text"></i> Onay Bekliyor';
+        setFormStatus(
+          'info',
+          `İlk gönderim için <strong>gunesyazilim00@gmail.com</strong> adresine FormSubmit aktivasyon e-postası gönderildi (kutunuzdaki onay linkine bir kez tıklamanız yeterlidir).<br/>` +
+            `<a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> Doğrudan E-posta Uygulamasıyla Gönder</a>`
+        );
+      } else {
+        throw new Error(data.message || 'Sunucu yanıt vermedi');
+      }
+    } catch (_) {
+      btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Yedek Gönderim';
+      setFormStatus(
+        'error',
+        `Otomatik sunucu yanıt vermedi. Mesajınızı tek tıkla e-posta uygulamanız üzerinden gönderebilirsiniz:<br/>` +
+          `<a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> E-posta Uygulamasında Aç (gunesyazilim00@gmail.com)</a>`
+      );
+    } finally {
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Gönder';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3500);
+    }
+  });
+}
 
 
 // ===========================
