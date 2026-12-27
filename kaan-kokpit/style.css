@@ -37,14 +37,256 @@ html, body {
   cursor: grab;
 }
 
-#cockpitCanvasWrap:active {
-  cursor: grabbing;
-}
+#cockpitCanvasWrap:active { cursor: grabbing; }
 
 #cockpitCanvasWrap canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
+}
+
+/* ASELSAN TULGAR Helmet Visor Overlay */
+.tulgar-visor {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  animation: visorBoot 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tulgar-visor[hidden] { display: none; }
+
+@keyframes visorBoot {
+  0% { opacity: 0; transform: scale(1.06); filter: brightness(2); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+
+.visor-glass-rim {
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 65px rgba(16, 185, 129, 0.28),
+    inset 0 0 18px rgba(56, 189, 248, 0.35);
+  border-radius: 24px;
+  border: 1.5px solid rgba(52, 211, 153, 0.32);
+}
+
+.visor-hex-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    radial-gradient(circle at center, transparent 52%, rgba(16, 185, 129, 0.38) 100%),
+    repeating-linear-gradient(0deg, rgba(52, 211, 153, 0.18) 0px, transparent 1px, transparent 4px);
+}
+
+.visor-top-telemetry {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.visor-mode-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(6, 28, 24, 0.82);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  font-family: "Fira Code", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.visor-coords {
+  font-family: "Fira Code", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: rgba(110, 231, 183, 0.9);
+}
+
+.visor-reticle {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #34d399;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.6));
+  transition: color 0.2s ease;
+}
+
+.visor-reticle.locked {
+  color: #ef4444;
+  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.85));
+}
+
+.visor-lock-label {
+  font-family: "Fira Code", monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(4, 15, 14, 0.72);
+}
+
+/* Through-Hull 3D Synthetic Targets */
+.tulgar-targets {
+  position: absolute;
+  inset: 0;
+}
+
+.tulgar-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.15s ease;
+}
+
+.tt-box {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #34d399;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+  position: relative;
+}
+
+.tulgar-target.hostile .tt-box {
+  border-color: #ef4444;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.75);
+}
+
+.tulgar-target.warn .tt-box {
+  border-color: #fbbf24;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.75);
+}
+
+.tt-label {
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(4, 12, 18, 0.85);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  font-family: "Fira Code", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #a7f3d0;
+  white-space: nowrap;
+}
+
+.tulgar-target.hostile .tt-label {
+  border-color: rgba(239, 68, 68, 0.7);
+  color: #fecaca;
+}
+
+.tulgar-target.warn .tt-label {
+  border-color: rgba(251, 191, 36, 0.7);
+  color: #fde68a;
+}
+
+/* TULGAR Floating Activation CTA Button */
+.tulgar-activate-btn {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 114px);
+  transform: translateX(-50%);
+  z-index: 21;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(52, 211, 153, 0.7);
+  background: linear-gradient(135deg, rgba(6, 36, 32, 0.92), rgba(10, 22, 38, 0.94));
+  color: #ecfdf5;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(16, 185, 129, 0.3);
+  transition: all 0.22s ease;
+}
+
+.tulgar-activate-btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.tulgar-activate-btn.active {
+  background: linear-gradient(135deg, #059669, #0284c7);
+  border-color: #6ee7b7;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.55);
+}
+
+.tulgar-visor-icon {
+  display: grid;
+  place-items: center;
+  color: #34d399;
+}
+
+.tulgar-activate-btn.active .tulgar-visor-icon {
+  color: #ffffff;
+}
+
+.tulgar-tag {
+  font-family: "Fira Code", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.18);
+  color: #6ee7b7;
+}
+
+.tulgar-activate-btn.active .tulgar-tag {
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+/* Gyro Calibration Mini Bar */
+.gyro-calib-bar {
+  position: fixed;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+}
+
+.gyro-calib-bar[hidden] { display: none; }
+
+.calib-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  background: rgba(8, 13, 25, 0.86);
+  color: #fde68a;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
 }
 
 /* Afterburner Boost Screen Edge Glow */
@@ -58,9 +300,7 @@ html, body {
   transition: opacity 0.35s ease;
 }
 
-.ab-vignette.active {
-  opacity: 1;
-}
+.ab-vignette.active { opacity: 1; }
 
 /* Top Bar */
 .hud-topbar {
@@ -76,9 +316,7 @@ html, body {
   pointer-events: none;
 }
 
-.hud-topbar > * {
-  pointer-events: auto;
-}
+.hud-topbar > * { pointer-events: auto; }
 
 .brand-pill {
   display: inline-flex;
@@ -153,19 +391,19 @@ html, body {
 /* Swipe Hint */
 .swipe-hint {
   position: fixed;
-  top: 72px;
+  top: 66px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 15;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 15px;
+  padding: 7px 14px;
   border-radius: 999px;
   background: rgba(8, 13, 25, 0.82);
   border: 1px solid rgba(56, 189, 248, 0.4);
   backdrop-filter: blur(8px);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #e2e8f0;
   white-space: nowrap;
@@ -173,9 +411,7 @@ html, body {
   transition: opacity 0.4s ease;
 }
 
-.swipe-hint.hidden {
-  opacity: 0;
-}
+.swipe-hint.hidden { opacity: 0; }
 
 .swipe-hand {
   color: var(--cyan);
@@ -254,9 +490,7 @@ html, body {
   border-color: var(--amber);
   box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
 }
-.hotspot.amber .hotspot-ring::after {
-  border-color: rgba(245, 158, 11, 0.55);
-}
+.hotspot.amber .hotspot-ring::after { border-color: rgba(245, 158, 11, 0.55); }
 .hotspot.amber .hotspot-tag {
   border-color: rgba(245, 158, 11, 0.5);
   color: #fde68a;
@@ -266,7 +500,7 @@ html, body {
 .info-sheet {
   position: fixed;
   left: 50%;
-  bottom: 128px;
+  bottom: 172px;
   transform: translateX(-50%);
   width: min(92vw, 410px);
   z-index: 25;
@@ -338,7 +572,6 @@ html, body {
   font-weight: 700;
   cursor: pointer;
 }
-
 .sheet-action-btn[hidden] { display: none; }
 
 /* Bottom Control Dock */
@@ -417,9 +650,7 @@ html, body {
   color: var(--cyan);
 }
 
-.tool-btn.accent-fire i {
-  color: var(--amber);
-}
+.tool-btn.accent-fire i { color: var(--amber); }
 
 .tool-btn.active {
   background: rgba(245, 158, 11, 0.22);
@@ -431,7 +662,9 @@ html, body {
 body.story-mode .hud-topbar,
 body.story-mode .cockpit-dock,
 body.story-mode .swipe-hint,
-body.story-mode .info-sheet {
+body.story-mode .info-sheet,
+body.story-mode .tulgar-activate-btn,
+body.story-mode .gyro-calib-bar {
   display: none !important;
 }
 
@@ -450,9 +683,7 @@ body.story-mode .info-sheet {
   cursor: pointer;
 }
 .story-exit-btn[hidden],
-.story-badge[hidden] {
-  display: none;
-}
+.story-badge[hidden] { display: none; }
 
 .story-badge {
   position: fixed;
@@ -468,7 +699,7 @@ body.story-mode .info-sheet {
   border: 1px solid rgba(245, 158, 11, 0.5);
   backdrop-filter: blur(8px);
   font-family: "Fira Code", monospace;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   color: #fff;
 }
