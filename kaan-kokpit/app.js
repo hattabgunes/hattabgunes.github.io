@@ -418,10 +418,10 @@
     prevX = x;
     prevY = y;
 
-    // Dragging finger left/right rotates head naturally across cockpit
-    const sens = 0.0034;
-    velYaw = dx * sens;
-    velPitch = dy * sens;
+    // Dragging/turning left looks LEFT (+yaw), dragging/turning right looks RIGHT (-yaw)
+    const sens = 0.0036;
+    velYaw = -dx * sens;
+    velPitch = -dy * sens;
     targetYaw += velYaw;
     targetPitch += velPitch;
     clampTargets();
@@ -531,21 +531,43 @@
     playBeep(920, 0.14);
   }
 
-  // Mobile Gyroscope (360° Phone Tilt Sensor)
-  let baseGamma = null;
-  let baseBeta = null;
+  // Mobile Gyroscope (True 3D W3C Quaternion — Zero Gimbal Lock, True Left/Right/Up/Down!)
+  let baseInvQuat = null;
+  const gyroZee = new THREE.Vector3(0, 0, 1);
+  const gyroEuler = new THREE.Euler();
+  const gyroQ0 = new THREE.Quaternion();
+  const gyroQ1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+  const relEuler = new THREE.Euler(0, 0, 0, "YXZ");
+
+  function deviceOrientationToQuat(alphaDeg, betaDeg, gammaDeg) {
+    const orientAngle = (screen.orientation && typeof screen.orientation.angle === "number")
+      ? screen.orientation.angle
+      : (window.orientation || 0);
+    const alpha = THREE.MathUtils.degToRad(alphaDeg || 0);
+    const beta = THREE.MathUtils.degToRad(betaDeg || 0);
+    const gamma = THREE.MathUtils.degToRad(gammaDeg || 0);
+    const orient = THREE.MathUtils.degToRad(orientAngle);
+
+    gyroEuler.set(beta, alpha, -gamma, "YXZ");
+    const q = new THREE.Quaternion().setFromEuler(gyroEuler);
+    q.multiply(gyroQ1);
+    q.multiply(gyroQ0.setFromAxisAngle(gyroZee, -orient));
+    return q;
+  }
 
   function handleOrientation(e) {
     if (!isGyroEnabled || isDragging || isStoryTour) return;
-    if (e.gamma === null || e.beta === null) return;
-    if (baseGamma === null) {
-      baseGamma = e.gamma;
-      baseBeta = e.beta;
+    if (e.beta === null && e.gamma === null && e.alpha === null) return;
+
+    const curQ = deviceOrientationToQuat(e.alpha, e.beta, e.gamma);
+    if (!baseInvQuat) {
+      baseInvQuat = curQ.clone().invert();
     }
-    const dGamma = THREE.MathUtils.degToRad(e.gamma - baseGamma);
-    const dBeta = THREE.MathUtils.degToRad(e.beta - baseBeta);
-    targetYaw = -dGamma * 1.35;
-    targetPitch = dBeta * 0.85 - 0.05;
+    const relQ = baseInvQuat.clone().multiply(curQ);
+    relEuler.setFromQuaternion(relQ, "YXZ");
+
+    targetYaw = relEuler.y * 1.15;
+    targetPitch = relEuler.x * 1.05 - 0.04;
     clampTargets();
     updateLookPillsFromYaw();
   }
@@ -569,8 +591,7 @@
       }
     }
 
-    baseGamma = null;
-    baseBeta = null;
+    baseInvQuat = null;
     isGyroEnabled = true;
     gyroBtn.classList.add("active");
     window.addEventListener("deviceorientation", handleOrientation);
