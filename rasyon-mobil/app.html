@@ -7,7 +7,7 @@
   <meta name="description" content="FarmAsistan: Tek tıkla fotoğraftan bitki bilgilerini, toprak ve hastalık analizini öğrenin; büyükbaş ve küçükbaş hayvanlar için yapay zekâ destekli bilimsel rasyon reçeteleri oluşturun." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="app.css?v=20261218_3" />
+  <link rel="stylesheet" href="app.css?v=20261227" />
 </head>
 <body class="portal-locked">
 
@@ -25,7 +25,9 @@
       <a href="../index.html#projects" class="portal-back">
         <i class="fas fa-arrow-left"></i> Portföye Dön
       </a>
-      <span class="portal-badge"><i class="fas fa-wand-magic-sparkles"></i> Gemini AI · Bitki Tanıma · Akıllı Rasyon</span>
+      <a href="https://play.google.com/store/apps/details?id=com.hattab00.rasyonmobil" target="_blank" rel="noopener noreferrer" class="portal-badge portal-play-link">
+        <i class="fab fa-google-play"></i> Google Play'de Yayında · Hemen İndir
+      </a>
     </div>
 
     <div class="portal-stage">
@@ -70,6 +72,10 @@
       <p class="portal-hint">
         <i class="fas fa-cube"></i> Uygulamanın içine girip yapay zekâ modüllerini keşfetmek için telefona dokunun
       </p>
+      <a href="https://play.google.com/store/apps/details?id=com.hattab00.rasyonmobil" target="_blank" rel="noopener noreferrer" class="gplay-btn gplay-portal">
+        <i class="fab fa-google-play"></i>
+        <span><small>Android için</small><strong>Google Play'den İndir</strong></span>
+      </a>
     </div>
   </div>
 
@@ -94,9 +100,14 @@
           <a href="#livestock">Sürü &amp; Stok</a>
           <a href="#admin">Pro &amp; Admin</a>
         </nav>
-        <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Girişi Tekrar İzle">
-          <i class="fas fa-cube"></i> <span>3D Giriş</span>
-        </button>
+        <div class="nav-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.hattab00.rasyonmobil" target="_blank" rel="noopener noreferrer" class="nav-play-btn" title="Google Play'den İndir">
+            <i class="fab fa-google-play"></i> <span>İndir</span>
+          </a>
+          <button type="button" class="replay-btn" id="replayPortalBtn" title="3D Girişi Tekrar İzle">
+            <i class="fas fa-cube"></i> <span>3D Giriş</span>
+          </button>
+        </div>
       </div>
       <nav class="mobile-section-bar" aria-label="Mobil Bölüm Gezinmesi">
         <a href="#overview" class="active"><i class="fas fa-house"></i> Ana Merkez</a>
@@ -162,6 +173,13 @@
             <button type="button" class="tab-btn active" data-key="overview-home" data-screen="home" data-caption="Renk Kodlu Ana Menü ve Canlı Çiftlik Özeti">Ana Merkez</button>
             <button type="button" class="tab-btn" data-key="overview-login" data-screen="login" data-caption="Firebase E-posta + Google ile Güvenli Hızlı Giriş">Güvenli Giriş</button>
             <button type="button" class="tab-btn" data-key="overview-feeding" data-screen="feeding" data-caption="Sabah, Öğle, Akşam Yem Verme Saati Hatırlatıcıları">Yem Saati</button>
+          </div>
+
+          <div class="store-cta-row">
+            <a href="https://play.google.com/store/apps/details?id=com.hattab00.rasyonmobil" target="_blank" rel="noopener noreferrer" class="gplay-btn">
+              <i class="fab fa-google-play"></i>
+              <span><small>Google Play'de Yayında</small><strong>FarmAsistan'ı Hemen İndir</strong></span>
+            </a>
           </div>
         </div>
 
@@ -456,6 +474,7 @@
       <div class="container footer-inner">
         <p><strong>FarmAsistan</strong> · Muhammed Hattab Güneş</p>
         <div class="footer-links">
+          <a href="https://play.google.com/store/apps/details?id=com.hattab00.rasyonmobil" target="_blank" rel="noopener noreferrer"><i class="fab fa-google-play"></i> Google Play</a>
           <a href="../index.html#projects"><i class="fas fa-arrow-left"></i> Portföye Dön</a>
           <a href="../saglikli-yasam-kocu/app.html"><i class="fas fa-heartbeat"></i> FitLab</a>
         </div>
