@@ -418,10 +418,10 @@
     prevX = x;
     prevY = y;
 
-    // Dragging/turning left looks LEFT (+yaw), dragging/turning right looks RIGHT (-yaw)
+    // Natural 1:1 touch-grab drag direction
     const sens = 0.0036;
-    velYaw = -dx * sens;
-    velPitch = -dy * sens;
+    velYaw = dx * sens;
+    velPitch = dy * sens;
     targetYaw += velYaw;
     targetPitch += velPitch;
     clampTargets();
