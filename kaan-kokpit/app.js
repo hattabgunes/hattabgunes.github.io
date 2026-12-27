@@ -566,7 +566,7 @@
     const relQ = baseInvQuat.clone().multiply(curQ);
     relEuler.setFromQuaternion(relQ, "YXZ");
 
-    targetYaw = relEuler.y * 1.15;
+    targetYaw = -relEuler.y * 1.2 + relEuler.z * 0.45;
     targetPitch = relEuler.x * 1.05 - 0.04;
     clampTargets();
     updateLookPillsFromYaw();
