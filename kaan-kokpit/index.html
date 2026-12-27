@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KAAN 3D İnteraktif Kokpit Simülatörü | suncode.dev</title>
+  <meta name="description" content="Milli Muharip Uçak KAAN'ın 5. nesil kokpitinin içine gir! Parmağınla veya telefonunu sağa-sola çevirerek 3D kokpiti keşfet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D WebGL Panorama Stage -->
+  <div id="cockpitCanvasWrap" aria-label="KAAN 3D Kokpit Görünümü"></div>
+
+  <!-- Projected 3D Interactive Hotspots Layer -->
+  <div class="hotspots-layer" id="hotspotsLayer"></div>
+
+  <!-- Afterburner Screen Edge Vignette -->
+  <div class="ab-vignette" id="abVignette"></div>
+
+  <!-- Top Tactical Bar -->
+  <header class="hud-topbar" id="hudTopbar">
+    <a href="../index.html" class="brand-pill" aria-label="Ana sayfaya dön">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>&lt;suncode.dev/&gt;</span>
+    </a>
+
+    <div class="yaw-compass" aria-hidden="true">
+      <span class="compass-lbl">SOL</span>
+      <div class="compass-track">
+        <div class="compass-dot" id="compassDot"></div>
+      </div>
+      <span class="compass-lbl">SAĞ</span>
+    </div>
+
+    <a href="https://www.instagram.com/suncode.dev/" target="_blank" rel="noopener noreferrer" class="ig-follow-pill">
+      <i class="fa-brands fa-instagram"></i>
+      <span>Takip Et</span>
+    </a>
+  </header>
+
+  <!-- Initial Drag / Swipe Onboarding Hint -->
+  <div class="swipe-hint" id="swipeHint">
+    <div class="swipe-hand">
+      <i class="fa-solid fa-arrows-left-right"></i>
+    </div>
+    <span>Parmağınla sağa-sola kaydır veya noktalara dokun</span>
+  </div>
+
+  <!-- Hotspot Detail Popup Card -->
+  <aside class="info-sheet" id="infoSheet" hidden>
+    <div class="sheet-header">
+      <span class="sheet-tag" id="sheetTag">AVİYONİK SİSTEM</span>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Kapat">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <h2 class="sheet-title" id="sheetTitle">Sistem Başlığı</h2>
+    <p class="sheet-desc" id="sheetDesc">Sistem açıklaması</p>
+    <button type="button" class="sheet-action-btn" id="sheetActionBtn" hidden></button>
+  </aside>
+
+  <!-- Bottom Mobile Control Dock -->
+  <nav class="cockpit-dock" id="cockpitDock" aria-label="Kokpit Kontrolleri">
+    <!-- Quick Look Row -->
+    <div class="look-row">
+      <button type="button" class="look-btn" data-look="left">
+        <i class="fa-solid fa-angle-left"></i>
+        <span>Sol Kanat &amp; Gaz</span>
+      </button>
+      <button type="button" class="look-btn active" data-look="center">
+        <i class="fa-solid fa-crosshairs"></i>
+        <span>Ön HUD</span>
+      </button>
+      <button type="button" class="look-btn" data-look="right">
+        <span>Lövye &amp; Sağ</span>
+        <i class="fa-solid fa-angle-right"></i>
+      </button>
+    </div>
+
+    <!-- Action & Sensor Buttons Row -->
+    <div class="tools-row">
+      <button type="button" class="tool-btn" id="modeToggleBtn" title="Gündüz / Gece Modu">
+        <i class="fa-solid fa-moon"></i>
+        <span>Gece Modu</span>
+      </button>
+      <button type="button" class="tool-btn" id="gyroBtn" title="Telefonu çevirerek bak">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>360° Sensör</span>
+      </button>
+      <button type="button" class="tool-btn accent-fire" id="afterburnerBtn" title="Art yakıcıyı ateşle">
+        <i class="fa-solid fa-fire"></i>
+        <span>Art Yakıcı</span>
+      </button>
+      <button type="button" class="tool-btn" id="lockBtn" title="AESA Radar Hedef Kilidi">
+        <i class="fa-solid fa-bullseye"></i>
+        <span>Radar Kilit</span>
+      </button>
+      <button type="button" class="tool-btn" id="storyTourBtn" title="Otomatik Story Kayıt Turu">
+        <i class="fa-solid fa-video"></i>
+        <span>Story Turu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Subtle Exit Button in Story Record Mode -->
+  <button type="button" class="story-exit-btn" id="storyExitBtn" hidden>
+    Turdan Çık (ESC)
+  </button>
+
+  <!-- Story Mode Minimal Watermark -->
+  <div class="story-badge" id="storyBadge" hidden>
+    <span class="story-dot"></span>
+    <span>KAAN 3D İNTERAKTİF KOKPİT • @SUNCODE.DEV</span>
+  </div>
+
+  <!-- Loading Splash -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <strong>KAAN 3D KOKPİT YÜKLENİYOR</strong>
+      <span>Panoramik aviyonik sistemler hazırlanıyor...</span>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

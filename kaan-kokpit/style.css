@@ -1,0 +1,535 @@
+:root {
+  --bg: #04070f;
+  --glass: rgba(8, 13, 25, 0.78);
+  --glass-strong: rgba(8, 13, 25, 0.92);
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --green: #34d399;
+  --red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+
+#cockpitCanvasWrap {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#cockpitCanvasWrap:active {
+  cursor: grabbing;
+}
+
+#cockpitCanvasWrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Afterburner Boost Screen Edge Glow */
+.ab-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: radial-gradient(circle at center, transparent 52%, rgba(245, 158, 11, 0.28) 100%);
+  transition: opacity 0.35s ease;
+}
+
+.ab-vignette.active {
+  opacity: 1;
+}
+
+/* Top Bar */
+.hud-topbar {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-topbar > * {
+  pointer-events: auto;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Fira Code", monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.yaw-compass {
+  flex: 1;
+  max-width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.compass-lbl {
+  font-family: "Fira Code", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.compass-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.compass-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+  transform: translate(-50%, -50%);
+}
+
+.ig-follow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(221, 42, 123, 0.35);
+}
+
+/* Swipe Hint */
+.swipe-hint {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(8, 13, 25, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  backdrop-filter: blur(8px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.swipe-hint.hidden {
+  opacity: 0;
+}
+
+.swipe-hand {
+  color: var(--cyan);
+  animation: sway 1.5s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+}
+
+/* 3D Projected Hotspots */
+.hotspots-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 0.2s ease;
+}
+
+.hotspot-ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(8, 13, 25, 0.78);
+  border: 2px solid var(--cyan);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.75rem;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+  position: relative;
+}
+
+.hotspot-ring::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  animation: pingRing 1.9s ease-out infinite;
+}
+
+@keyframes pingRing {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.hotspot-tag {
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(8, 13, 25, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  backdrop-filter: blur(6px);
+  color: #f1f5f9;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.hotspot.amber .hotspot-ring {
+  border-color: var(--amber);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+}
+.hotspot.amber .hotspot-ring::after {
+  border-color: rgba(245, 158, 11, 0.55);
+}
+.hotspot.amber .hotspot-tag {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+}
+
+/* Detail Sheet */
+.info-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 128px;
+  transform: translateX(-50%);
+  width: min(92vw, 410px);
+  z-index: 25;
+  background: var(--glass-strong);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 18px;
+  padding: 16px 18px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  animation: sheetUp 0.25s ease;
+}
+
+.info-sheet[hidden] { display: none; }
+
+@keyframes sheetUp {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.sheet-tag {
+  font-family: "Fira Code", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+}
+
+.sheet-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sheet-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.sheet-desc {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+
+.sheet-action-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sheet-action-btn[hidden] { display: none; }
+
+/* Bottom Control Dock */
+.cockpit-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(95vw, 500px);
+  z-index: 20;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 9px;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.look-row {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1fr;
+  gap: 6px;
+}
+
+.look-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.look-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #fff;
+}
+
+.tools-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 4px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tool-btn i {
+  font-size: 0.88rem;
+  color: var(--cyan);
+}
+
+.tool-btn.accent-fire i {
+  color: var(--amber);
+}
+
+.tool-btn.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: var(--amber);
+  color: #fff;
+}
+
+/* Story Showcase Mode */
+body.story-mode .hud-topbar,
+body.story-mode .cockpit-dock,
+body.story-mode .swipe-hint,
+body.story-mode .info-sheet {
+  display: none !important;
+}
+
+.story-exit-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 40;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.story-exit-btn[hidden],
+.story-badge[hidden] {
+  display: none;
+}
+
+.story-badge {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 10, 20, 0.68);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  backdrop-filter: blur(8px);
+  font-family: "Fira Code", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.story-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+
+/* Loader */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #04070f;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.4s ease;
+}
+
+.loader-overlay.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(56, 189, 248, 0.2);
+  border-top-color: var(--cyan);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loader-box strong {
+  font-family: "Fira Code", monospace;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+}
+
+.loader-box span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 400px) {
+  .brand-pill span { display: none; }
+  .hotspot-tag { font-size: 0.62rem; padding: 3px 7px; }
+}
