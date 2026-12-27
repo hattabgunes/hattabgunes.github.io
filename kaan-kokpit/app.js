@@ -16,7 +16,6 @@
 
   const gyroCalibBar = document.getElementById("gyroCalibBar");
   const gyroCenterBtn = document.getElementById("gyroCenterBtn");
-  const gyroFlipBtn = document.getElementById("gyroFlipBtn");
 
   const infoSheet = document.getElementById("infoSheet");
   const sheetTag = document.getElementById("sheetTag");
@@ -692,88 +691,104 @@
     playBeep(920, 0.14);
   }
 
-  // UNIVERSAL BROWSER-INDEPENDENT GYROSCOPE ENGINE (DeviceMotionEvent.rotationRate MEMS Hardware Angular Velocity!)
-  // Unlike DeviceOrientationEvent.alpha (which reverses between Chrome magnetometer and Instagram WebView),
-  // physical MEMS rotationRate (deg/s around device X, Y, Z) follows identical right-hand-rule physics in EVERY browser!
-  let lastMotionTs = 0;
-  let deviceTiltBetaRad = THREE.MathUtils.degToRad(70); // upright default
-  let receivedRotationRate = false;
-  let gyroInvertSign = Number(localStorage.getItem("kaan_gyro_sign")) || 1;
-
-  // Fallback orientation tracker ONLY if device has no MEMS devicemotion rotationRate
-  let fallbackBaseAlpha = null;
-  let fallbackBaseBeta = null;
-
-  function handleDeviceOrientationForTilt(e) {
-    if (typeof e.beta === "number") {
-      deviceTiltBetaRad = THREE.MathUtils.degToRad(Math.max(10, Math.min(150, e.beta)));
-    }
-    // Fallback only when devicemotion.rotationRate isn't firing
-    if (!receivedRotationRate && isGyroEnabled && !isDragging && !isStoryTour && e.alpha !== null) {
-      if (fallbackBaseAlpha === null) {
-        fallbackBaseAlpha = e.alpha;
-        fallbackBaseBeta = e.beta || 70;
-      }
-      let dAlpha = e.alpha - fallbackBaseAlpha;
-      if (dAlpha > 180) dAlpha -= 360;
-      if (dAlpha < -180) dAlpha += 360;
-      const dBeta = (e.beta || 70) - fallbackBaseBeta;
-      targetYaw = THREE.MathUtils.degToRad(dAlpha) * gyroInvertSign;
-      targetPitch = THREE.MathUtils.degToRad(dBeta) * 0.85 - 0.04;
-      clampTargets();
-      updateLookPillsFromYaw();
-    }
+  // Clean 3D World-Direction Gyroscope (Rebuilt from Scratch)
+  // Right -> Right, Left -> Left, Up -> Up, Down -> Down across Chrome, Safari & Instagram WebView
+  try {
+    localStorage.removeItem("kaan_gyro_sign");
+  } catch {
+    // ignore storage restrictions in private webviews
   }
 
-  function handleDeviceMotion(e) {
-    if (!isGyroEnabled || isDragging || isStoryTour) return;
-    const rr = e.rotationRate;
-    if (!rr || (rr.alpha === null && rr.beta === null && rr.gamma === null)) return;
+  const gyroZee = new THREE.Vector3(0, 0, 1);
+  const gyroEuler = new THREE.Euler();
+  const gyroQ0 = new THREE.Quaternion();
+  const gyroQ1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+  const gyroQuat = new THREE.Quaternion();
+  const gyroFwd = new THREE.Vector3();
 
-    const now = performance.now();
-    if (!lastMotionTs) {
-      lastMotionTs = now;
+  let prevGyroWorldYaw = null;
+  let prevGyroWorldPitch = null;
+
+  function resetGyroReference() {
+    prevGyroWorldYaw = null;
+    prevGyroWorldPitch = null;
+  }
+
+  function handleDeviceOrientation(e) {
+    if (!isGyroEnabled) return;
+    if (isDragging || isStoryTour) {
+      resetGyroReference();
       return;
     }
-    const dt = (now - lastMotionTs) / 1000;
-    lastMotionTs = now;
-    if (dt <= 0 || dt > 0.2) return;
+    if (e.alpha === null || e.beta === null || e.gamma === null) return;
 
-    receivedRotationRate = true;
+    const orientAngle =
+      screen.orientation && typeof screen.orientation.angle === "number"
+        ? screen.orientation.angle
+        : window.orientation || 0;
 
-    // Project device angular velocity onto world vertical yaw axis & horizontal pitch axis
-    const sinB = Math.sin(deviceTiltBetaRad);
-    const cosB = Math.cos(deviceTiltBetaRad);
+    const alpha = THREE.MathUtils.degToRad(e.alpha);
+    const beta = THREE.MathUtils.degToRad(e.beta);
+    const gamma = THREE.MathUtils.degToRad(e.gamma);
+    const orient = THREE.MathUtils.degToRad(orientAngle);
 
-    // Right-hand rule: turning phone LEFT produces positive yawDegPerSec (+targetYaw = look LEFT);
-    // turning phone RIGHT produces negative yawDegPerSec (-targetYaw = look RIGHT)!
-    const yawDegPerSec = (rr.gamma || 0) * sinB + (rr.alpha || 0) * cosB;
-    const pitchDegPerSec = rr.beta || 0;
+    // Build 3D device quaternion in Three.js world coordinates (W3C standard)
+    gyroEuler.set(beta, alpha, -gamma, "YXZ");
+    gyroQuat.setFromEuler(gyroEuler);
+    gyroQuat.multiply(gyroQ1);
+    gyroQuat.multiply(gyroQ0.setFromAxisAngle(gyroZee, -orient));
 
-    // Ignore tiny stationary sensor noise (< 0.8 deg/s)
-    if (Math.abs(yawDegPerSec) > 0.8) {
-      targetYaw += THREE.MathUtils.degToRad(yawDegPerSec) * dt * 1.15 * gyroInvertSign;
+    // Project camera forward ray (-Z) into 3D world space
+    gyroFwd.set(0, 0, -1).applyQuaternion(gyroQuat);
+
+    const horizMag = Math.hypot(gyroFwd.x, gyroFwd.z);
+    const worldPitch = Math.asin(Math.max(-1, Math.min(1, gyroFwd.y)));
+    const worldYaw =
+      horizMag > 0.08
+        ? Math.atan2(-gyroFwd.x, -gyroFwd.z)
+        : prevGyroWorldYaw !== null
+        ? prevGyroWorldYaw
+        : 0;
+
+    if (prevGyroWorldYaw === null || prevGyroWorldPitch === null) {
+      prevGyroWorldYaw = worldYaw;
+      prevGyroWorldPitch = worldPitch;
+      return;
     }
-    if (Math.abs(pitchDegPerSec) > 0.8) {
-      targetPitch += THREE.MathUtils.degToRad(pitchDegPerSec) * dt * 1.05;
+
+    let dYaw = worldYaw - prevGyroWorldYaw;
+    if (dYaw > Math.PI) dYaw -= Math.PI * 2;
+    if (dYaw < -Math.PI) dYaw += Math.PI * 2;
+    const dPitch = worldPitch - prevGyroWorldPitch;
+
+    prevGyroWorldYaw = worldYaw;
+    prevGyroWorldPitch = worldPitch;
+
+    // Guard against sudden sensor initialization jumps (> 30 deg in one event)
+    if (Math.abs(dYaw) > 0.52 || Math.abs(dPitch) > 0.52) {
+      return;
+    }
+
+    // Filter tiny stationary sensor noise (< ~0.06 deg)
+    if (Math.abs(dYaw) > 0.001) {
+      targetYaw += dYaw;
+    }
+    if (Math.abs(dPitch) > 0.001) {
+      targetPitch += dPitch;
     }
 
     clampTargets();
     updateLookPillsFromYaw();
   }
 
+  window.addEventListener("orientationchange", resetGyroReference);
+
   gyroCenterBtn.addEventListener("click", () => {
     targetYaw = 0;
     targetPitch = -0.04;
-    fallbackBaseAlpha = null;
+    resetGyroReference();
+    updateLookPillsFromYaw();
     playBeep(880, 0.08);
-  });
-
-  gyroFlipBtn.addEventListener("click", () => {
-    gyroInvertSign *= -1;
-    localStorage.setItem("kaan_gyro_sign", String(gyroInvertSign));
-    fallbackBaseAlpha = null;
-    playBeep(1120, 0.09);
   });
 
   gyroBtn.addEventListener("click", async () => {
@@ -783,36 +798,30 @@
       isGyroEnabled = false;
       gyroBtn.classList.remove("active");
       gyroCalibBar.hidden = true;
-      window.removeEventListener("devicemotion", handleDeviceMotion);
-      window.removeEventListener("deviceorientation", handleDeviceOrientationForTilt);
+      window.removeEventListener("deviceorientation", handleDeviceOrientation);
+      resetGyroReference();
       return;
     }
 
-    // Request iOS 13+ Motion & Orientation permissions if needed
-    if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+    if (
+      typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function"
+    ) {
       try {
-        const p1 = await DeviceMotionEvent.requestPermission();
-        if (p1 !== "granted") return;
+        const perm = await DeviceOrientationEvent.requestPermission();
+        if (perm !== "granted") return;
       } catch {
-        // continue to DeviceOrientation check
-      }
-    }
-    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-      try {
-        await DeviceOrientationEvent.requestPermission();
-      } catch {
-        // ignore
+        return;
       }
     }
 
-    lastMotionTs = 0;
-    receivedRotationRate = false;
-    fallbackBaseAlpha = null;
+    resetGyroReference();
+    velYaw = 0;
+    velPitch = 0;
     isGyroEnabled = true;
     gyroBtn.classList.add("active");
     gyroCalibBar.hidden = false;
-    window.addEventListener("deviceorientation", handleDeviceOrientationForTilt);
-    window.addEventListener("devicemotion", handleDeviceMotion);
+    window.addEventListener("deviceorientation", handleDeviceOrientation);
     playBeep(1040, 0.1);
   });
 
