@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gün #04 Reels Stüdyosu: Havai Fişekle Türk Bayrağı | suncode.dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #04060b;
+      --panel: #0d121f;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --red: #e30a17;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #180b12 0%, #04060b 65%);
+      color: var(--text);
+      font-family: "Inter", system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 20px;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      width: 335px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .panel-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-badge {
+      font-family: "Fira Code", monospace;
+      font-size: 0.7rem;
+      color: #fff;
+      background: var(--red);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .field input,
+    .field select {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.11); }
+    .ctrl-btn.primary { background: var(--red); color: #fff; border: none; }
+    .ctrl-btn.record {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      color: #fff;
+      border: none;
+    }
+
+    .hint { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+
+    /* 9:16 Reels Stage */
+    .reels-stage {
+      position: relative;
+      height: min(92vh, 820px);
+      aspect-ratio: 9 / 16;
+      background: #05070e;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.85);
+      user-select: none;
+    }
+
+    /* Top 50%: Fireworks + Turkish Flag Stage */
+    .top-stage {
+      position: relative;
+      height: 50%;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #160913 0%, #060913 75%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hook-header {
+      position: relative;
+      z-index: 5;
+      padding: 16px 16px 0;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hook-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.72);
+      border: 1px solid rgba(227, 10, 23, 0.55);
+      backdrop-filter: blur(8px);
+      font-family: "Fira Code", monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #fecaca;
+      margin-bottom: 6px;
+    }
+
+    .hook-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+    }
+
+    .hook-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .hook-title span { color: #ff4d5a; }
+
+    /* Bottom 50%: VS Code Live Typing Window */
+    .code-stage {
+      position: relative;
+      height: 50%;
+      width: 100%;
+      background: #0b101b;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .vscode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: #070b13;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ef4444; }
+    .dots i:nth-child(2) { background: #f59e0b; }
+    .dots i:nth-child(3) { background: #22c55e; }
+
+    .tab-name {
+      font-family: "Fira Code", monospace;
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .lang-tag {
+      font-family: "Fira Code", monospace;
+      font-size: 0.64rem;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .code-body {
+      flex: 1;
+      padding: 12px 14px;
+      font-family: "Fira Code", monospace;
+      font-size: 0.72rem;
+      line-height: 1.56;
+      color: #e2e8f0;
+      overflow: hidden;
+      white-space: pre;
+    }
+
+    .code-line {
+      display: flex;
+      gap: 10px;
+      min-height: 1.12rem;
+    }
+
+    .ln {
+      width: 18px;
+      text-align: right;
+      color: #475569;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .kw { color: #c084fc; }
+    .fn { color: #38bdf8; }
+    .str { color: #4ade80; }
+    .num { color: #fb923c; }
+    .cm { color: #64748b; }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: #38bdf8;
+      vertical-align: middle;
+      margin-left: 1px;
+      animation: blink 0.75s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* End CTA Overlay */
+    .cta-overlay {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 20;
+      background: rgba(9, 13, 24, 0.94);
+      border: 1.5px solid rgba(227, 10, 23, 0.85);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cta-overlay.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cta-overlay strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .cta-overlay span {
+      font-size: 0.74rem;
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    /* Record mode */
+    body.record-mode { background: #000; padding: 0; }
+    body.record-mode .controls-panel { display: none; }
+    body.record-mode .reels-stage { height: 100vh; border-radius: 0; border: none; }
+
+    .exit-record {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 99;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 0.72rem;
+      border: none;
+      cursor: pointer;
+    }
+    body.record-mode .exit-record { display: block; opacity: 0.22; }
+    body.record-mode .exit-record:hover { opacity: 1; }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      .controls-panel { width: 100%; max-width: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="exit-record" id="exitRecordBtn">ESC: Çık</button>
+
+  <aside class="controls-panel">
+    <div class="panel-title">
+      <span>Gün #04 Reels Stüdyosu</span>
+      <span class="panel-badge">9:16 REELS</span>
+    </div>
+
+    <div class="field">
+      <label for="hookInput">Üst Kanca Başlığı</label>
+      <input type="text" id="hookInput" value="Havai Fişeklerle Türk Bayrağı" />
+    </div>
+
+    <div class="field">
+      <label for="soundSelect">Ses Efektleri (Fişek + Klavye)</label>
+      <select id="soundSelect">
+        <option value="on" selected>Açık (Havai Fişek + Mekanik Klavye)</option>
+        <option value="off">Sessiz</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="speedSelect">Kod Akış Hızı</label>
+      <select id="speedSelect">
+        <option value="22">Hızlı Akış (Reels 12 sn)</option>
+        <option value="32" selected>Dengeli Akış (Reels 15 sn)</option>
+        <option value="44">Yavaş Anlatım (Reels 19 sn)</option>
+      </select>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="ctrl-btn primary" id="playBtn">
+        <i class="fa-solid fa-play"></i>
+        <span>Baştan Oynat</span>
+      </button>
+      <button type="button" class="ctrl-btn" id="replayFxBtn">
+        <i class="fa-solid fa-burst"></i>
+        <span>Fişek Patlat</span>
+      </button>
+      <button type="button" class="ctrl-btn record" id="recordBtn">
+        <i class="fa-solid fa-video"></i>
+        <span>Kayıt Modu (Tam Ekran 9:16)</span>
+      </button>
+    </div>
+
+    <p class="hint">
+      <strong>Kayıt İpucu:</strong> "Kayıt Modu"na bas, ekran kaydını başlat ve <strong>Boşluk (Space)</strong> tuşuna bas. Üstte havai fişekler patlayıp ay yıldızlı Türk bayrağını oluştururken altta VS Code kod akışı akar ve sonda profil linki kancası çıkar.
+    </p>
+  </aside>
+
+  <main class="reels-stage" id="reelsStage">
+    <!-- Top 50%: Fireworks + Turkish Flag -->
+    <section class="top-stage">
+      <canvas id="fxCanvas"></canvas>
+      <header class="hook-header">
+        <div class="hook-pill">
+          <span class="hook-dot"></span>
+          <span>@SUNCODE.DEV • GÜN #04</span>
+        </div>
+        <h1 class="hook-title" id="hookTitleEl">Havai Fişeklerle <span>Türk Bayrağı</span></h1>
+      </header>
+    </section>
+
+    <!-- Bottom 50%: VS Code Live Typing -->
+    <section class="code-stage">
+      <div class="vscode-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="tab-name">bayrak-havai-fisek.js</span>
+        <span class="lang-tag">CANVAS 2D</span>
+      </div>
+      <div class="code-body" id="codeBody"></div>
+    </section>
+
+    <div class="cta-overlay" id="ctaOverlay">
+      <strong>Hazır Kodu Profildeki Linkte (Ücretsiz)</strong>
+      <span>Yarınki efekt için takip et • @suncode.dev</span>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    const codeBody = document.getElementById("codeBody");
+    const ctaOverlay = document.getElementById("ctaOverlay");
+    const hookInput = document.getElementById("hookInput");
+    const hookTitleEl = document.getElementById("hookTitleEl");
+    const soundSelect = document.getElementById("soundSelect");
+    const speedSelect = document.getElementById("speedSelect");
+    const playBtn = document.getElementById("playBtn");
+    const replayFxBtn = document.getElementById("replayFxBtn");
+    const recordBtn = document.getElementById("recordBtn");
+    const exitRecordBtn = document.getElementById("exitRecordBtn");
+
+    hookInput.addEventListener("input", () => {
+      const val = hookInput.value.trim() || "Havai Fişeklerle Türk Bayrağı";
+      const words = val.split(" ");
+      if (words.length >= 2) {
+        const tail = words.slice(-2).join(" ");
+        const head = words.slice(0, -2).join(" ");
+        hookTitleEl.innerHTML = `${head} <span>${tail}</span>`;
+      } else {
+        hookTitleEl.textContent = val;
+      }
+    });
+
+    // Web Audio API Sound Engine (Firework Launch + Boom + Crackle + Key Click)
+    let audioCtx = null;
+    function ensureAudio() {
+      if (soundSelect.value !== "on") return;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playBoomSound(intensity = 1) {
+      if (!audioCtx || soundSelect.value !== "on") return;
+      const now = audioCtx.currentTime;
+      // Low sub boom
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(115, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.36);
+      gain.gain.setValueAtTime(0.14 * intensity, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.4);
+
+      // Crackle noise burst
+      const bufSize = Math.floor(audioCtx.sampleRate * 0.25);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = 1400;
+      const nGain = audioCtx.createGain();
+      nGain.gain.value = 0.09 * intensity;
+      noise.connect(bp);
+      bp.connect(nGain);
+      nGain.connect(audioCtx.destination);
+      noise.start(now);
+    }
+
+    function playKeyTick() {
+      if (!audioCtx || soundSelect.value !== "on") return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(750 + Math.random() * 180, now);
+      gain.gain.setValueAtTime(0.018, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.03);
+    }
+
+    // Resize Canvas
+    let W = 380;
+    let H = 360;
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(100, rect.width);
+      H = Math.max(100, rect.height);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildFlagPoints();
+    }
+
+    // Starfield background
+    const stars = Array.from({ length: 55 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.85,
+      r: 0.6 + Math.random() * 1.2,
+      tw: Math.random() * Math.PI * 2
+    }));
+
+    // Exact Turkish Flag Geometry Points (Hilal + Yıldız + Crimson Body)
+    let flagTargets = [];
+    function pointInStar(px, py, cx, cy, outerR, innerR) {
+      let inside = false;
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const ang = (i * Math.PI) / 5; // pointing right (0 rad)
+        const rad = i % 2 === 0 ? outerR : innerR;
+        pts.push([cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad]);
+      }
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const [xi, yi] = pts[i];
+        const [xj, yj] = pts[j];
+        const intersect = (yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi;
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    function buildFlagPoints() {
+      flagTargets = [];
+      const fw = Math.min(W * 0.72, 270);
+      const fh = fw * (2 / 3);
+      const fx = (W - fw) * 0.5;
+      const fy = H * 0.56 - fh * 0.5;
+
+      // Official Turkish flag proportions relative to height H = fh
+      const ocx = fx + fh * 0.5;
+      const ocy = fy + fh * 0.5;
+      const outerR = fh * 0.25;
+      const icx = fx + fh * 0.5625;
+      const icy = ocy;
+      const innerR = fh * 0.20;
+      const scx = fx + fh * 0.79;
+      const scy = ocy;
+      const starR = fh * 0.125;
+
+      const step = 4.6;
+      for (let y = 0; y <= fh; y += step) {
+        for (let x = 0; x <= fw; x += step) {
+          const px = fx + x;
+          const py = fy + y;
+          const inOuter = Math.hypot(px - ocx, py - ocy) <= outerR;
+          const inInner = Math.hypot(px - icx, py - icy) <= innerR;
+          const isCrescent = inOuter && !inInner;
+          const isStar = pointInStar(px, py, scx, scy, starR, starR * 0.382);
+          const isWhite = isCrescent || isStar;
+
+          // Keep 100% of white crescent+star points, sample red field densely
+          if (isWhite || ((Math.round(x / step) + Math.round(y / step)) % 1 === 0)) {
+            flagTargets.push({
+              tx: px,
+              ty: py,
+              relX: x / fw,
+              color: isWhite ? "#ffffff" : "#e30a17",
+              isWhite
+            });
+          }
+        }
+      }
+    }
+
+    // Fireworks & Morphing Particles
+    let rockets = [];
+    let sparks = [];
+    let flagParticles = [];
+    let simTime = 0;
+    let flagFormed = false;
+    let phaseStage = 0; // 0: intro rockets, 1: grand flag burst
+
+    function spawnRocket(targetX, targetY, color, isFlagSalvo = false) {
+      rockets.push({
+        x: targetX + (Math.random() - 0.5) * 40,
+        y: H + 10,
+        tx: targetX,
+        ty: targetY,
+        vx: (targetX - (targetX + (Math.random() - 0.5) * 40)) * 0.02,
+        vy: -(H - targetY) * 0.038 - 3.5,
+        color,
+        isFlagSalvo,
+        trail: []
+      });
+    }
+
+    function burstSparks(x, y, palette, count = 42) {
+      playBoomSound(0.65);
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.2 + Math.random() * 4.4;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 1.0,
+          decay: 0.015 + Math.random() * 0.018,
+          color: palette[i % palette.length],
+          size: 1.5 + Math.random() * 1.8
+        });
+      }
+    }
+
+    function launchFlagGrandBurst() {
+      if (flagFormed) return;
+      flagFormed = true;
+      playBoomSound(1.35);
+
+      const origins = [
+        [W * 0.32, H * 0.46],
+        [W * 0.50, H * 0.42],
+        [W * 0.68, H * 0.48]
+      ];
+      origins.forEach(([ox, oy]) => burstSparks(ox, oy, ["#e30a17", "#ffffff", "#fbbf24"], 36));
+
+      flagParticles = flagTargets.map((t, i) => {
+        const orig = origins[i % origins.length];
+        const ang = Math.random() * Math.PI * 2;
+        const burstSpd = 2 + Math.random() * 6;
+        return {
+          x: orig[0],
+          y: orig[1],
+          vx: Math.cos(ang) * burstSpd,
+          vy: Math.sin(ang) * burstSpd,
+          tx: t.tx,
+          ty: t.ty,
+          relX: t.relX,
+          color: t.color,
+          isWhite: t.isWhite,
+          delay: Math.random() * 0.18
+        };
+      });
+    }
+
+    function resetSimulation() {
+      rockets = [];
+      sparks = [];
+      flagParticles = [];
+      simTime = 0;
+      flagFormed = false;
+      phaseStage = 0;
+      spawnRocket(W * 0.28, H * 0.44, "#fbbf24");
+      setTimeout(() => spawnRocket(W * 0.72, H * 0.38, "#38bdf8"), 280);
+      setTimeout(() => spawnRocket(W * 0.50, H * 0.40, "#e30a17"), 580);
+    }
+
+    let lastTs = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      simTime += dt;
+
+      // Trigger grand Turkish Flag salvo at 2.1s
+      if (simTime > 2.1 && !flagFormed) {
+        launchFlagGrandBurst();
+      }
+      // Periodic celebratory background fireworks after flag forms
+      if (flagFormed && Math.random() < 0.025) {
+        spawnRocket(
+          W * (0.15 + Math.random() * 0.7),
+          H * (0.24 + Math.random() * 0.26),
+          Math.random() > 0.4 ? "#e30a17" : "#fbbf24"
+        );
+      }
+
+      // Soft night trail fade
+      ctx.fillStyle = "rgba(5, 8, 18, 0.28)";
+      ctx.fillRect(0, 0, W, H);
+
+      // Twinkling stars
+      stars.forEach((s) => {
+        const a = 0.25 + 0.45 * Math.abs(Math.sin(simTime * 1.8 + s.tw));
+        ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Update rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 8) r.trail.shift();
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.12;
+
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        r.trail.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.stroke();
+
+        if (r.y <= r.ty || r.vy >= 0) {
+          burstSparks(r.x, r.y, [r.color, "#ffffff", "#fbbf24"], 40);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Update sparks
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Update & Render Morphing Turkish Flag Particles with gentle wind wave!
+      if (flagParticles.length > 0) {
+        const morphElapsed = Math.max(0, simTime - 2.1);
+        for (let i = 0; i < flagParticles.length; i++) {
+          const fp = flagParticles[i];
+          if (morphElapsed > fp.delay) {
+            const waveY = Math.sin(simTime * 3.6 - fp.relX * 5.2) * (4.5 * fp.relX);
+            const targetY = fp.ty + waveY;
+            fp.vx = (fp.vx + (fp.tx - fp.x) * 0.085) * 0.78;
+            fp.vy = (fp.vy + (targetY - fp.y) * 0.085) * 0.78;
+            fp.x += fp.vx;
+            fp.y += fp.vy;
+          } else {
+            fp.x += fp.vx;
+            fp.y += fp.vy;
+          }
+
+          ctx.fillStyle = fp.color;
+          ctx.beginPath();
+          ctx.arc(fp.x, fp.y, fp.isWhite ? 1.85 : 1.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // VS Code Typing Animation (Crisp 14-Line Core Snippet)
+    const CODE_LINES = [
+      `// 1. Havai fişek roketini fırlat`,
+      `function fireSalvo(x, y) {`,
+      `  burstParticles(x, y, ["#e30a17", "#fff"]);`,
+      `  setTimeout(() => morphToFlag(), 2100);`,
+      `}`,
+      ``,
+      `// 2. Ay-Yıldız Türk Bayrağı koordinatları`,
+      `const isCrescent = inOuter && !inInner;`,
+      `const isStar = pointInStar(px, py, scx, scy);`,
+      ``,
+      `// 3. Parçacıkları bayrağa yay fiziğiyle çek`,
+      `flagPoints.forEach((pt) => {`,
+      `  const wave = Math.sin(t * 3.6 - pt.relX * 5) * 4;`,
+      `  pt.vx = (pt.vx + (pt.tx - pt.x) * 0.085) * 0.78;`,
+      `  pt.vy = (pt.vy + (pt.ty + wave - pt.y) * 0.085) * 0.78;`,
+      `});`
+    ];
+
+    function highlightCode(raw) {
+      if (raw.trim().startsWith("//")) {
+        return `<span class="cm">${escapeHtml(raw)}</span>`;
+      }
+      let s = escapeHtml(raw);
+      s = s.replace(/(&quot;.*?&quot;|".*?")/g, '<span class="str">$1</span>');
+      s = s.replace(/\b(function|const|let|return)\b/g, '<span class="kw">$1</span>');
+      s = s.replace(/\b(fireSalvo|burstParticles|morphToFlag|pointInStar|forEach|sin|setTimeout)\b/g, '<span class="fn">$1</span>');
+      s = s.replace(/\b(\d+(\.\d+)?)\b/g, '<span class="num">$1</span>');
+      return s;
+    }
+
+    function escapeHtml(t) {
+      return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    let typeTimer = null;
+    function startTypingAnimation() {
+      clearTimeout(typeTimer);
+      ctaOverlay.classList.remove("visible");
+      codeBody.innerHTML = "";
+
+      const fullText = CODE_LINES.join("\n");
+      let idx = 0;
+      const charMs = Number(speedSelect.value) || 32;
+
+      function step() {
+        idx += 1;
+        const slice = fullText.slice(0, idx);
+        const lines = slice.split("\n");
+
+        codeBody.innerHTML = lines
+          .map((line, i) => {
+            const isLast = i === lines.length - 1;
+            const cursorHtml = isLast ? `<span class="cursor"></span>` : "";
+            return `<div class="code-line"><span class="ln">${i + 1}</span><span>${highlightCode(line)}${cursorHtml}</span></div>`;
+          })
+          .join("");
+
+        if (idx % 3 === 0) playKeyTick();
+
+        if (idx < fullText.length) {
+          typeTimer = setTimeout(step, charMs);
+        } else {
+          setTimeout(() => ctaOverlay.classList.add("visible"), 450);
+        }
+      }
+      step();
+    }
+
+    function playAll() {
+      ensureAudio();
+      resetSimulation();
+      startTypingAnimation();
+    }
+
+    playBtn.addEventListener("click", playAll);
+    replayFxBtn.addEventListener("click", () => {
+      ensureAudio();
+      resetSimulation();
+    });
+
+    recordBtn.addEventListener("click", () => {
+      document.body.classList.add("record-mode");
+      setTimeout(() => {
+        resizeCanvas();
+        playAll();
+      }, 60);
+    });
+
+    exitRecordBtn.addEventListener("click", () => {
+      document.body.classList.remove("record-mode");
+      setTimeout(resizeCanvas, 60);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.body.classList.remove("record-mode");
+        setTimeout(resizeCanvas, 60);
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        playAll();
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    requestAnimationFrame(animate);
+    playAll();
+  </script>
+</body>
+</html>

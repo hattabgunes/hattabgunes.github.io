@@ -1,6 +1,110 @@
 // Her gün yeni bir bileşen eklemek için bu diziye en üste yeni bir obje eklemeniz yeterlidir.
 const DAILY_COMPONENTS = [
   {
+    id: "day-04",
+    day: "Gün #04",
+    title: "Havai Fişeklerle Türk Bayrağı",
+    category: "effect",
+    categoryLabel: "Efektler",
+    description: "HTML5 Canvas üzerinde patlayan havai fişek parçacıklarının yay fiziğiyle dalgalanan Ay-Yıldızlı Türk Bayrağı'na dönüştüğü sinematik efekt.",
+    html: `<div class="flag-sky">
+  <canvas id="flagCanvas"></canvas>
+  <button class="replay-btn" id="replayBtn">Tekrar Patlat</button>
+</div>`,
+    css: `.flag-sky {
+  position: relative;
+  width: 280px;
+  height: 190px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #180912, #050812);
+  border: 1px solid rgba(227, 10, 23, 0.45);
+}
+
+#flagCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.replay-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 14, 24, 0.75);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}`,
+    js: `const canvas = document.getElementById("flagCanvas");
+const ctx = canvas.getContext("2d");
+const W = (canvas.width = 280);
+const H = (canvas.height = 190);
+
+function inStar(px, py, cx, cy, r1, r2) {
+  let inside = false;
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (i * Math.PI) / 5;
+    const r = i % 2 === 0 ? r1 : r2;
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  for (let i = 0, j = 9; i < 10; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > py) !== (yj > py) && px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+const fw = 198, fh = 132, fx = (W - fw) / 2, fy = (H - fh) / 2 - 4;
+const ocx = fx + fh * 0.5, ocy = fy + fh * 0.5, icx = fx + fh * 0.5625, scx = fx + fh * 0.79;
+const targets = [];
+
+for (let y = 0; y <= fh; y += 4.2) {
+  for (let x = 0; x <= fw; x += 4.2) {
+    const px = fx + x, py = fy + y;
+    const crescent = Math.hypot(px - ocx, py - ocy) <= fh * 0.25 && Math.hypot(px - icx, py - ocy) > fh * 0.20;
+    const star = inStar(px, py, scx, ocy, fh * 0.125, fh * 0.048);
+    targets.push({ tx: px, ty: py, relX: x / fw, color: crescent || star ? "#fff" : "#e30a17" });
+  }
+}
+
+let particles = [];
+function burst() {
+  particles = targets.map((t) => {
+    const ang = Math.random() * Math.PI * 2, spd = 1.5 + Math.random() * 5;
+    return { x: W / 2, y: H / 2, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, ...t };
+  });
+}
+
+document.getElementById("replayBtn").addEventListener("click", burst);
+burst();
+
+let time = 0;
+function loop() {
+  requestAnimationFrame(loop);
+  time += 0.04;
+  ctx.fillStyle = "rgba(5, 8, 18, 0.28)";
+  ctx.fillRect(0, 0, W, H);
+  particles.forEach((p) => {
+    const wave = Math.sin(time - p.relX * 5) * (3.5 * p.relX);
+    p.vx = (p.vx + (p.tx - p.x) * 0.09) * 0.78;
+    p.vy = (p.vy + (p.ty + wave - p.y) * 0.09) * 0.78;
+    p.x += p.vx;
+    p.y += p.vy;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+loop();`
+  },
+  {
     id: "day-03",
     day: "Gün #03",
     title: "iOS Dynamic Island",
@@ -571,7 +675,7 @@ let t = 0;
 ];
 
 const UPCOMING_TEASER = {
-  day: "Gün #04",
+  day: "Gün #05",
   title: "Mıknatıslı (Magnetic) Neon Buton",
   description: "Mouse yaklaştığında yerçekimi varmış gibi imleci kendine çeken mıknatıs buton yarın yayında! Kaçırmamak için Instagram'dan takip et."
 };
