@@ -199,7 +199,7 @@ document.addEventListener('keydown', (e) => {
 // ===========================
 //  SCROLL REVEAL
 // ===========================
-const reveals = document.querySelectorAll('.skill-category, .project-card, .contact-link, .about-grid, .form-group');
+const reveals = document.querySelectorAll('.skill-category, .project-card, .lab-card, .contact-link, .about-grid, .form-group');
 reveals.forEach(el => el.classList.add('reveal'));
 
 const observer = new IntersectionObserver((entries) => {

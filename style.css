@@ -566,6 +566,136 @@ section {
   margin-bottom: 3rem;
 }
 
+.skills-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 0;
+}
+
+.skill-desc {
+  color: var(--text-dim);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin: -0.75rem 0 1.2rem;
+}
+
+.skill-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-badge {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.skill-badge.accent {
+  color: var(--accent);
+  background: rgba(0, 212, 255, 0.09);
+  border-color: rgba(0, 212, 255, 0.35);
+}
+
+.skill-badge:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ========= 3D & DENEYSEL LABORATUVAR ========= */
+.lab-section {
+  position: relative;
+  z-index: 2;
+  padding: 4.5rem 0;
+}
+
+.lab-subtitle {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.94rem;
+  max-width: 660px;
+  margin: -1.6rem auto 2.5rem;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.lab-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.lab-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 212, 255, 0.35);
+  box-shadow: var(--glow);
+}
+
+.lab-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lab-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+
+.lab-icon.kaan { background: rgba(239, 68, 68, 0.14); color: #f87171; }
+.lab-icon.daily { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+.lab-icon.privacy { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+
+.lab-tag {
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.lab-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lab-card p {
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.lab-card .btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+}
+
 .skill-category {
   background: var(--card);
   border: 1px solid var(--border);
@@ -1059,7 +1189,9 @@ body.impact-shaking {
   .code-block,
   .code-header,
   .code-content { text-align: left !important; }
-  .skills-grid  { grid-template-columns: 1fr; }
+  .skills-grid,
+  .skills-grid-4,
+  .lab-grid { grid-template-columns: 1fr; }
   .projects-grid{ grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
   .about-stats  { justify-content: center; flex-wrap: wrap; }
