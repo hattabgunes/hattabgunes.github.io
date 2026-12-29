@@ -118,13 +118,286 @@ window.addEventListener('resize', () => initCanvas(false));
 
 
 // ===========================
-//  TYPEWRITER
+//  TR / EN LOCALIZATION (i18n)
 // ===========================
-const texts  = ['Developer', 'Engineer', 'Problem Solver', 'Full Stack Dev', 'Code Wizard'];
+let currentLang = 'tr';
+const TYPE_WORDS = {
+  tr: ['Bilgisayar Mühendisi', 'Mobil Uygulama Geliştirici', 'Yapay Zekâ Mühendisi', '3D & Oyun Geliştirici'],
+  en: ['Computer Engineer', 'Mobile App Developer', 'AI & Gemini Engineer', '3D & Game Developer'],
+};
+let texts = TYPE_WORDS.tr;
 let tIdx     = 0;
 let cIdx     = 0;
 let deleting = false;
 const el     = document.getElementById('typedText');
+
+const I18N = {
+  tr: {
+    pageTitle: 'Muhammed Hattab Güneş | Bilgisayar Mühendisi · Mobil, Web & AI Geliştirici',
+    'nav.home': 'Ana Sayfa',
+    'nav.about': 'Hakkımda',
+    'nav.skills': 'Beceriler',
+    'nav.projects': 'Projeler',
+    'nav.lab': '3D Lab',
+    'nav.contact': 'İletişim',
+    'hero.greeting': 'Merhaba, ben',
+    'hero.desc': 'Bilgisayar Mühendisi · Mobil, Web & Yapay Zekâ Geliştirici',
+    'hero.ctaProjects': 'Projelerimi Gör',
+    'hero.ctaPlay': '<i class="fab fa-google-play"></i> Google Play Hesabım',
+    'hero.ctaContact': 'İletişime Geç',
+    'about.title': '<span class="title-comment">// </span>Hakkımda',
+    'about.statExp': 'Yıl Deneyim',
+    'about.statPlay': 'Google Play Yayını',
+    'about.statProd': 'Aktif Ürün',
+    aboutCode: `<span class="kw">const</span> <span class="var">developer</span> = {
+  <span class="prop">ad</span>: <span class="str">"Muhammed Hattab Güneş"</span>,
+  <span class="prop">unvan</span>: <span class="str">"Bilgisayar Mühendisi"</span>,
+  <span class="prop">odak</span>: [
+    <span class="str">"Mobil Uygulamalar (Flutter &amp; React Native)"</span>,
+    <span class="str">"Yapay Zekâ &amp; Gemini Live / Vision"</span>,
+    <span class="str">"Web Platformları &amp; Masaüstü Yazılım"</span>,
+    <span class="str">"3D WebGL &amp; Godot 4 Oyun Geliştirme"</span>
+  ],
+  <span class="prop">yayinlar</span>: [<span class="str">"FitLab"</span>, <span class="str">"FarmAsistan"</span>],
+  <span class="prop">konum</span>: <span class="str">"Türkiye"</span>,
+  <span class="fn">vizyon</span>: () =&gt; <span class="str">"Fikirleri çalışan, ölçeklenebilir ürünlere dönüştürmek."</span>
+};`,
+    'skills.title': '<span class="title-comment">// </span>Teknoloji Yığını &amp; Beceriler',
+    'skills.c1Title': '<i class="fas fa-mobile-screen-button"></i> Mobil Uygulama',
+    'skills.c1Desc': 'Android & iOS mağaza yayınından çoklu medya ve yerel depolamaya uçtan uca mobil geliştirme.',
+    'skills.c2Title': '<i class="fas fa-brain"></i> Yapay Zekâ &amp; LLM',
+    'skills.c2Desc': 'Görsel analiz, gerçek zamanlı sesli asistan ve alana özel akıllı öneri sistemleri.',
+    'skills.bTts': 'TTS & Sesli Komut',
+    'skills.bPrompt': 'Prompt Mühendisliği',
+    'skills.c3Title': '<i class="fas fa-server"></i> Web, Masaüstü &amp; Bulut',
+    'skills.c3Desc': 'Tek kod tabanından responsive web platformları, gerçek zamanlı veritabanları ve masaüstü araçlar.',
+    'skills.c4Title': '<i class="fas fa-cubes"></i> 3D, Oyun &amp; Araçlar',
+    'skills.c4Desc': 'Tarayıcı içi WebGL hologram/simülasyonlar, çok oyunculu oyun mekanikleri ve modern DevOps akışı.',
+    'projects.title': '<span class="title-comment">// </span>Projeler',
+    'common.gplayLive': '<i class="fab fa-google-play"></i> Google Play\'de Yayında',
+    'common.gplayBtn': '<i class="fab fa-google-play"></i> Google Play\'den İndir',
+    'p1.badge': '<i class="fas fa-pause-circle"></i> Askıda · Taslak &amp; Veritabanı Hazır',
+    'p1.title': 'Uzaktan Muhasebe — Mobil & Masaüstü Sistem',
+    'p1.desc': 'Muhasebecilerin cep telefonundan bordro, borcu yoktur ve beyanname süreçlerini yönetip ofis bilgisayarındaki arşiv klasörlerine otomatik PDF aktarımı yapabilmesi için tasarlanan sistem. Muhasebe alan bilgisi toplama aşamasında olduğu için şu an askıda (taslak) ve PostgreSQL veritabanı hazırdır.',
+    'p1.t5': 'Masaüstü Ajan',
+    'p1.t6': 'Taslak',
+    'p1.cta': '<i class="fas fa-cube"></i> 3D Sayılarla Vitrine Gir · Bilgi Desteği Ver <i class="fas fa-arrow-right"></i>',
+    'p2.badge': '<i class="fas fa-lock"></i> Özel Repo · 3D Mobil Oyun',
+    'p2.title': 'Save Me: Rising Tide — 3D Kurtarma Bulmacası',
+    'p2.desc': 'Yükselen sulara karşı zamana yarışılan 50 bölümlük mobil bulmaca oyunu. 6×6 Match-3 su tahliyesi (Pompa Taşı & Süper Prizma), lav/su fizikli Demir Çekme odaları, 5 temalı bölge & Boss savaşları, 18 animasyonlu kahraman, 5 dakikalık can yenilenmesi ve Sınırsız Can sistemi bir arada. (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p2.t5': '50 Bölüm',
+    'p2.t6': '18 Kahraman',
+    'p2.cta': '<i class="fas fa-dungeon"></i> Kapıyı Aç · 3D Oyun Sitesine Gir <i class="fas fa-arrow-right"></i>',
+    'p3.badge': '<i class="fas fa-rocket"></i> Çok Yakında Yayında',
+    'p3.title': 'Urfa Mobil — Şanlıurfa Rehberi',
+    'p3.desc': 'Şanlıurfa için geliştirilen kapsamlı akıllı şehir ve turizm uygulaması. Canlı GPS yakınlık sensörüyle TR/EN/AR 3 dilde doğal sesli tarih anlatımı, 42 hatlı BELSAN ulaşım & UrfaKart canlı takip, Diyanet canlı namaz vakitleri ve ezan bildirimi, canlı hava/haberler, nöbetçi eczaneler, karanlık mod ve Gemini AI asistanı bir arada.',
+    'p3.cta': '<i class="fas fa-compass"></i> Şanlıurfa\'ya Gir · 3D Proje Sitesini Aç <i class="fas fa-arrow-right"></i>',
+    'p4.badge': '<i class="fas fa-lock"></i> Özel Repo · 3D Oyun',
+    'p4.title': 'HaliSaha 3D — Pro Arena',
+    'p4.desc': 'Godot 4 ile geliştirilen 3D stilize futbol oyunu. Kendi 3D karakterini oluşturup 14\'lü (7v7) ve 10\'lu (5v5) IP odalarında tek karakterle oyna ya da milli/lig takımlarıyla 11v11 maçlara çık; hedef tespitli pas kilidi, kayarak top kapma, 360° çalım, uçan kaleci ve prosedürel stadyum sesleri dahil. (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p4.cta': '<i class="fas fa-futbol"></i> Sahaya Gir · Proje Sitesini Aç <i class="fas fa-arrow-right"></i>',
+    'p5.title': 'FitLab — AI Fitness & Kalori',
+    'p5.desc': 'Fotoğrafla Kalori Analizi (AI Vision), ağrı dostu kişisel Yapay Zeka Antrenman Koçu, adım sayar, su & rutin serisi sunan ve Google Play\'de yayında olan mobil fitness asistanı. (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p5.cta1': '<i class="fas fa-cube"></i> 3D Tanıtımı Aç <i class="fas fa-arrow-right"></i>',
+    'p6.badge': '<i class="fas fa-atom"></i> Masaüstü AI',
+    'p6.title': 'Anka AI — Masaüstü Asistan',
+    'p6.desc': '2 veya 3 alkışla uyanıp 22.000 3D hologram atomundan dinamik İnsan ve Güneş suretlerine dönüşen; canlı ekranını görerek hataları/tabloları yorumlayan, sesli komutla uygulama açan, ekrandaki dosya ve klasörlere girip çıkabilen ve davudi sesli Gemini 3.8 Live destekli masaüstü yapay zeka uygulaması.',
+    'p6.cta': '<i class="fas fa-laptop"></i> 3D Bilgisayarı Aç · İndirmek için siteyi gör <i class="fas fa-arrow-right"></i>',
+    'p7.desc': 'Tek tıkla fotoğraftan bitki bilgilerini, hastalık ve toprak analizini öğrenin; büyükbaş ve küçükbaş sürünüz için Gemini AI destekli bilimsel hayvan beslenme reçeteleri oluşturun. Google Play\'de yayında! (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p7.cta1': '<i class="fas fa-cube"></i> 3D Uygulama Tanıtımını Aç <i class="fas fa-arrow-right"></i>',
+    'p8.badge': '<i class="fas fa-layer-group"></i> Mobil + Web · Demo',
+    'p8.title': 'eAraç Satış (OTOAPEX)',
+    'p8.desc': 'Hem Mobil Uygulama hem de Web Sitesi olarak 2 kulvarda geliştirilen yeni nesil araç satış platformu (Demo). Manuel fiyat/km/yıl filtreleri, boya–değişen–ağır hasar ekspertizi, kıyaslama ve taksit hesabı içerir.',
+    'p8.t2': 'Mobil App',
+    'p8.t3': 'Web Sitesi',
+    'p8.t4': '2 Kulvar',
+    'p8.cta1': '<i class="fas fa-cube"></i> 3D Drift Tanıtımı Aç <i class="fas fa-arrow-right"></i>',
+    'p8.cta2': '<i class="fas fa-eye"></i> eAraç Satış Demo\'ya Bak',
+    'lab.title': '<span class="title-comment">// </span>3D &amp; Deneysel Laboratuvar',
+    'lab.subtitle': 'Ana ürünlerin dışındaki interaktif WebGL simülasyonları, günlük UI kod koleksiyonu ve tarayıcı gizlilik araçları.',
+    'lab.l1Tag': 'Three.js · 360° Simülasyon',
+    'lab.l1Title': 'KAAN 3D Kokpit & TULGAR Kask',
+    'lab.l1Desc': 'Milli Muharip Uçak KAAN\'ın 5. nesil 3D WebGL kokpit deneyimi ve TULGAR kask vizörüyle 360° görünüm simülatörü.',
+    'lab.l1Cta': '<i class="fas fa-fighter-jet"></i> Kokpite Gir',
+    'lab.l2Tag': '@suncode.dev Serisi',
+    'lab.l2Title': 'Günlük Kod Serisi',
+    'lab.l2Desc': 'Her Gün 1 Kod serisinden ücretsiz, kopyala-yapıştır modern UI bileşenleri ve CSS/JS web animasyonları kütüphanesi.',
+    'lab.l2Cta': '<i class="fas fa-code"></i> Kütüphaneyi Aç',
+    'lab.l3Tag': 'Canlı Güvenlik Aracı',
+    'lab.l3Title': 'Tarayıcı Gizlilik & İzin Testi',
+    'lab.l3Desc': 'Tek tıkla tarayıcınızın web sitelerine hangi cihaz, konum ve izin verilerini açık bıraktığını canlı analiz edin.',
+    'lab.l3Cta': '<i class="fas fa-shield-alt"></i> Testi Başlat',
+    'contact.title': '<span class="title-comment">// </span>İletişim',
+    'contact.intro': 'Yeni projeler, fırsatlar veya sadece merhaba demek için ulaşabilirsiniz.',
+    'contact.country': 'Türkiye',
+    'contact.lblName': 'İsim',
+    'contact.phName': 'Adınız Soyadınız',
+    'contact.lblEmail': 'E-posta',
+    'contact.lblMsg': 'Mesaj',
+    'contact.phMsg': 'Mesajınızı buraya yazın...',
+    'contact.submit': '<i class="fas fa-paper-plane"></i> Gönder',
+    'footer.copy': '<span class="logo-bracket">&lt;</span><span class="logo-text">dev</span><span class="logo-bracket">/&gt;</span> &nbsp;·&nbsp; Sevgiyle kodlandı &nbsp;·&nbsp; 2026',
+    'scroll.down': 'Aşağı Kaydır',
+  },
+  en: {
+    pageTitle: 'Muhammed Hattab Güneş | Computer Engineer · Mobile, Web & AI Developer',
+    'nav.home': 'Home',
+    'nav.about': 'About',
+    'nav.skills': 'Skills',
+    'nav.projects': 'Projects',
+    'nav.lab': '3D Lab',
+    'nav.contact': 'Contact',
+    'hero.greeting': 'Hello, I\'m',
+    'hero.desc': 'Computer Engineer · Mobile, Web & AI Developer',
+    'hero.ctaProjects': 'View Projects',
+    'hero.ctaPlay': '<i class="fab fa-google-play"></i> Google Play Store',
+    'hero.ctaContact': 'Contact Me',
+    'about.title': '<span class="title-comment">// </span>About Me',
+    'about.statExp': 'Years Experience',
+    'about.statPlay': 'Google Play Apps',
+    'about.statProd': 'Active Products',
+    aboutCode: `<span class="kw">const</span> <span class="var">developer</span> = {
+  <span class="prop">name</span>: <span class="str">"Muhammed Hattab Güneş"</span>,
+  <span class="prop">role</span>: <span class="str">"Computer Engineer"</span>,
+  <span class="prop">focus</span>: [
+    <span class="str">"Mobile Apps (Flutter &amp; React Native)"</span>,
+    <span class="str">"Artificial Intelligence &amp; Gemini Live / Vision"</span>,
+    <span class="str">"Web Platforms &amp; Desktop Software"</span>,
+    <span class="str">"3D WebGL &amp; Godot 4 Game Development"</span>
+  ],
+  <span class="prop">published</span>: [<span class="str">"FitLab"</span>, <span class="str">"FarmAsistan"</span>],
+  <span class="prop">location</span>: <span class="str">"Turkey"</span>,
+  <span class="fn">vision</span>: () =&gt; <span class="str">"Turning ideas into working, scalable products."</span>
+};`,
+    'skills.title': '<span class="title-comment">// </span>Tech Stack &amp; Skills',
+    'skills.c1Title': '<i class="fas fa-mobile-screen-button"></i> Mobile Development',
+    'skills.c1Desc': 'End-to-end mobile apps from Android/iOS store release to rich media, sensors, and local persistence.',
+    'skills.c2Title': '<i class="fas fa-brain"></i> Artificial Intelligence &amp; LLM',
+    'skills.c2Desc': 'Computer vision analysis, real-time voice assistants, and domain-specific intelligent recommendations.',
+    'skills.bTts': 'TTS & Voice Commands',
+    'skills.bPrompt': 'Prompt Engineering',
+    'skills.c3Title': '<i class="fas fa-server"></i> Web, Desktop &amp; Cloud',
+    'skills.c3Desc': 'Single-codebase responsive web platforms, real-time cloud databases, and desktop utilities.',
+    'skills.c4Title': '<i class="fas fa-cubes"></i> 3D, Games &amp; Tooling',
+    'skills.c4Desc': 'In-browser WebGL holograms and simulations, multiplayer game systems, and modern DevOps workflows.',
+    'projects.title': '<span class="title-comment">// </span>Projects',
+    'common.gplayLive': '<i class="fab fa-google-play"></i> Live on Google Play',
+    'common.gplayBtn': '<i class="fab fa-google-play"></i> Get it on Google Play',
+    'p1.badge': '<i class="fas fa-pause-circle"></i> On Hold · Draft &amp; Database Ready',
+    'p1.title': 'Remote Accounting — Mobile & Desktop System',
+    'p1.desc': 'Designed for accountants to manage payroll, tax declarations, and clearance workflows from mobile and sync PDFs automatically into office archive folders. Currently paused at domain-research stage with PostgreSQL database ready.',
+    'p1.t5': 'Desktop Agent',
+    'p1.t6': 'Draft',
+    'p1.cta': '<i class="fas fa-cube"></i> Enter 3D Showcase · Share Domain Input <i class="fas fa-arrow-right"></i>',
+    'p2.badge': '<i class="fas fa-lock"></i> Private Repo · 3D Mobile Game',
+    'p2.title': 'Save Me: Rising Tide — 3D Rescue Puzzle',
+    'p2.desc': '50-level mobile rescue puzzle racing against rising floods. Combines 6×6 Match-3 drainage (Pump Tile & Super Prism), lava/water Pull-the-Pin rooms, 5 themed worlds & Boss fights, 18 animated heroes, and 5-minute energy regen. (Private repository.)',
+    'p2.t5': '50 Levels',
+    'p2.t6': '18 Heroes',
+    'p2.cta': '<i class="fas fa-dungeon"></i> Open Gate · Enter 3D Game Site <i class="fas fa-arrow-right"></i>',
+    'p3.badge': '<i class="fas fa-rocket"></i> Launching Soon',
+    'p3.title': 'Urfa Mobil — Şanlıurfa City Guide',
+    'p3.desc': 'Comprehensive smart city and tourism app for Şanlıurfa. Features GPS proximity audio narration in TR/EN/AR, 42-line transit & live UrfaKart tracking, prayer times & adhan alerts, weather/news, pharmacies on duty, dark mode, and Gemini AI assistant.',
+    'p3.cta': '<i class="fas fa-compass"></i> Explore Şanlıurfa · Open 3D Showcase <i class="fas fa-arrow-right"></i>',
+    'p4.badge': '<i class="fas fa-lock"></i> Private Repo · 3D Game',
+    'p4.title': 'HaliSaha 3D — Pro Arena',
+    'p4.desc': 'Stylized 3D football game built in Godot 4. Create your own 3D footballer for 7v7 or 5v5 IP lobbies or play full 11v11 club & national matches with target-locked passing, sliding tackles, 360° dribbling, diving keepers, and procedural stadium audio. (Private repository.)',
+    'p4.cta': '<i class="fas fa-futbol"></i> Enter the Pitch · Open Game Site <i class="fas fa-arrow-right"></i>',
+    'p5.title': 'FitLab — AI Fitness & Calorie Coach',
+    'p5.desc': 'Published mobile fitness assistant offering AI Vision meal photo calorie analysis, pain-aware personal AI Workout Coach, step tracker, hydration & streak tracking. Live on Google Play. (Private repository.)',
+    'p5.cta1': '<i class="fas fa-cube"></i> Open 3D Showcase <i class="fas fa-arrow-right"></i>',
+    'p6.badge': '<i class="fas fa-atom"></i> Desktop AI',
+    'p6.title': 'Anka AI — Desktop Assistant',
+    'p6.desc': 'Desktop AI assistant that wakes on 2–3 claps, morphs 22,000 3D hologram particles into Human and Sun forms, inspects your live screen to explain errors/tables, opens apps by voice, navigates folders, and speaks via Gemini 3.8 Live.',
+    'p6.cta': '<i class="fas fa-laptop"></i> Open 3D Laptop · Download & Explore <i class="fas fa-arrow-right"></i>',
+    'p7.desc': 'Inspect plants, soil, and crop diseases in one tap from a photo, and generate scientific Gemini AI livestock feed rations for cattle and sheep. Now live on Google Play! (Private repository.)',
+    'p7.cta1': '<i class="fas fa-cube"></i> Open 3D App Showcase <i class="fas fa-arrow-right"></i>',
+    'p8.badge': '<i class="fas fa-layer-group"></i> Mobile + Web · Demo',
+    'p8.title': 'eAraç Satış (OTOAPEX)',
+    'p8.desc': 'Dual-track vehicle marketplace built as both a Mobile App and a Web Platform (Demo). Includes manual price/mileage/year range filters, paint/replaced/heavy-damage inspection, side-by-side comparison, and loan calculator.',
+    'p8.t2': 'Mobile App',
+    'p8.t3': 'Web Platform',
+    'p8.t4': 'Dual-Track',
+    'p8.cta1': '<i class="fas fa-cube"></i> Launch 3D Drift Intro <i class="fas fa-arrow-right"></i>',
+    'p8.cta2': '<i class="fas fa-eye"></i> Try Live Web Demo',
+    'lab.title': '<span class="title-comment">// </span>3D &amp; Experimental Lab',
+    'lab.subtitle': 'Interactive WebGL simulations, daily UI code snippets, and live browser privacy tools beyond flagship apps.',
+    'lab.l1Tag': 'Three.js · 360° Simulation',
+    'lab.l1Title': 'KAAN 3D Cockpit & TULGAR Helmet',
+    'lab.l1Desc': '5th-generation WebGL 3D cockpit experience for the KAAN fighter jet with a 360° see-through TULGAR helmet HUD.',
+    'lab.l1Cta': '<i class="fas fa-fighter-jet"></i> Enter Cockpit',
+    'lab.l2Tag': '@suncode.dev Series',
+    'lab.l2Title': 'Daily Code Library',
+    'lab.l2Desc': 'Free copy-paste modern UI components and CSS/JS web animations from the Daily Code series.',
+    'lab.l2Cta': '<i class="fas fa-code"></i> Open Library',
+    'lab.l3Tag': 'Live Security Tool',
+    'lab.l3Title': 'Browser Privacy & Permission Test',
+    'lab.l3Desc': 'Analyze in one click which device details, location data, and permissions your browser exposes to websites.',
+    'lab.l3Cta': '<i class="fas fa-shield-alt"></i> Start Test',
+    'contact.title': '<span class="title-comment">// </span>Contact',
+    'contact.intro': 'Feel free to reach out for new projects, collaborations, or opportunities.',
+    'contact.country': 'Turkey',
+    'contact.lblName': 'Name',
+    'contact.phName': 'Your Full Name',
+    'contact.lblEmail': 'Email',
+    'contact.lblMsg': 'Message',
+    'contact.phMsg': 'Write your message here...',
+    'contact.submit': '<i class="fas fa-paper-plane"></i> Send Message',
+    'footer.copy': '<span class="logo-bracket">&lt;</span><span class="logo-text">dev</span><span class="logo-bracket">/&gt;</span> &nbsp;·&nbsp; Coded with care &nbsp;·&nbsp; 2026',
+    'scroll.down': 'Scroll Down',
+  },
+};
+
+function applyLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'tr';
+  const dict = I18N[currentLang];
+  document.documentElement.lang = currentLang;
+  document.title = dict.pageTitle;
+
+  document.querySelectorAll('[data-i18n]').forEach((node) => {
+    const key = node.getAttribute('data-i18n');
+    if (dict[key] !== undefined) node.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach((node) => {
+    const key = node.getAttribute('data-i18n-html');
+    if (dict[key] !== undefined) node.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+    const key = node.getAttribute('data-i18n-placeholder');
+    if (dict[key] !== undefined) node.placeholder = dict[key];
+  });
+
+  const codeEl = document.getElementById('aboutCodeContent');
+  if (codeEl && dict.aboutCode) codeEl.innerHTML = dict.aboutCode;
+
+  texts = TYPE_WORDS[currentLang];
+  tIdx = 0;
+  cIdx = 0;
+  deleting = false;
+  if (el) el.textContent = '';
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+  });
+
+  try {
+    localStorage.setItem('site_lang', currentLang);
+  } catch (_) {}
+}
+
+document.querySelectorAll('.lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
+
+(function initLanguage() {
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  let saved = 'tr';
+  try {
+    saved = localStorage.getItem('site_lang') || 'tr';
+  } catch (_) {}
+  const initial = urlLang === 'en' || urlLang === 'tr' ? urlLang : saved;
+  if (initial === 'en') applyLanguage('en');
+})();
 
 function type() {
   const current = texts[tIdx];
@@ -254,8 +527,15 @@ if (contactForm) {
     const mailtoUrl = `mailto:gunesyazilim00@gmail.com?subject=${subject}&body=${body}`;
 
     btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
-    setFormStatus('info', 'Mesajınız <strong>gunesyazilim00@gmail.com</strong> adresine iletiliyor...');
+    btn.innerHTML = currentLang === 'en'
+      ? '<i class="fas fa-spinner fa-spin"></i> Sending...'
+      : '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
+    setFormStatus(
+      'info',
+      currentLang === 'en'
+        ? 'Delivering your message to <strong>gunesyazilim00@gmail.com</strong>...'
+        : 'Mesajınız <strong>gunesyazilim00@gmail.com</strong> adresine iletiliyor...'
+    );
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/gunesyazilim00@gmail.com', {
@@ -282,33 +562,43 @@ if (contactForm) {
         data.message.toLowerCase().includes('activation');
 
       if (isOk) {
-        btn.innerHTML = '<i class="fas fa-check"></i> Gönderildi!';
+        btn.innerHTML = currentLang === 'en'
+          ? '<i class="fas fa-check"></i> Sent!'
+          : '<i class="fas fa-check"></i> Gönderildi!';
         btn.style.background = 'linear-gradient(135deg, #00ff88, #00d4ff)';
         setFormStatus(
           'success',
-          '<i class="fas fa-check-circle"></i> Mesajınız başarıyla <strong>gunesyazilim00@gmail.com</strong> adresine gönderildi!'
+          currentLang === 'en'
+            ? '<i class="fas fa-check-circle"></i> Your message has been sent to <strong>gunesyazilim00@gmail.com</strong>!'
+            : '<i class="fas fa-check-circle"></i> Mesajınız başarıyla <strong>gunesyazilim00@gmail.com</strong> adresine gönderildi!'
         );
         this.reset();
       } else if (needsActivation) {
-        btn.innerHTML = '<i class="fas fa-envelope-open-text"></i> Onay Bekliyor';
+        btn.innerHTML = currentLang === 'en'
+          ? '<i class="fas fa-envelope-open-text"></i> Pending Activation'
+          : '<i class="fas fa-envelope-open-text"></i> Onay Bekliyor';
         setFormStatus(
           'info',
-          `İlk gönderim için <strong>gunesyazilim00@gmail.com</strong> adresine FormSubmit aktivasyon e-postası gönderildi (kutunuzdaki onay linkine bir kez tıklamanız yeterlidir).<br/>` +
-            `<a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> Doğrudan E-posta Uygulamasıyla Gönder</a>`
+          currentLang === 'en'
+            ? `A one-time FormSubmit activation email was sent to <strong>gunesyazilim00@gmail.com</strong>.<br/><a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> Send Directly via Email App</a>`
+            : `İlk gönderim için <strong>gunesyazilim00@gmail.com</strong> adresine FormSubmit aktivasyon e-postası gönderildi (kutunuzdaki onay linkine bir kez tıklamanız yeterlidir).<br/><a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> Doğrudan E-posta Uygulamasıyla Gönder</a>`
         );
       } else {
-        throw new Error(data.message || 'Sunucu yanıt vermedi');
+        throw new Error(data.message || 'Server error');
       }
     } catch (_) {
-      btn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Yedek Gönderim';
+      btn.innerHTML = currentLang === 'en'
+        ? '<i class="fas fa-exclamation-triangle"></i> Fallback Ready'
+        : '<i class="fas fa-exclamation-triangle"></i> Yedek Gönderim';
       setFormStatus(
         'error',
-        `Otomatik sunucu yanıt vermedi. Mesajınızı tek tıkla e-posta uygulamanız üzerinden gönderebilirsiniz:<br/>` +
-          `<a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> E-posta Uygulamasında Aç (gunesyazilim00@gmail.com)</a>`
+        currentLang === 'en'
+          ? `Automatic delivery failed. You can send your message with one click via your email client:<br/><a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> Open in Email App (gunesyazilim00@gmail.com)</a>`
+          : `Otomatik sunucu yanıt vermedi. Mesajınızı tek tıkla e-posta uygulamanız üzerinden gönderebilirsiniz:<br/><a class="mailto-fallback" href="${mailtoUrl}"><i class="fas fa-envelope"></i> E-posta Uygulamasında Aç (gunesyazilim00@gmail.com)</a>`
       );
     } finally {
       setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Gönder';
+        btn.innerHTML = I18N[currentLang]['contact.submit'];
         btn.style.background = '';
         btn.disabled = false;
       }, 3500);

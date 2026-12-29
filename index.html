@@ -25,7 +25,7 @@
   <meta name="twitter:description" content="Google Play uygulamaları, yapay zekâ çözümleri, Flutter/React Native projeleri ve 3D web deneyimleri." />
   <meta name="twitter:image" content="https://hattabgunes.github.io/WhatsApp%20Image%202026-06-29%20at%2017.07.42.jpeg" />
 
-  <link rel="stylesheet" href="style.css?v=20261229"/>
+  <link rel="stylesheet" href="style.css?v=20261230"/>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
@@ -42,16 +42,22 @@
       <span class="logo-bracket">/&gt;</span>
     </div>
     <ul class="nav-links">
-      <li><a href="#home">Ana Sayfa</a></li>
-      <li><a href="#about">Hakkımda</a></li>
-      <li><a href="#skills">Beceriler</a></li>
-      <li><a href="#projects">Projeler</a></li>
-      <li><a href="#lab">3D Lab</a></li>
-      <li><a href="#contact">İletişim</a></li>
+      <li><a href="#home" data-i18n="nav.home">Ana Sayfa</a></li>
+      <li><a href="#about" data-i18n="nav.about">Hakkımda</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Beceriler</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projeler</a></li>
+      <li><a href="#lab" data-i18n="nav.lab">3D Lab</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">İletişim</a></li>
     </ul>
-    <button type="button" class="hamburger" id="hamburger" aria-label="Menüyü aç veya kapat" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Dil Seçimi / Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -59,7 +65,7 @@
 
 
     <div class="hero-content">
-      <p class="hero-greeting">Merhaba, ben</p>
+      <p class="hero-greeting" data-i18n="hero.greeting">Merhaba, ben</p>
       <h1 class="hero-name">MUHAMMED HATTAB GÜNEŞ</h1>
       <div class="hero-title">
         <span class="static-text">&lt; </span>
@@ -67,14 +73,14 @@
         <span class="cursor">|</span>
         <span class="static-text"> /&gt;</span>
       </div>
-      <p class="hero-desc">Bilgisayar Mühendisi · Full Stack Developer · Problem Solver</p>
+      <p class="hero-desc" data-i18n="hero.desc">Bilgisayar Mühendisi · Mobil, Web &amp; Yapay Zekâ Geliştirici</p>
       <div class="hero-btns">
         <div class="hero-btns-main">
-          <a href="#projects" class="btn btn-primary">Projelerimi Gör</a>
-          <a href="https://play.google.com/store/apps/developer?id=sunsoftware" target="_blank" rel="noopener noreferrer" class="btn btn-play">
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Projelerimi Gör</a>
+          <a href="https://play.google.com/store/apps/developer?id=sunsoftware" target="_blank" rel="noopener noreferrer" class="btn btn-play" data-i18n-html="hero.ctaPlay">
             <i class="fab fa-google-play"></i> Google Play Hesabım
           </a>
-          <a href="#contact" class="btn btn-outline">İletişime Geç</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="hero.ctaContact">İletişime Geç</a>
         </div>
       </div>
 
@@ -84,7 +90,7 @@
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="container">
-      <h2 class="section-title">
+      <h2 class="section-title" data-i18n-html="about.title">
         <span class="title-comment">// </span>Hakkımda
       </h2>
       <div class="about-grid">
@@ -100,9 +106,9 @@
             <div class="image-border"></div>
           </div>
           <div class="about-stats">
-            <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Yıl Deneyim</span></div>
-            <div class="stat"><span class="stat-num">2</span><span class="stat-label">Google Play Yayını</span></div>
-            <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Aktif Ürün</span></div>
+            <div class="stat"><span class="stat-num">3+</span><span class="stat-label" data-i18n="about.statExp">Yıl Deneyim</span></div>
+            <div class="stat"><span class="stat-num">2</span><span class="stat-label" data-i18n="about.statPlay">Google Play Yayını</span></div>
+            <div class="stat"><span class="stat-num">8+</span><span class="stat-label" data-i18n="about.statProd">Aktif Ürün</span></div>
           </div>
         </div>
         <div class="about-text">
@@ -113,7 +119,7 @@
               <span class="dot green"></span>
               <span class="code-filename">developer.ts</span>
             </div>
-            <pre class="code-content"><code><span class="kw">const</span> <span class="var">developer</span> = {
+            <pre class="code-content"><code id="aboutCodeContent"><span class="kw">const</span> <span class="var">developer</span> = {
   <span class="prop">ad</span>: <span class="str">"Muhammed Hattab Güneş"</span>,
   <span class="prop">unvan</span>: <span class="str">"Bilgisayar Mühendisi"</span>,
   <span class="prop">odak</span>: [
@@ -135,13 +141,13 @@
   <!-- SKILLS -->
   <section class="skills" id="skills">
     <div class="container">
-      <h2 class="section-title">
+      <h2 class="section-title" data-i18n-html="skills.title">
         <span class="title-comment">// </span>Teknoloji Yığını &amp; Beceriler
       </h2>
       <div class="skills-grid skills-grid-4">
         <div class="skill-category">
-          <h3><i class="fas fa-mobile-screen-button"></i> Mobil Uygulama</h3>
-          <p class="skill-desc">Android &amp; iOS mağaza yayınından çoklu medya ve yerel depolamaya uçtan uca mobil geliştirme.</p>
+          <h3 data-i18n-html="skills.c1Title"><i class="fas fa-mobile-screen-button"></i> Mobil Uygulama</h3>
+          <p class="skill-desc" data-i18n="skills.c1Desc">Android &amp; iOS mağaza yayınından çoklu medya ve yerel depolamaya uçtan uca mobil geliştirme.</p>
           <div class="skill-badges">
             <span class="skill-badge accent">Flutter</span>
             <span class="skill-badge accent">Dart</span>
@@ -153,20 +159,20 @@
           </div>
         </div>
         <div class="skill-category">
-          <h3><i class="fas fa-brain"></i> Yapay Zekâ &amp; LLM</h3>
-          <p class="skill-desc">Görsel analiz, gerçek zamanlı sesli asistan ve alana özel akıllı öneri sistemleri.</p>
+          <h3 data-i18n-html="skills.c2Title"><i class="fas fa-brain"></i> Yapay Zekâ &amp; LLM</h3>
+          <p class="skill-desc" data-i18n="skills.c2Desc">Görsel analiz, gerçek zamanlı sesli asistan ve alana özel akıllı öneri sistemleri.</p>
           <div class="skill-badges">
             <span class="skill-badge accent">Gemini AI</span>
             <span class="skill-badge accent">Gemini Live</span>
             <span class="skill-badge">AI Vision</span>
             <span class="skill-badge">Screen Vision</span>
-            <span class="skill-badge">TTS &amp; Sesli Komut</span>
-            <span class="skill-badge">Prompt Mühendisliği</span>
+            <span class="skill-badge" data-i18n="skills.bTts">TTS &amp; Sesli Komut</span>
+            <span class="skill-badge" data-i18n="skills.bPrompt">Prompt Mühendisliği</span>
           </div>
         </div>
         <div class="skill-category">
-          <h3><i class="fas fa-server"></i> Web, Masaüstü &amp; Bulut</h3>
-          <p class="skill-desc">Tek kod tabanından responsive web platformları, gerçek zamanlı veritabanları ve masaüstü araçlar.</p>
+          <h3 data-i18n-html="skills.c3Title"><i class="fas fa-server"></i> Web, Masaüstü &amp; Bulut</h3>
+          <p class="skill-desc" data-i18n="skills.c3Desc">Tek kod tabanından responsive web platformları, gerçek zamanlı veritabanları ve masaüstü araçlar.</p>
           <div class="skill-badges">
             <span class="skill-badge accent">HTML5 / CSS3 / JS</span>
             <span class="skill-badge accent">Node.js</span>
@@ -178,8 +184,8 @@
           </div>
         </div>
         <div class="skill-category">
-          <h3><i class="fas fa-cubes"></i> 3D, Oyun &amp; Araçlar</h3>
-          <p class="skill-desc">Tarayıcı içi WebGL hologram/simülasyonlar, çok oyunculu oyun mekanikleri ve modern DevOps akışı.</p>
+          <h3 data-i18n-html="skills.c4Title"><i class="fas fa-cubes"></i> 3D, Oyun &amp; Araçlar</h3>
+          <p class="skill-desc" data-i18n="skills.c4Desc">Tarayıcı içi WebGL hologram/simülasyonlar, çok oyunculu oyun mekanikleri ve modern DevOps akışı.</p>
           <div class="skill-badges">
             <span class="skill-badge accent">Three.js / WebGL</span>
             <span class="skill-badge accent">Godot 4 &amp; GDScript</span>
@@ -196,13 +202,13 @@
   <!-- PROJECTS -->
   <section class="projects" id="projects">
     <div class="container">
-      <h2 class="section-title">
+      <h2 class="section-title" data-i18n-html="projects.title">
         <span class="title-comment">// </span>Projeler
       </h2>
       <div class="projects-grid">
 
         <div class="project-card featured">
-          <div class="project-badge"><i class="fas fa-pause-circle"></i> Askıda · Taslak &amp; Veritabanı Hazır</div>
+          <div class="project-badge" data-i18n-html="p1.badge"><i class="fas fa-pause-circle"></i> Askıda · Taslak &amp; Veritabanı Hazır</div>
           <div class="project-top">
             <div class="project-icon"><i class="fas fa-calculator"></i></div>
             <div class="project-links">
@@ -210,18 +216,18 @@
               <a href="uzaktan-muhasebe/index.html" title="Uzaktan Muhasebe 3D Vitrinini Aç"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
-          <h3><a href="uzaktan-muhasebe/index.html" class="project-title-link">Uzaktan Muhasebe — Mobil &amp; Masaüstü Sistem</a></h3>
-          <p>Muhasebecilerin cep telefonundan bordro, borcu yoktur ve beyanname süreçlerini yönetip ofis bilgisayarındaki arşiv klasörlerine otomatik PDF aktarımı yapabilmesi için tasarlanan sistem. Muhasebe alan bilgisi toplama aşamasında olduğu için şu an askıda (taslak) ve PostgreSQL veritabanı hazırdır.</p>
+          <h3><a href="uzaktan-muhasebe/index.html" class="project-title-link" data-i18n="p1.title">Uzaktan Muhasebe — Mobil &amp; Masaüstü Sistem</a></h3>
+          <p data-i18n="p1.desc">Muhasebecilerin cep telefonundan bordro, borcu yoktur ve beyanname süreçlerini yönetip ofis bilgisayarındaki arşiv klasörlerine otomatik PDF aktarımı yapabilmesi için tasarlanan sistem. Muhasebe alan bilgisi toplama aşamasında olduğu için şu an askıda (taslak) ve PostgreSQL veritabanı hazırdır.</p>
           <div class="project-tags">
-            <span>React Native</span><span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Masaüstü Ajan</span><span>Taslak</span>
+            <span>React Native</span><span>Node.js</span><span>TypeScript</span><span>PostgreSQL</span><span data-i18n="p1.t5">Masaüstü Ajan</span><span data-i18n="p1.t6">Taslak</span>
           </div>
-          <a href="uzaktan-muhasebe/index.html" class="project-cta">
+          <a href="uzaktan-muhasebe/index.html" class="project-cta" data-i18n-html="p1.cta">
             <i class="fas fa-cube"></i> 3D Sayılarla Vitrine Gir · Bilgi Desteği Ver <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <div class="project-card featured tide-card">
-          <div class="project-badge tide-badge"><i class="fas fa-lock"></i> Özel Repo · 3D Mobil Oyun</div>
+          <div class="project-badge tide-badge" data-i18n-html="p2.badge"><i class="fas fa-lock"></i> Özel Repo · 3D Mobil Oyun</div>
           <div class="project-top">
             <div class="project-icon tide-icon"><i class="fas fa-water"></i></div>
             <div class="project-links">
@@ -229,36 +235,36 @@
               <a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" title="Save Me: Rising Tide 3D Vitrinini Aç"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
-          <h3><a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" class="project-title-link">Save Me: Rising Tide — 3D Kurtarma Bulmacası</a></h3>
-          <p>Yükselen sulara karşı zamana yarışılan 50 bölümlük mobil bulmaca oyunu. 6×6 Match-3 su tahliyesi (Pompa Taşı &amp; Süper Prizma), lav/su fizikli Demir Çekme odaları, 5 temalı bölge &amp; Boss savaşları, 18 animasyonlu kahraman, 5 dakikalık can yenilenmesi ve Sınırsız Can sistemi bir arada. (Kaynak kodu özel repo olarak korunmaktadır.)</p>
+          <h3><a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" class="project-title-link" data-i18n="p2.title">Save Me: Rising Tide — 3D Kurtarma Bulmacası</a></h3>
+          <p data-i18n="p2.desc">Yükselen sulara karşı zamana yarışılan 50 bölümlük mobil bulmaca oyunu. 6×6 Match-3 su tahliyesi (Pompa Taşı &amp; Süper Prizma), lav/su fizikli Demir Çekme odaları, 5 temalı bölge &amp; Boss savaşları, 18 animasyonlu kahraman, 5 dakikalık can yenilenmesi ve Sınırsız Can sistemi bir arada. (Kaynak kodu özel repo olarak korunmaktadır.)</p>
           <div class="project-tags">
-            <span>HTML5 / JS</span><span>CSS 3D &amp; SVG</span><span>Match-3 Engine</span><span>Pull-the-Pin</span><span>50 Bölüm</span><span>18 Kahraman</span>
+            <span>HTML5 / JS</span><span>CSS 3D &amp; SVG</span><span>Match-3 Engine</span><span>Pull-the-Pin</span><span data-i18n="p2.t5">50 Bölüm</span><span data-i18n="p2.t6">18 Kahraman</span>
           </div>
-          <a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" class="project-cta tide-cta">
+          <a href="save-me-rising-tide/index.html" data-tide-transition="save-me-rising-tide/index.html?entered=1" class="project-cta tide-cta" data-i18n-html="p2.cta">
             <i class="fas fa-dungeon"></i> Kapıyı Aç · 3D Oyun Sitesine Gir <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <div class="project-card featured urfa-card">
-          <div class="project-badge urfa-badge"><i class="fas fa-rocket"></i> Çok Yakında Yayında</div>
+          <div class="project-badge urfa-badge" data-i18n-html="p3.badge"><i class="fas fa-rocket"></i> Çok Yakında Yayında</div>
           <div class="project-top">
             <div class="project-icon urfa-icon"><i class="fas fa-mosque"></i></div>
             <div class="project-links">
               <a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" title="Urfa Mobil 3D Şanlıurfa Vitrinini Aç"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
-          <h3><a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" class="project-title-link">Urfa Mobil — Şanlıurfa Rehberi</a></h3>
-          <p>Şanlıurfa için geliştirilen kapsamlı akıllı şehir ve turizm uygulaması. Canlı GPS yakınlık sensörüyle TR/EN/AR 3 dilde doğal sesli tarih anlatımı, 42 hatlı BELSAN ulaşım &amp; UrfaKart canlı takip, Diyanet canlı namaz vakitleri ve ezan bildirimi, canlı hava/haberler, nöbetçi eczaneler, karanlık mod ve Gemini AI asistanı bir arada.</p>
+          <h3><a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" class="project-title-link" data-i18n="p3.title">Urfa Mobil — Şanlıurfa Rehberi</a></h3>
+          <p data-i18n="p3.desc">Şanlıurfa için geliştirilen kapsamlı akıllı şehir ve turizm uygulaması. Canlı GPS yakınlık sensörüyle TR/EN/AR 3 dilde doğal sesli tarih anlatımı, 42 hatlı BELSAN ulaşım &amp; UrfaKart canlı takip, Diyanet canlı namaz vakitleri ve ezan bildirimi, canlı hava/haberler, nöbetçi eczaneler, karanlık mod ve Gemini AI asistanı bir arada.</p>
           <div class="project-tags">
             <span>React Native</span><span>Expo 53</span><span>TypeScript</span><span>Gemini AI</span><span>GPS &amp; TTS</span><span>TR/EN/AR</span>
           </div>
-          <a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" class="project-cta urfa-cta">
+          <a href="urfa-mobil/index.html" data-urfa-transition="urfa-mobil/index.html?entered=1" class="project-cta urfa-cta" data-i18n-html="p3.cta">
             <i class="fas fa-compass"></i> Şanlıurfa'ya Gir · 3D Proje Sitesini Aç <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <div class="project-card featured halisaha-card">
-          <div class="project-badge halisaha-badge"><i class="fas fa-lock"></i> Özel Repo · 3D Oyun</div>
+          <div class="project-badge halisaha-badge" data-i18n-html="p4.badge"><i class="fas fa-lock"></i> Özel Repo · 3D Oyun</div>
           <div class="project-top">
             <div class="project-icon halisaha-icon"><i class="fas fa-futbol"></i></div>
             <div class="project-links">
@@ -266,18 +272,18 @@
               <a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" title="HaliSaha 3D Vitrinini Aç"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
-          <h3><a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" class="project-title-link">HaliSaha 3D — Pro Arena</a></h3>
-          <p>Godot 4 ile geliştirilen 3D stilize futbol oyunu. Kendi 3D karakterini oluşturup 14'lü (7v7) ve 10'lu (5v5) IP odalarında tek karakterle oyna ya da milli/lig takımlarıyla 11v11 maçlara çık; hedef tespitli pas kilidi, kayarak top kapma, 360° çalım, uçan kaleci ve prosedürel stadyum sesleri dahil. (Kaynak kodu özel repo olarak korunmaktadır.)</p>
+          <h3><a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" class="project-title-link" data-i18n="p4.title">HaliSaha 3D — Pro Arena</a></h3>
+          <p data-i18n="p4.desc">Godot 4 ile geliştirilen 3D stilize futbol oyunu. Kendi 3D karakterini oluşturup 14'lü (7v7) ve 10'lu (5v5) IP odalarında tek karakterle oyna ya da milli/lig takımlarıyla 11v11 maçlara çık; hedef tespitli pas kilidi, kayarak top kapma, 360° çalım, uçan kaleci ve prosedürel stadyum sesleri dahil. (Kaynak kodu özel repo olarak korunmaktadır.)</p>
           <div class="project-tags">
             <span>Godot 4</span><span>GDScript</span><span>ENet IP Multiplayer</span><span>3D Low-Poly</span><span>Procedural Audio</span>
           </div>
-          <a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" class="project-cta halisaha-cta">
+          <a href="halisaha-3d/index.html" data-ball-transition="halisaha-3d/index.html" class="project-cta halisaha-cta" data-i18n-html="p4.cta">
             <i class="fas fa-futbol"></i> Sahaya Gir · Proje Sitesini Aç <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <div class="project-card featured">
-          <div class="project-badge fitlab-badge"><i class="fab fa-google-play"></i> Google Play'de Yayında</div>
+          <div class="project-badge fitlab-badge" data-i18n-html="common.gplayLive"><i class="fab fa-google-play"></i> Google Play'de Yayında</div>
           <div class="project-top">
             <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
             <div class="project-links">
@@ -285,41 +291,41 @@
               <a href="saglikli-yasam-kocu/app.html" title="Uygulamayı İnteraktif Tanıtımda Gör"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
-          <h3><a href="saglikli-yasam-kocu/app.html" class="project-title-link">FitLab — AI Fitness &amp; Kalori</a></h3>
-          <p>Fotoğrafla Kalori Analizi (AI Vision), ağrı dostu kişisel Yapay Zeka Antrenman Koçu, adım sayar, su &amp; rutin serisi sunan ve Google Play'de yayında olan mobil fitness asistanı. (Kaynak kodu özel repo olarak korunmaktadır.)</p>
+          <h3><a href="saglikli-yasam-kocu/app.html" class="project-title-link" data-i18n="p5.title">FitLab — AI Fitness &amp; Kalori</a></h3>
+          <p data-i18n="p5.desc">Fotoğrafla Kalori Analizi (AI Vision), ağrı dostu kişisel Yapay Zeka Antrenman Koçu, adım sayar, su &amp; rutin serisi sunan ve Google Play'de yayında olan mobil fitness asistanı. (Kaynak kodu özel repo olarak korunmaktadır.)</p>
           <div class="project-tags">
             <span>AI Vision</span><span>Gemini AI</span><span>Firebase</span><span>React Native</span>
           </div>
           <div class="project-cta-group">
-            <a href="saglikli-yasam-kocu/app.html" class="project-cta">
+            <a href="saglikli-yasam-kocu/app.html" class="project-cta" data-i18n-html="p5.cta1">
               <i class="fas fa-cube"></i> 3D Tanıtımı Aç <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="https://play.google.com/store/apps/details?id=com.saglikliyasam.app" target="_blank" rel="noopener noreferrer" class="project-cta play-cta">
+            <a href="https://play.google.com/store/apps/details?id=com.saglikliyasam.app" target="_blank" rel="noopener noreferrer" class="project-cta play-cta" data-i18n-html="common.gplayBtn">
               <i class="fab fa-google-play"></i> Google Play'den İndir
             </a>
           </div>
         </div>
 
         <div class="project-card featured">
-          <div class="project-badge"><i class="fas fa-atom"></i> Masaüstü AI</div>
+          <div class="project-badge" data-i18n-html="p6.badge"><i class="fas fa-atom"></i> Masaüstü AI</div>
           <div class="project-top">
             <div class="project-icon"><i class="fas fa-laptop-code"></i></div>
             <div class="project-links">
               <a href="anka-ai/index.html" title="Anka AI 3D Bilgisayar Tanıtımını Aç"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
-          <h3><a href="anka-ai/index.html" class="project-title-link">Anka AI — Masaüstü Asistan</a></h3>
-          <p>2 veya 3 alkışla uyanıp 22.000 3D hologram atomundan dinamik İnsan ve Güneş suretlerine dönüşen; canlı ekranını görerek hataları/tabloları yorumlayan, sesli komutla uygulama açan, ekrandaki dosya ve klasörlere girip çıkabilen ve davudi sesli Gemini 3.8 Live destekli masaüstü yapay zeka uygulaması.</p>
+          <h3><a href="anka-ai/index.html" class="project-title-link" data-i18n="p6.title">Anka AI — Masaüstü Asistan</a></h3>
+          <p data-i18n="p6.desc">2 veya 3 alkışla uyanıp 22.000 3D hologram atomundan dinamik İnsan ve Güneş suretlerine dönüşen; canlı ekranını görerek hataları/tabloları yorumlayan, sesli komutla uygulama açan, ekrandaki dosya ve klasörlere girip çıkabilen ve davudi sesli Gemini 3.8 Live destekli masaüstü yapay zeka uygulaması.</p>
           <div class="project-tags">
             <span>Electron</span><span>Three.js</span><span>Gemini Live</span><span>Screen Vision</span><span>PC Control</span>
           </div>
-          <a href="anka-ai/index.html" class="project-cta">
+          <a href="anka-ai/index.html" class="project-cta" data-i18n-html="p6.cta">
             <i class="fas fa-laptop"></i> 3D Bilgisayarı Aç · İndirmek için siteyi gör <i class="fas fa-arrow-right"></i>
           </a>
         </div>
 
         <div class="project-card featured">
-          <div class="project-badge fitlab-badge"><i class="fab fa-google-play"></i> Google Play'de Yayında</div>
+          <div class="project-badge fitlab-badge" data-i18n-html="common.gplayLive"><i class="fab fa-google-play"></i> Google Play'de Yayında</div>
           <div class="project-top">
             <div class="project-icon"><i class="fas fa-tractor"></i></div>
             <div class="project-links">
@@ -328,22 +334,22 @@
             </div>
           </div>
           <h3><a href="rasyon-mobil/app.html" class="project-title-link">FarmAsistan</a></h3>
-          <p>Tek tıkla fotoğraftan bitki bilgilerini, hastalık ve toprak analizini öğrenin; büyükbaş ve küçükbaş sürünüz için Gemini AI destekli bilimsel hayvan beslenme reçeteleri oluşturun. Google Play'de yayında! (Kaynak kodu özel repo olarak korunmaktadır.)</p>
+          <p data-i18n="p7.desc">Tek tıkla fotoğraftan bitki bilgilerini, hastalık ve toprak analizini öğrenin; büyükbaş ve küçükbaş sürünüz için Gemini AI destekli bilimsel hayvan beslenme reçeteleri oluşturun. Google Play'de yayında! (Kaynak kodu özel repo olarak korunmaktadır.)</p>
           <div class="project-tags">
             <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Firebase</span><span>Gemini AI</span>
           </div>
           <div class="project-cta-group">
-            <a href="rasyon-mobil/app.html" class="project-cta">
+            <a href="rasyon-mobil/app.html" class="project-cta" data-i18n-html="p7.cta1">
               <i class="fas fa-cube"></i> 3D Uygulama Tanıtımını Aç <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="https://play.google.com/store/apps/details?id=com.hattab00.rasyonmobil" target="_blank" rel="noopener noreferrer" class="project-cta play-cta">
+            <a href="https://play.google.com/store/apps/details?id=com.hattab00.rasyonmobil" target="_blank" rel="noopener noreferrer" class="project-cta play-cta" data-i18n-html="common.gplayBtn">
               <i class="fab fa-google-play"></i> Google Play'den İndir
             </a>
           </div>
         </div>
 
         <div class="project-card featured">
-          <div class="project-badge"><i class="fas fa-layer-group"></i> Mobil + Web · Demo</div>
+          <div class="project-badge" data-i18n-html="p8.badge"><i class="fas fa-layer-group"></i> Mobil + Web · Demo</div>
           <div class="project-top">
             <div class="project-icon"><i class="fas fa-car-side"></i></div>
             <div class="project-links">
@@ -351,16 +357,16 @@
               <a href="earac-satis/demo/index.html" target="_blank" rel="noopener noreferrer" title="eAraç Satış Demo Sitesi"><i class="fas fa-external-link-alt"></i></a>
             </div>
           </div>
-          <h3><a href="earac-satis/index.html" class="project-title-link">eAraç Satış (OTOAPEX)</a></h3>
-          <p>Hem Mobil Uygulama hem de Web Sitesi olarak 2 kulvarda geliştirilen yeni nesil araç satış platformu (Demo). Manuel fiyat/km/yıl filtreleri, boya–değişen–ağır hasar ekspertizi, kıyaslama ve taksit hesabı içerir.</p>
+          <h3><a href="earac-satis/index.html" class="project-title-link" data-i18n="p8.title">eAraç Satış (OTOAPEX)</a></h3>
+          <p data-i18n="p8.desc">Hem Mobil Uygulama hem de Web Sitesi olarak 2 kulvarda geliştirilen yeni nesil araç satış platformu (Demo). Manuel fiyat/km/yıl filtreleri, boya–değişen–ağır hasar ekspertizi, kıyaslama ve taksit hesabı içerir.</p>
           <div class="project-tags">
-            <span>Flutter</span><span>Mobil App</span><span>Web Sitesi</span><span>2 Kulvar</span><span>Demo</span>
+            <span>Flutter</span><span data-i18n="p8.t2">Mobil App</span><span data-i18n="p8.t3">Web Sitesi</span><span data-i18n="p8.t4">2 Kulvar</span><span>Demo</span>
           </div>
           <div class="project-cta-group">
-            <a href="earac-satis/index.html" class="project-cta">
+            <a href="earac-satis/index.html" class="project-cta" data-i18n-html="p8.cta1">
               <i class="fas fa-cube"></i> 3D Drift Tanıtımı Aç <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="earac-satis/demo/index.html" target="_blank" rel="noopener noreferrer" class="project-cta play-cta">
+            <a href="earac-satis/demo/index.html" target="_blank" rel="noopener noreferrer" class="project-cta play-cta" data-i18n-html="p8.cta2">
               <i class="fas fa-eye"></i> eAraç Satış Demo'ya Bak
             </a>
           </div>
@@ -373,19 +379,19 @@
   <!-- 3D & DENEYSEL LABORATUVAR -->
   <section class="lab-section" id="lab">
     <div class="container">
-      <h2 class="section-title">
+      <h2 class="section-title" data-i18n-html="lab.title">
         <span class="title-comment">// </span>3D &amp; Deneysel Laboratuvar
       </h2>
-      <p class="lab-subtitle">Ana ürünlerin dışındaki interaktif WebGL simülasyonları, günlük UI kod koleksiyonu ve tarayıcı gizlilik araçları.</p>
+      <p class="lab-subtitle" data-i18n="lab.subtitle">Ana ürünlerin dışındaki interaktif WebGL simülasyonları, günlük UI kod koleksiyonu ve tarayıcı gizlilik araçları.</p>
       <div class="lab-grid">
         <div class="lab-card">
           <div class="lab-card-head">
             <span class="lab-icon kaan"><i class="fas fa-fighter-jet"></i></span>
-            <span class="lab-tag">Three.js · 360° Simülasyon</span>
+            <span class="lab-tag" data-i18n="lab.l1Tag">Three.js · 360° Simülasyon</span>
           </div>
-          <h3>KAAN 3D Kokpit &amp; TULGAR Kask</h3>
-          <p>Milli Muharip Uçak KAAN'ın 5. nesil 3D WebGL kokpit deneyimi ve TULGAR kask vizörüyle 360° görünüm simülatörü.</p>
-          <a href="kaan-kokpit/index.html?v=7" class="btn btn-sm btn-kaan">
+          <h3 data-i18n="lab.l1Title">KAAN 3D Kokpit &amp; TULGAR Kask</h3>
+          <p data-i18n="lab.l1Desc">Milli Muharip Uçak KAAN'ın 5. nesil 3D WebGL kokpit deneyimi ve TULGAR kask vizörüyle 360° görünüm simülatörü.</p>
+          <a href="kaan-kokpit/index.html?v=7" class="btn btn-sm btn-kaan" data-i18n-html="lab.l1Cta">
             <i class="fas fa-fighter-jet"></i> Kokpite Gir
           </a>
         </div>
@@ -393,11 +399,11 @@
         <div class="lab-card">
           <div class="lab-card-head">
             <span class="lab-icon daily"><i class="fas fa-code"></i></span>
-            <span class="lab-tag">@suncode.dev Serisi</span>
+            <span class="lab-tag" data-i18n="lab.l2Tag">@suncode.dev Serisi</span>
           </div>
-          <h3>Günlük Kod Serisi</h3>
-          <p>Her Gün 1 Kod serisinden ücretsiz, kopyala-yapıştır modern UI bileşenleri ve CSS/JS web animasyonları kütüphanesi.</p>
-          <a href="gunluk-kod/index.html" class="btn btn-sm btn-daily">
+          <h3 data-i18n="lab.l2Title">Günlük Kod Serisi</h3>
+          <p data-i18n="lab.l2Desc">Her Gün 1 Kod serisinden ücretsiz, kopyala-yapıştır modern UI bileşenleri ve CSS/JS web animasyonları kütüphanesi.</p>
+          <a href="gunluk-kod/index.html" class="btn btn-sm btn-daily" data-i18n-html="lab.l2Cta">
             <i class="fas fa-code"></i> Kütüphaneyi Aç
           </a>
         </div>
@@ -405,11 +411,11 @@
         <div class="lab-card">
           <div class="lab-card-head">
             <span class="lab-icon privacy"><i class="fas fa-shield-alt"></i></span>
-            <span class="lab-tag">Canlı Güvenlik Aracı</span>
+            <span class="lab-tag" data-i18n="lab.l3Tag">Canlı Güvenlik Aracı</span>
           </div>
-          <h3>Tarayıcı Gizlilik &amp; İzin Testi</h3>
-          <p>Tek tıkla tarayıcınızın web sitelerine hangi cihaz, konum ve izin verilerini açık bıraktığını canlı analiz edin.</p>
-          <a href="gizlilik-testi/index.html" class="btn btn-sm btn-privacy">
+          <h3 data-i18n="lab.l3Title">Tarayıcı Gizlilik &amp; İzin Testi</h3>
+          <p data-i18n="lab.l3Desc">Tek tıkla tarayıcınızın web sitelerine hangi cihaz, konum ve izin verilerini açık bıraktığını canlı analiz edin.</p>
+          <a href="gizlilik-testi/index.html" class="btn btn-sm btn-privacy" data-i18n-html="lab.l3Cta">
             <i class="fas fa-shield-alt"></i> Testi Başlat
           </a>
         </div>
@@ -419,12 +425,12 @@
   <!-- CONTACT -->
   <section class="contact" id="contact">
     <div class="container">
-      <h2 class="section-title">
+      <h2 class="section-title" data-i18n-html="contact.title">
         <span class="title-comment">// </span>İletişim
       </h2>
       <div class="contact-grid">
         <div class="contact-info">
-          <p class="contact-intro">Yeni projeler, fırsatlar veya sadece merhaba demek için ulaşabilirsiniz.</p>
+          <p class="contact-intro" data-i18n="contact.intro">Yeni projeler, fırsatlar veya sadece merhaba demek için ulaşabilirsiniz.</p>
           <div class="contact-links">
             <a href="mailto:gunesyazilim00@gmail.com" class="contact-link">
               <i class="fas fa-envelope"></i>
@@ -442,26 +448,26 @@
               <i class="fab fa-instagram"></i>
               <span>@m.hattabguness</span>
             </a>
-            <a href="#" class="contact-link">
+            <div class="contact-link">
               <i class="fas fa-map-marker-alt"></i>
-              <span>Türkiye</span>
-            </a>
+              <span data-i18n="contact.country">Türkiye</span>
+            </div>
           </div>
         </div>
         <form class="contact-form" id="contactForm" action="https://formsubmit.co/gunesyazilim00@gmail.com" method="POST">
           <div class="form-group">
-            <label for="name">İsim</label>
-            <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" required/>
+            <label for="name" data-i18n="contact.lblName">İsim</label>
+            <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" data-i18n-placeholder="contact.phName" required/>
           </div>
           <div class="form-group">
-            <label for="email">E-posta</label>
+            <label for="email" data-i18n="contact.lblEmail">E-posta</label>
             <input type="email" id="email" name="email" placeholder="email@example.com" required/>
           </div>
           <div class="form-group">
-            <label for="message">Mesaj</label>
-            <textarea id="message" name="message" rows="5" placeholder="Mesajınızı buraya yazın..." required></textarea>
+            <label for="message" data-i18n="contact.lblMsg">Mesaj</label>
+            <textarea id="message" name="message" rows="5" placeholder="Mesajınızı buraya yazın..." data-i18n-placeholder="contact.phMsg" required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-full" id="contactSubmitBtn">
+          <button type="submit" class="btn btn-primary btn-full" id="contactSubmitBtn" data-i18n-html="contact.submit">
             <i class="fas fa-paper-plane"></i> Gönder
           </button>
           <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
@@ -473,7 +479,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <p>
+      <p data-i18n-html="footer.copy">
         <span class="logo-bracket">&lt;</span>
         <span class="logo-text">dev</span>
         <span class="logo-bracket">/&gt;</span>
@@ -489,7 +495,7 @@
     </button>
     <button type="button" class="scroll-arrow-btn scroll-down" id="scrollDownBtn" aria-label="Aşağı kaydır" title="Aşağı Kaydır">
       <i class="fas fa-chevron-down"></i>
-      <span class="scroll-hint-text">Aşağı Kaydır</span>
+      <span class="scroll-hint-text" data-i18n="scroll.down">Aşağı Kaydır</span>
     </button>
   </div>
 
@@ -537,6 +543,6 @@
   </div>
 
   <script src="save-me-rising-tide/characters.js"></script>
-  <script src="script.js?v=20261229"></script>
+  <script src="script.js?v=20261230"></script>
 </body>
 </html>
