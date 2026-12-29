@@ -795,6 +795,39 @@ section {
 /* ========= PROJECTS ========= */
 .projects { background: rgba(15,21,37,0.52); }
 
+.projects-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: -1.4rem 0 2.2rem;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: rgba(15, 21, 37, 0.72);
+  color: var(--text-dim);
+  font-family: var(--font-code);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(0, 212, 255, 0.35);
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -810,6 +843,16 @@ section {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card.is-filtered-out {
+  display: none;
+}
+
+.project-card .project-tags {
+  margin-top: auto;
 }
 .project-card::before {
   content: '';

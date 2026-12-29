@@ -174,36 +174,41 @@ const I18N = {
     'skills.c4Title': '<i class="fas fa-cubes"></i> 3D, Oyun &amp; Araçlar',
     'skills.c4Desc': 'Tarayıcı içi WebGL hologram/simülasyonlar, çok oyunculu oyun mekanikleri ve modern DevOps akışı.',
     'projects.title': '<span class="title-comment">// </span>Projeler',
+    'filter.all': 'Tümü (8)',
+    'filter.play': 'Google Play (2)',
+    'filter.mobile': 'Mobil & Web (6)',
+    'filter.game': '3D & Oyun (2)',
+    'filter.ai': 'Yapay Zekâ (4)',
     'common.gplayLive': '<i class="fab fa-google-play"></i> Google Play\'de Yayında',
     'common.gplayBtn': '<i class="fab fa-google-play"></i> Google Play\'den İndir',
     'p1.badge': '<i class="fas fa-pause-circle"></i> Askıda · Taslak &amp; Veritabanı Hazır',
     'p1.title': 'Uzaktan Muhasebe — Mobil & Masaüstü Sistem',
-    'p1.desc': 'Muhasebecilerin cep telefonundan bordro, borcu yoktur ve beyanname süreçlerini yönetip ofis bilgisayarındaki arşiv klasörlerine otomatik PDF aktarımı yapabilmesi için tasarlanan sistem. Muhasebe alan bilgisi toplama aşamasında olduğu için şu an askıda (taslak) ve PostgreSQL veritabanı hazırdır.',
+    'p1.desc': 'Muhasebecilerin cep telefonundan bordro, borcu yoktur ve beyanname süreçlerini yönetip ofis bilgisayarına otomatik PDF aktarımı yapması için tasarlanan sistem. Alan bilgisi toplama aşamasında askıda olup PostgreSQL veritabanı hazırdır.',
     'p1.t5': 'Masaüstü Ajan',
     'p1.t6': 'Taslak',
     'p1.cta': '<i class="fas fa-cube"></i> 3D Sayılarla Vitrine Gir · Bilgi Desteği Ver <i class="fas fa-arrow-right"></i>',
     'p2.badge': '<i class="fas fa-lock"></i> Özel Repo · 3D Mobil Oyun',
     'p2.title': 'Save Me: Rising Tide — 3D Kurtarma Bulmacası',
-    'p2.desc': 'Yükselen sulara karşı zamana yarışılan 50 bölümlük mobil bulmaca oyunu. 6×6 Match-3 su tahliyesi (Pompa Taşı & Süper Prizma), lav/su fizikli Demir Çekme odaları, 5 temalı bölge & Boss savaşları, 18 animasyonlu kahraman, 5 dakikalık can yenilenmesi ve Sınırsız Can sistemi bir arada. (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p2.desc': 'Yükselen sulara karşı zamana yarışılan 50 bölümlük; 6×6 Match-3 su tahliyesi, lav/su fizikli Demir Çekme odaları ve Boss savaşları sunan mobil bulmaca oyunu. 18 animasyonlu kahraman ve 5 temalı bölge içerir.',
     'p2.t5': '50 Bölüm',
     'p2.t6': '18 Kahraman',
     'p2.cta': '<i class="fas fa-dungeon"></i> Kapıyı Aç · 3D Oyun Sitesine Gir <i class="fas fa-arrow-right"></i>',
     'p3.badge': '<i class="fas fa-rocket"></i> Çok Yakında Yayında',
     'p3.title': 'Urfa Mobil — Şanlıurfa Rehberi',
-    'p3.desc': 'Şanlıurfa için geliştirilen kapsamlı akıllı şehir ve turizm uygulaması. Canlı GPS yakınlık sensörüyle TR/EN/AR 3 dilde doğal sesli tarih anlatımı, 42 hatlı BELSAN ulaşım & UrfaKart canlı takip, Diyanet canlı namaz vakitleri ve ezan bildirimi, canlı hava/haberler, nöbetçi eczaneler, karanlık mod ve Gemini AI asistanı bir arada.',
+    'p3.desc': 'Şanlıurfa için GPS yakınlık sensörlü TR/EN/AR sesli tarih anlatımı, 42 hatlı BELSAN/UrfaKart canlı takibi ve Diyanet namaz vakitleri sunan akıllı şehir uygulaması. Nöbetçi eczaneler, hava durumu ve Gemini AI rehberi tek çatı altında.',
     'p3.cta': '<i class="fas fa-compass"></i> Şanlıurfa\'ya Gir · 3D Proje Sitesini Aç <i class="fas fa-arrow-right"></i>',
     'p4.badge': '<i class="fas fa-lock"></i> Özel Repo · 3D Oyun',
     'p4.title': 'HaliSaha 3D — Pro Arena',
-    'p4.desc': 'Godot 4 ile geliştirilen 3D stilize futbol oyunu. Kendi 3D karakterini oluşturup 14\'lü (7v7) ve 10\'lu (5v5) IP odalarında tek karakterle oyna ya da milli/lig takımlarıyla 11v11 maçlara çık; hedef tespitli pas kilidi, kayarak top kapma, 360° çalım, uçan kaleci ve prosedürel stadyum sesleri dahil. (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p4.desc': 'Godot 4 ile geliştirilen, 7v7 ve 5v5 IP odalarında tek oyuncu kontrolü ya da milli/lig takımlarıyla 11v11 maç deneyimi sunan stilize 3D futbol oyunu. Pas kilidi, kayarak müdahale, 360° çalım ve prosedürel stadyum sesleri içerir.',
     'p4.cta': '<i class="fas fa-futbol"></i> Sahaya Gir · Proje Sitesini Aç <i class="fas fa-arrow-right"></i>',
     'p5.title': 'FitLab — AI Fitness & Kalori',
-    'p5.desc': 'Fotoğrafla Kalori Analizi (AI Vision), ağrı dostu kişisel Yapay Zeka Antrenman Koçu, adım sayar, su & rutin serisi sunan ve Google Play\'de yayında olan mobil fitness asistanı. (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p5.desc': 'Fotoğraftan kalori analizi (AI Vision), ağrı dostu kişisel yapay zekâ antrenman koçu, adım sayar ve su/rutin takibi sunan mobil fitness asistanı. Google Play\'de yayında olup kaynak kodu özel repo olarak korunmaktadır.',
     'p5.cta1': '<i class="fas fa-cube"></i> 3D Tanıtımı Aç <i class="fas fa-arrow-right"></i>',
     'p6.badge': '<i class="fas fa-atom"></i> Masaüstü AI',
     'p6.title': 'Anka AI — Masaüstü Asistan',
-    'p6.desc': '2 veya 3 alkışla uyanıp 22.000 3D hologram atomundan dinamik İnsan ve Güneş suretlerine dönüşen; canlı ekranını görerek hataları/tabloları yorumlayan, sesli komutla uygulama açan, ekrandaki dosya ve klasörlere girip çıkabilen ve davudi sesli Gemini 3.8 Live destekli masaüstü yapay zeka uygulaması.',
+    'p6.desc': '2–3 alkışla uyanıp 22.000 3D hologram atomundan dinamik suretlere dönüşen, canlı ekranı görerek hata ve tabloları yorumlayan masaüstü yapay zekâ asistanı. Sesli komutla uygulama açıp klasör gezebilir ve Gemini 3.8 Live ile konuşur.',
     'p6.cta': '<i class="fas fa-laptop"></i> 3D Bilgisayarı Aç · İndirmek için siteyi gör <i class="fas fa-arrow-right"></i>',
-    'p7.desc': 'Tek tıkla fotoğraftan bitki bilgilerini, hastalık ve toprak analizini öğrenin; büyükbaş ve küçükbaş sürünüz için Gemini AI destekli bilimsel hayvan beslenme reçeteleri oluşturun. Google Play\'de yayında! (Kaynak kodu özel repo olarak korunmaktadır.)',
+    'p7.desc': 'Tek tıkla fotoğraftan bitki teşhisi ve toprak analizi yapan; büyükbaş ve küçükbaş sürüler için Gemini AI destekli bilimsel rasyon reçeteleri üreten tarım asistanı. Google Play\'de yayında olup kaynak kodu özel repo olarak korunmaktadır.',
     'p7.cta1': '<i class="fas fa-cube"></i> 3D Uygulama Tanıtımını Aç <i class="fas fa-arrow-right"></i>',
     'p8.badge': '<i class="fas fa-layer-group"></i> Mobil + Web · Demo',
     'p8.title': 'eAraç Satış (OTOAPEX)',
@@ -281,36 +286,41 @@ const I18N = {
     'skills.c4Title': '<i class="fas fa-cubes"></i> 3D, Games &amp; Tooling',
     'skills.c4Desc': 'In-browser WebGL holograms and simulations, multiplayer game systems, and modern DevOps workflows.',
     'projects.title': '<span class="title-comment">// </span>Projects',
+    'filter.all': 'All (8)',
+    'filter.play': 'Google Play (2)',
+    'filter.mobile': 'Mobile & Web (6)',
+    'filter.game': '3D & Games (2)',
+    'filter.ai': 'AI & LLM (4)',
     'common.gplayLive': '<i class="fab fa-google-play"></i> Live on Google Play',
     'common.gplayBtn': '<i class="fab fa-google-play"></i> Get it on Google Play',
     'p1.badge': '<i class="fas fa-pause-circle"></i> On Hold · Draft &amp; Database Ready',
     'p1.title': 'Remote Accounting — Mobile & Desktop System',
-    'p1.desc': 'Designed for accountants to manage payroll, tax declarations, and clearance workflows from mobile and sync PDFs automatically into office archive folders. Currently paused at domain-research stage with PostgreSQL database ready.',
+    'p1.desc': 'Cross-platform system enabling accountants to manage payroll and tax workflows from mobile and sync PDFs to office archives automatically. Currently on hold during domain research with PostgreSQL schema ready.',
     'p1.t5': 'Desktop Agent',
     'p1.t6': 'Draft',
     'p1.cta': '<i class="fas fa-cube"></i> Enter 3D Showcase · Share Domain Input <i class="fas fa-arrow-right"></i>',
     'p2.badge': '<i class="fas fa-lock"></i> Private Repo · 3D Mobile Game',
     'p2.title': 'Save Me: Rising Tide — 3D Rescue Puzzle',
-    'p2.desc': '50-level mobile rescue puzzle racing against rising floods. Combines 6×6 Match-3 drainage (Pump Tile & Super Prism), lava/water Pull-the-Pin rooms, 5 themed worlds & Boss fights, 18 animated heroes, and 5-minute energy regen. (Private repository.)',
+    'p2.desc': '50-level rescue puzzle game racing rising floods with 6×6 Match-3 drainage, physics-based Pull-the-Pin chambers, and Boss encounters. Features 18 animated heroes across 5 themed zones.',
     'p2.t5': '50 Levels',
     'p2.t6': '18 Heroes',
     'p2.cta': '<i class="fas fa-dungeon"></i> Open Gate · Enter 3D Game Site <i class="fas fa-arrow-right"></i>',
     'p3.badge': '<i class="fas fa-rocket"></i> Launching Soon',
     'p3.title': 'Urfa Mobil — Şanlıurfa City Guide',
-    'p3.desc': 'Comprehensive smart city and tourism app for Şanlıurfa. Features GPS proximity audio narration in TR/EN/AR, 42-line transit & live UrfaKart tracking, prayer times & adhan alerts, weather/news, pharmacies on duty, dark mode, and Gemini AI assistant.',
+    'p3.desc': 'Smart city & tourism guide for Şanlıurfa featuring GPS-triggered TR/EN/AR audio history, 42-line live transit tracking, and prayer time alerts. Combines on-duty pharmacies, weather, and a Gemini AI assistant.',
     'p3.cta': '<i class="fas fa-compass"></i> Explore Şanlıurfa · Open 3D Showcase <i class="fas fa-arrow-right"></i>',
     'p4.badge': '<i class="fas fa-lock"></i> Private Repo · 3D Game',
     'p4.title': 'HaliSaha 3D — Pro Arena',
-    'p4.desc': 'Stylized 3D football game built in Godot 4. Create your own 3D footballer for 7v7 or 5v5 IP lobbies or play full 11v11 club & national matches with target-locked passing, sliding tackles, 360° dribbling, diving keepers, and procedural stadium audio. (Private repository.)',
+    'p4.desc': 'Stylized 3D football game built in Godot 4 featuring single-player control in 7v7/5v5 IP lobbies alongside full 11v11 matches. Includes target-locked passing, sliding tackles, 360° dribbling, and procedural stadium audio.',
     'p4.cta': '<i class="fas fa-futbol"></i> Enter the Pitch · Open Game Site <i class="fas fa-arrow-right"></i>',
     'p5.title': 'FitLab — AI Fitness & Calorie Coach',
-    'p5.desc': 'Published mobile fitness assistant offering AI Vision meal photo calorie analysis, pain-aware personal AI Workout Coach, step tracker, hydration & streak tracking. Live on Google Play. (Private repository.)',
+    'p5.desc': 'Published mobile fitness assistant offering AI Vision meal calorie analysis, a pain-aware AI workout coach, step counter, and hydration/streak tracking. Live on Google Play with a private source repository.',
     'p5.cta1': '<i class="fas fa-cube"></i> Open 3D Showcase <i class="fas fa-arrow-right"></i>',
     'p6.badge': '<i class="fas fa-atom"></i> Desktop AI',
     'p6.title': 'Anka AI — Desktop Assistant',
-    'p6.desc': 'Desktop AI assistant that wakes on 2–3 claps, morphs 22,000 3D hologram particles into Human and Sun forms, inspects your live screen to explain errors/tables, opens apps by voice, navigates folders, and speaks via Gemini 3.8 Live.',
+    'p6.desc': 'Desktop AI assistant that wakes on 2–3 claps, morphs 22,000 3D hologram particles into dynamic forms, and inspects your live screen to explain errors or tables. Opens apps by voice and speaks via Gemini 3.8 Live.',
     'p6.cta': '<i class="fas fa-laptop"></i> Open 3D Laptop · Download & Explore <i class="fas fa-arrow-right"></i>',
-    'p7.desc': 'Inspect plants, soil, and crop diseases in one tap from a photo, and generate scientific Gemini AI livestock feed rations for cattle and sheep. Now live on Google Play! (Private repository.)',
+    'p7.desc': 'Smart agriculture assistant providing one-tap plant disease and soil analysis from photos, plus scientific Gemini AI livestock ration plans. Live on Google Play with a private source repository.',
     'p7.cta1': '<i class="fas fa-cube"></i> Open 3D App Showcase <i class="fas fa-arrow-right"></i>',
     'p8.badge': '<i class="fas fa-layer-group"></i> Mobile + Web · Demo',
     'p8.title': 'eAraç Satış (OTOAPEX)',
@@ -388,6 +398,27 @@ function applyLanguage(lang) {
 document.querySelectorAll('.lang-btn').forEach((btn) => {
   btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
 });
+
+// ===========================
+//  PROJECT CATEGORY FILTERING
+// ===========================
+const projectsFilter = document.getElementById('projectsFilter');
+if (projectsFilter) {
+  projectsFilter.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    const filter = btn.dataset.filter || 'all';
+    projectsFilter.querySelectorAll('.filter-btn').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+    });
+    document.querySelectorAll('.projects-grid .project-card').forEach((card) => {
+      const cats = (card.dataset.cats || '').split(/\s+/);
+      const show = filter === 'all' || cats.includes(filter);
+      card.classList.toggle('is-filtered-out', !show);
+      if (show) card.classList.add('visible');
+    });
+  });
+}
 
 (function initLanguage() {
   const urlLang = new URLSearchParams(window.location.search).get('lang');
