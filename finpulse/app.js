@@ -608,9 +608,34 @@ function renderTransactionsTable() {
 // =====================================================
 //  6. CSV PARSER & EXPORT
 // =====================================================
+function parseCsvAmount(raw) {
+  let s = String(raw || '0').trim().replace(/\s+/g, '');
+  const hasComma = s.includes(',');
+  const hasDot = s.includes('.');
+  if (hasComma && hasDot) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else {
+      s = s.replace(/,/g, '');
+    }
+  } else if (hasComma) {
+    s = s.replace(',', '.');
+  } else if (hasDot && /\.\d{3}(?!\d)/.test(s) && !/\.\d{1,2}$/.test(s)) {
+    s = s.replace(/\./g, '');
+  }
+  return Math.abs(parseFloat(s.replace(/[^0-9.-]/g, '')) || 0);
+}
+
 function handleCsvText(text) {
-  const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length < 2) return;
+  const clean = text.replace(/^\uFEFF/, '');
+  const lines = clean.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  const statusEl = document.getElementById('csvStatus');
+  if (lines.length < 2) {
+    statusEl.textContent = lang === 'en'
+      ? 'No valid rows found. Format: Date,Description,Category,Amount,Type'
+      : 'Geçerli satır bulunamadı. Örnek format: Tarih,Açıklama,Kategori,Tutar,Tür';
+    return;
+  }
 
   const sep = lines[0].includes(';') ? ';' : ',';
   const imported = [];
@@ -622,11 +647,10 @@ function handleCsvText(text) {
     const date = cols[0].slice(0, 10) || new Date().toISOString().slice(0, 10);
     const desc = cols[1] || 'CSV İşlemi';
     const cat = cols[2] || 'Diğer';
-    const rawNum = (cols[3] || '0').replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, '');
-    const amount = Math.abs(parseFloat(rawNum) || 0);
+    const amount = parseCsvAmount(cols[3]);
     const typeRaw = (cols[4] || '').toLowerCase();
     const type =
-      typeRaw.includes('gelir') || typeRaw.includes('income') || parseFloat(rawNum) > 0 && typeRaw === '' && cat.toLowerCase().includes('gelir')
+      typeRaw.includes('gelir') || typeRaw.includes('income') || (typeRaw === '' && cat.toLowerCase().includes('gelir'))
         ? 'income'
         : 'expense';
 
@@ -646,10 +670,14 @@ function handleCsvText(text) {
     transactions = [...imported, ...transactions];
     saveState();
     renderDashboard();
-    document.getElementById('csvStatus').textContent =
+    statusEl.textContent =
       lang === 'en'
         ? `${imported.length} transactions imported successfully.`
         : `${imported.length} işlem başarıyla içe aktarıldı.`;
+  } else {
+    statusEl.textContent = lang === 'en'
+      ? 'Could not read valid amounts from CSV. Format: Date,Description,Category,Amount,Type'
+      : 'CSV içinden geçerli tutar okunamadı. Örnek: Tarih,Açıklama,Kategori,Tutar,Tür';
   }
 }
 
@@ -658,11 +686,15 @@ function exportCsv() {
   const rows = transactions
     .map((t) => `"${t.date}","${t.desc}","${t.cat}",${t.amount},${t.type === 'income' ? 'Gelir' : 'Gider'}`)
     .join('\n');
-  const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(blob);
+  a.href = url;
   a.download = 'finpulse-rapor.csv';
+  document.body.appendChild(a);
   a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // =====================================================
@@ -761,7 +793,10 @@ dropZone.addEventListener('drop', (e) => {
 });
 fileInput.addEventListener('change', (e) => {
   const file = e.target.files[0];
-  if (file) file.text().then(handleCsvText);
+  if (file) {
+    file.text().then(handleCsvText);
+    fileInput.value = '';
+  }
 });
 
 document.querySelectorAll('.lang-btn').forEach((b) => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finpulse-v2-20261230';
+const CACHE_NAME = 'finpulse-v3-20261230';
 const ASSETS = [
   './',
   './index.html',
