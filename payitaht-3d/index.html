@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payitahtın Gölgesi — 3D Eski İstanbul RPG | Muhammed Hattab Güneş</title>
+  <title>Payitahtın Gölgesi — 3D Aksiyon-RPG | Muhammed Hattab Güneş</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261231_1" />
 </head>
 <body>
   <div class="ambient-glow glow-gold"></div>
@@ -28,8 +28,7 @@
       </div>
 
       <div class="nav-actions">
-        <a href="#istanbul-3d" class="nav-link">3D İstanbul</a>
-        <a href="#studio" class="nav-link">3D Silah &amp; Top</a>
+        <a href="#studio" class="nav-link">3D Silah &amp; Şahi Topu</a>
         <a href="#systems" class="nav-link">Sistemler</a>
         <a href="#roadmap" class="nav-link">Yol Haritası</a>
         <span class="badge-wip">
@@ -40,16 +39,16 @@
   </header>
 
   <main>
-    <!-- HERO & INTERACTIVE 3D ISTANBUL -->
-    <section id="istanbul-3d" class="hero-section">
+    <!-- HERO & 3D WEAPON / ŞAHİ CANNON STUDIO -->
+    <section id="studio" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="wip-pill">
-            <span class="pulse-dot"></span> GODOT 4.8 · AKTİF GELİŞTİRME (v0.4 PROTOTİP)
+            <span class="pulse-dot"></span> GODOT 4.8 · GELİŞTİRME AŞAMASINDA (v0.4 PROTOTİP)
           </div>
           <h1>PAYİTAHTIN <span>GÖLGESİ</span></h1>
           <p class="hero-lead">
-            Eski İstanbul'un Arnavut kaldırımlı sokaklarında <strong>Hasan Sabbah'ın suikastçilerine</strong> karşı mücadele ettiğiniz 3D üçüncü şahıs aksiyon-gizlilik RPG oyunu. 24 saatlik dinamik ezan ve ışık döngüsü, itibar tabanlı ahlak sistemi, Boğaz gemileri ve gizli saldırı mekanikleriyle geliştiriliyor.
+            Eski İstanbul atmosferinde <strong>Hasan Sabbah'ın suikastçilerine</strong> karşı mücadele ettiğiniz 3D üçüncü şahıs aksiyon-gizlilik RPG oyunu. 24 saatlik dinamik ezan ve ışık döngüsü, itibar tabanlı ahlak sistemi, gizli saldırı mekanikleri ve yaşayan NPC rutinleriyle geliştiriliyor.
           </p>
 
           <div class="hero-stats">
@@ -62,55 +61,21 @@
               <span>Gizli Sırt Darbesi</span>
             </div>
             <div class="stat-box">
-              <strong>Godot 4</strong>
-              <span>Mixamo 3D &amp; GDScript</span>
+              <strong>Harita</strong>
+              <span>Düzenleme Aşamasında</span>
             </div>
-          </div>
-
-          <div class="time-controls">
-            <span class="ctrl-label"><i class="fas fa-sun"></i> 3D Sahne Vaktini Değiştir:</span>
-            <div class="time-btns">
-              <button class="time-btn" data-time="6"><i class="fas fa-cloud-sun"></i> Sabah 06:00</button>
-              <button class="time-btn active" data-time="13"><i class="fas fa-sun"></i> Öğle 13:00</button>
-              <button class="time-btn" data-time="19"><i class="fas fa-moon"></i> Akşam 19:00</button>
-              <button class="time-btn" data-time="22"><i class="fas fa-star"></i> Gece 22:00</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="viewport-card">
-          <div class="viewport-hud-top">
-            <span id="hudTimeBadge">13:00 | Öğle Vakti</span>
-            <span class="hud-hint"><i class="fas fa-mouse"></i> Döndürmek için sürükle</span>
-          </div>
-          <div class="ezan-banner" id="ezanBanner">🕌 Vakit Ezanı Okunuyor...</div>
-          <canvas id="istanbulCanvas"></canvas>
-          <div class="viewport-hud-bottom">
-            <span>Selatin Camii · Cumbalı Konaklar · Boğaz Kalyonu</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3D WEAPON & CANNON STUDIO -->
-    <section id="studio" class="studio-section">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">İNTERAKTİF 3D VİTRİN</span>
-          <h2>Osmanlı Silahları &amp; <span>Şahi Topu</span> Atölyesi</h2>
-          <p>Oyun içi silahları ve kuşatma topunu 3D olarak inceleyin; Şahi Topu'nu doğrudan tarayıcıda ateşleyin.</p>
-        </div>
-
-        <div class="studio-grid">
-          <div class="studio-canvas-wrap">
-            <canvas id="studioCanvas"></canvas>
-            <button id="fireStudioCannon" class="btn-fire-cannon" style="display: none;">
-              <i class="fas fa-fire"></i> Şahi Topunu Ateşle!
-            </button>
           </div>
 
           <div class="studio-selector">
-            <button class="weapon-tab active" data-weapon="sam">
+            <button class="weapon-tab active" data-weapon="sahi">
+              <div class="w-icon"><i class="fas fa-bomb"></i></div>
+              <div class="w-info">
+                <strong>Şahi Topu (3D)</strong>
+                <span>Tarihi Kuşatma Topu · Etkileşimli Ateşleme</span>
+              </div>
+            </button>
+
+            <button class="weapon-tab" data-weapon="sam">
               <div class="w-icon"><i class="fas fa-khanda"></i></div>
               <div class="w-info">
                 <strong>Şam Kılıcı</strong>
@@ -133,15 +98,18 @@
                 <span>50 Akçe · 30 Hasar · Gizli Saldırılarda 3x Kritik</span>
               </div>
             </button>
-
-            <button class="weapon-tab" data-weapon="sahi">
-              <div class="w-icon"><i class="fas fa-bomb"></i></div>
-              <div class="w-info">
-                <strong>Şahi Topu (3D)</strong>
-                <span>Tarihi Kuşatma Topu · Etkileşimli Ateşleme Testi</span>
-              </div>
-            </button>
           </div>
+        </div>
+
+        <div class="studio-canvas-wrap" style="height: 460px;">
+          <div class="viewport-hud-top">
+            <span id="studioWeaponBadge">Şahi Topu · 3D İnceleme</span>
+            <span class="hud-hint"><i class="fas fa-hand-pointer"></i> Döndürmek için sürükle</span>
+          </div>
+          <canvas id="studioCanvas"></canvas>
+          <button id="fireStudioCannon" class="btn-fire-cannon">
+            <i class="fas fa-fire"></i> Şahi Topunu Ateşle!
+          </button>
         </div>
       </div>
     </section>
@@ -208,15 +176,15 @@
           <div class="road-item done">
             <span class="road-badge"><i class="fas fa-check"></i> Tamamlandı</span>
             <div>
-              <strong>Aşama 3 &amp; 4: Gizlilik, Mixamo 3D Karakterler &amp; Eski İstanbul</strong>
-              <p>Gerçek 3D erkek/kadın köylüler, zırhlı suikastçiler, Boğaz gemileri, Selatin Camii, PBR dokular ve gizli saldırı.</p>
+              <strong>Aşama 3 &amp; 4: Gizlilik, Mixamo 3D Karakterler &amp; Savaş Mekaniği</strong>
+              <p>Gerçek 3D erkek/kadın köylüler, zırhlı suikastçiler, kemik bağlantılı silahlar, PBR dokular ve gizli saldırı.</p>
             </div>
           </div>
           <div class="road-item wip">
             <span class="road-badge"><i class="fas fa-spinner fa-spin"></i> Devam Ediyor</span>
             <div>
-              <strong>Aşama 5: Tam Hikaye Görevleri, Seslendirme &amp; Windows Derleme</strong>
-              <p>Genişletilmiş Kapalıçarşı içi, özgün ezan/müzik ses dosyaları, bölüm sonu suikastçi lideri ve Windows .exe yayını.</p>
+              <strong>Aşama 5: Eski İstanbul Haritası, Seslendirme &amp; Windows Derleme</strong>
+              <p>Detaylı İstanbul harita tasarımı şu an aktif olarak düzenleniyor; tamamlandığında 3D görseller ve Windows .exe yayını eklenecek.</p>
             </div>
           </div>
         </div>
@@ -230,6 +198,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=20261231_1"></script>
 </body>
 </html>
