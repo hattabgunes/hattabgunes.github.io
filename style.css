@@ -1904,3 +1904,18 @@ body.impact-shaking {
   color: #e7e5e4;
   letter-spacing: 0.04em;
 }
+
+
+@media (max-width: 600px) {
+  .cannon-title-box {
+    width: calc(100% - 32px);
+    padding: 20px 16px;
+  }
+  .cannon-kicker {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+  .cannon-sub {
+    font-size: 0.84rem;
+  }
+}
