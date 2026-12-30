@@ -148,7 +148,7 @@ const I18N = {
     'about.title': '<span class="title-comment">// </span>Hakkımda',
     'about.statExp': 'Yıl Deneyim',
     'about.statPlay': 'Google Play Yayını',
-    'about.statProd': 'Aktif Ürün',
+    'about.statProd': 'Proje',
     aboutCode: `<span class="kw">const</span> <span class="var">developer</span> = {
   <span class="prop">ad</span>: <span class="str">"Muhammed Hattab Güneş"</span>,
   <span class="prop">unvan</span>: <span class="str">"Bilgisayar Mühendisi"</span>,
@@ -268,7 +268,7 @@ const I18N = {
     'about.title': '<span class="title-comment">// </span>About Me',
     'about.statExp': 'Years Experience',
     'about.statPlay': 'Google Play Apps',
-    'about.statProd': 'Active Products',
+    'about.statProd': 'Projects',
     aboutCode: `<span class="kw">const</span> <span class="var">developer</span> = {
   <span class="prop">name</span>: <span class="str">"Muhammed Hattab Güneş"</span>,
   <span class="prop">role</span>: <span class="str">"Computer Engineer"</span>,
