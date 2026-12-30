@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPulse | Canlı Finans, Bütçe &amp; Veri Analiz Platformu</title>
+  <meta name="description" content="Canlı döviz ve kripto kurları, CSV harcama analizi, lineer regresyon harcama tahmini ve abonelik tespiti sunan PWA uyumlu finans ve veri analitik platformu." />
+  <meta name="theme-color" content="#050914" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css?v=20261230" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-left">
+        <a href="../index.html#projects" class="back-btn" data-i18n-html="nav.back">
+          <i class="fas fa-arrow-left"></i> Portföye Dön
+        </a>
+        <div class="brand">
+          <img src="icon.svg" alt="FinPulse Logo" />
+          <div>
+            <span class="brand-name">FinPulse</span>
+            <span class="brand-sub" data-i18n="nav.sub">Canlı Finans &amp; Veri Analizi (PWA)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="pill-btn" id="installBtn" hidden>
+          <i class="fas fa-mobile-screen-button"></i> <span data-i18n="btn.install">Uygulamayı Kur</span>
+        </button>
+        <button type="button" class="pill-btn" id="exportCsvBtn">
+          <i class="fas fa-file-csv"></i> <span data-i18n="btn.csv">CSV İndir</span>
+        </button>
+        <button type="button" class="pill-btn primary" id="printPdfBtn">
+          <i class="fas fa-file-pdf"></i> <span data-i18n="btn.pdf">PDF / Rapor</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE MARKET TICKER -->
+  <div class="ticker-bar">
+    <div class="container ticker-inner">
+      <div class="ticker-items" id="tickerItems">
+        <span class="ticker-chip">USD/TRY: <strong>--</strong></span>
+        <span class="ticker-chip">EUR/TRY: <strong>--</strong></span>
+        <span class="ticker-chip">GBP/TRY: <strong>--</strong></span>
+        <span class="ticker-chip">BTC/USD: <strong>--</strong></span>
+        <span class="ticker-chip">ETH/USD: <strong>--</strong></span>
+      </div>
+      <div class="ticker-status">
+        <span class="live-dot"></span>
+        <span id="marketStatusText" data-i18n="market.loading">Canlı kurlar yükleniyor...</span>
+        <button type="button" class="pill-btn" id="refreshMarketsBtn" style="padding:4px 9px;font-size:0.74rem;">
+          <i class="fas fa-rotate"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-wrap">
+    <!-- HERO SUMMARY -->
+    <section class="hero-strip">
+      <div>
+        <span class="pwa-badge"><i class="fas fa-mobile-alt"></i> <span data-i18n="hero.badge">PWA · Web &amp; Mobil Ana Ekrana Kurulabilir</span></span>
+        <h1 data-i18n="hero.title">Kişisel Finans, Canlı Kur &amp; ML Harcama Tahmin Paneli</h1>
+        <p data-i18n="hero.desc">
+          Banka/harcama CSV dosyanızı sürükleyip bırakın ya da manuel işlem ekleyin. Tarayıcınızdan tek veri bile dışarı çıkmadan nakit akışı, kategori analizi, abonelik tespiti ve lineer regresyon gelecek ay tahmini alın.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="pill-btn primary" id="loadSampleBtn">
+          <i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="btn.sample">6 Aylık Örnek Veri Yükle</span>
+        </button>
+        <button type="button" class="pill-btn" id="clearDataBtn">
+          <i class="fas fa-trash-can"></i> <span data-i18n="btn.clear">Verileri Sıfırla</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span data-i18n="kpi.income">Toplam Gelir</span>
+          <i class="fas fa-arrow-trend-up" style="color:var(--emerald-bright);"></i>
+        </div>
+        <div class="kpi-val green" id="kpiIncome">0 ₺</div>
+        <div class="kpi-sub" id="kpiIncomeSub">--</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span data-i18n="kpi.expense">Toplam Gider</span>
+          <i class="fas fa-arrow-trend-down" style="color:#f87171;"></i>
+        </div>
+        <div class="kpi-val red" id="kpiExpense">0 ₺</div>
+        <div class="kpi-sub" id="kpiExpenseSub">--</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span data-i18n="kpi.net">Net Nakit &amp; Tasarruf</span>
+          <i class="fas fa-piggy-bank" style="color:#38bdf8;"></i>
+        </div>
+        <div class="kpi-val cyan" id="kpiNet">0 ₺</div>
+        <div class="kpi-sub" id="kpiScoreSub">--</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span data-i18n="kpi.forecast">ML Gelecek Ay Tahmini</span>
+          <i class="fas fa-brain" style="color:#fbbf24;"></i>
+        </div>
+        <div class="kpi-val amber" id="kpiForecast">0 ₺</div>
+        <div class="kpi-sub" id="kpiForecastSub">--</div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="charts-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title"><i class="fas fa-chart-column"></i> <span data-i18n="chart.trendTitle">Aylık Gelir / Gider &amp; ML Tahmini</span></div>
+            <div class="panel-sub" data-i18n="chart.trendSub">Son aylar gerçekleşen nakit akışı + lineer regresyon gider trendi</div>
+          </div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="trendCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title"><i class="fas fa-chart-pie"></i> <span data-i18n="chart.catTitle">Kategori Dağılımı</span></div>
+            <div class="panel-sub" data-i18n="chart.catSub">Gider kalemlerinin oransal analizi</div>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut-canvas-box">
+            <canvas id="donutCanvas"></canvas>
+          </div>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CSV IMPORT + LIVE CONVERTER + RECURRING SUBSCRIPTIONS -->
+    <section class="tools-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><i class="fas fa-file-arrow-up"></i> <span data-i18n="csv.title">CSV / Banka Ekstresi İçe Aktar</span></div>
+        </div>
+        <div class="csv-drop" id="csvDropZone">
+          <i class="fas fa-cloud-arrow-up"></i>
+          <p><strong data-i18n="csv.dropBold">CSV dosyanızı buraya sürükleyin</strong> <span data-i18n="csv.dropSub">veya tıklayıp seçin</span></p>
+          <p style="font-size:0.76rem;margin-top:4px;font-family:var(--font-code);">Tarih,Açıklama,Kategori,Tutar,Tür</p>
+          <input type="file" id="csvFileInput" accept=".csv,.txt" hidden />
+        </div>
+        <div class="panel-sub" id="csvStatus" style="margin-bottom:14px;"></div>
+
+        <div class="panel-head" style="margin-top:6px;">
+          <div class="panel-title"><i class="fas fa-coins"></i> <span data-i18n="conv.title">Canlı Döviz &amp; Kripto Çevirici</span></div>
+        </div>
+        <div class="converter-row">
+          <div class="field">
+            <label for="convAmount" data-i18n="conv.amount">Miktar</label>
+            <input type="number" id="convAmount" value="100" min="0" step="any" />
+          </div>
+          <div class="field">
+            <label for="convPair" data-i18n="conv.pair">Birim Dönüşümü</label>
+            <select id="convPair">
+              <option value="USD_TRY">USD → TRY</option>
+              <option value="EUR_TRY">EUR → TRY</option>
+              <option value="GBP_TRY">GBP → TRY</option>
+              <option value="BTC_USD">BTC → USD</option>
+              <option value="BTC_TRY">BTC → TRY</option>
+              <option value="ETH_USD">ETH → USD</option>
+            </select>
+          </div>
+          <button type="button" class="pill-btn primary" id="convCalcBtn" data-i18n="conv.calc">Hesapla</button>
+        </div>
+        <div class="conv-result" id="convResult">--</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title"><i class="fas fa-repeat"></i> <span data-i18n="sub.title">Tekrarlayan Abonelik &amp; Akıllı Bulgular</span></div>
+            <div class="panel-sub" data-i18n="sub.sub">Aylık düzenli ödemelerin otomatik tespiti ve yıllık maliyet</div>
+          </div>
+        </div>
+        <div class="insight-list" id="insightList"></div>
+      </div>
+    </section>
+
+    <!-- MANUAL ENTRY & TRANSACTIONS TABLE -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title"><i class="fas fa-list-check"></i> <span data-i18n="tx.title">İşlem Ekle &amp; Hareket Dökümü</span></div>
+          <div class="panel-sub" data-i18n="tx.sub">Tarayıcınızda yerel (localStorage) olarak saklanır</div>
+        </div>
+        <div class="field" style="min-width:220px;">
+          <input type="search" id="txSearch" placeholder="İşlem veya kategori ara..." data-i18n-placeholder="tx.searchPh" />
+        </div>
+      </div>
+
+      <form class="tx-form" id="txForm">
+        <div class="field">
+          <label for="txDate" data-i18n="tx.date">Tarih</label>
+          <input type="date" id="txDate" required />
+        </div>
+        <div class="field">
+          <label for="txDesc" data-i18n="tx.desc">Açıklama</label>
+          <input type="text" id="txDesc" placeholder="Örn. Market / Maaş / Netflix" data-i18n-placeholder="tx.descPh" required />
+        </div>
+        <div class="field">
+          <label for="txCat" data-i18n="tx.cat">Kategori</label>
+          <select id="txCat">
+            <option value="Maaş & Gelir">Maaş &amp; Gelir</option>
+            <option value="Kira & Ev">Kira &amp; Ev</option>
+            <option value="Market & Gıda">Market &amp; Gıda</option>
+            <option value="Abonelikler">Abonelikler</option>
+            <option value="Faturalar">Faturalar</option>
+            <option value="Ulaşım">Ulaşım</option>
+            <option value="Yatırım">Yatırım</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="txAmount" data-i18n="tx.amount">Tutar (₺)</label>
+          <input type="number" id="txAmount" min="1" step="any" placeholder="1500" required />
+        </div>
+        <div class="field">
+          <label for="txType" data-i18n="tx.type">Tür</label>
+          <select id="txType">
+            <option value="expense" data-i18n="tx.expense">Gider</option>
+            <option value="income" data-i18n="tx.income">Gelir</option>
+          </select>
+        </div>
+        <button type="submit" class="pill-btn primary" style="height:39px;">
+          <i class="fas fa-plus"></i> <span data-i18n="tx.add">Ekle</span>
+        </button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="tx.date">Tarih</th>
+              <th data-i18n="tx.desc">Açıklama</th>
+              <th data-i18n="tx.cat">Kategori</th>
+              <th data-i18n="tx.type">Tür</th>
+              <th data-i18n="tx.amount">Tutar</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p data-i18n-html="footer.copy">
+      <strong>FinPulse</strong> · Muhammed Hattab Güneş · Tarayıcı &amp; PWA Finans Analitiği · 2026
+    </p>
+  </footer>
+
+  <script src="app.js?v=20261230"></script>
+</body>
+</html>
