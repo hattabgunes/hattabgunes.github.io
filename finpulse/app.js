@@ -7,12 +7,13 @@ const CACHE_RATES_KEY = 'finpulse_rates_cache_v1';
 let lang = 'tr';
 let transactions = [];
 let rates = {
-  USD_TRY: 35.2,
-  EUR_TRY: 36.8,
-  GBP_TRY: 44.1,
-  BTC_USD: 94500,
-  ETH_USD: 3350,
-  source: 'fallback',
+  USD_TRY: null,
+  EUR_TRY: null,
+  GBP_TRY: null,
+  BTC_USD: null,
+  ETH_USD: null,
+  fxLive: false,
+  cryptoLive: false,
 };
 
 const PALETTE = ['#10b981', '#06b6d4', '#6366f1', '#f59e0b', '#ec4899', '#8b5cf6', '#64748b'];
@@ -28,6 +29,7 @@ const I18N = {
     'btn.clear': 'Verileri Sıfırla',
     'market.loading': 'Canlı kurlar yükleniyor...',
     'market.live': 'Canlı Piyasa API',
+    'market.partial': 'Kısmi Canlı / Önbellek',
     'market.cached': 'Önbellek / Çevrimdışı Kur',
     'hero.badge': 'PWA · Web & Mobil Ana Ekrana Kurulabilir',
     'hero.title': 'Kişisel Finans, Canlı Kur & ML Harcama Tahmin Paneli',
@@ -81,6 +83,7 @@ const I18N = {
     'btn.clear': 'Reset Data',
     'market.loading': 'Fetching live market rates...',
     'market.live': 'Live Market API',
+    'market.partial': 'Partial Live / Cached',
     'market.cached': 'Cached / Offline Rates',
     'hero.badge': 'PWA · Installable on Mobile & Desktop',
     'hero.title': 'Personal Finance, Live FX & ML Spend Forecast',
@@ -186,36 +189,60 @@ async function fetchLiveMarkets() {
   try {
     const cached = localStorage.getItem(CACHE_RATES_KEY);
     if (cached) {
-      Object.assign(rates, JSON.parse(cached));
+      const parsed = JSON.parse(cached);
+      rates.USD_TRY = parsed.USD_TRY ?? rates.USD_TRY;
+      rates.EUR_TRY = parsed.EUR_TRY ?? rates.EUR_TRY;
+      rates.GBP_TRY = parsed.GBP_TRY ?? rates.GBP_TRY;
+      rates.BTC_USD = parsed.BTC_USD ?? rates.BTC_USD;
+      rates.ETH_USD = parsed.ETH_USD ?? rates.ETH_USD;
     }
   } catch (_) {}
 
-  let gotLive = false;
+  rates.fxLive = false;
+  rates.cryptoLive = false;
+
+  const applyFxRates = (r) => {
+    if (r?.TRY && r?.EUR && r?.GBP) {
+      rates.USD_TRY = r.TRY;
+      rates.EUR_TRY = r.TRY / r.EUR;
+      rates.GBP_TRY = r.TRY / r.GBP;
+      return true;
+    }
+    return false;
+  };
+
   try {
-    const [fxUsd, fxEur, fxGbp] = await Promise.all([
-      fetch('https://api.frankfurter.app/latest?base=USD&symbols=TRY').then((r) => r.json()),
-      fetch('https://api.frankfurter.app/latest?base=EUR&symbols=TRY').then((r) => r.json()),
-      fetch('https://api.frankfurter.app/latest?base=GBP&symbols=TRY').then((r) => r.json()),
-    ]);
-    if (fxUsd?.rates?.TRY) rates.USD_TRY = fxUsd.rates.TRY;
-    if (fxEur?.rates?.TRY) rates.EUR_TRY = fxEur.rates.TRY;
-    if (fxGbp?.rates?.TRY) rates.GBP_TRY = fxGbp.rates.TRY;
-    gotLive = true;
+    const fx = await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=TRY,EUR,GBP').then((res) => res.json());
+    rates.fxLive = applyFxRates(fx?.rates);
   } catch (_) {}
+
+  if (!rates.fxLive) {
+    try {
+      const fx2 = await fetch('https://open.er-api.com/v6/latest/USD').then((res) => res.json());
+      rates.fxLive = applyFxRates(fx2?.rates);
+    } catch (_) {}
+  }
 
   try {
     const crypto = await fetch(
       'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd'
-    ).then((r) => r.json());
-    if (crypto?.bitcoin?.usd) rates.BTC_USD = crypto.bitcoin.usd;
-    if (crypto?.ethereum?.usd) rates.ETH_USD = crypto.ethereum.usd;
-    gotLive = true;
+    ).then((res) => res.json());
+    if (crypto?.bitcoin?.usd && crypto?.ethereum?.usd) {
+      rates.BTC_USD = crypto.bitcoin.usd;
+      rates.ETH_USD = crypto.ethereum.usd;
+      rates.cryptoLive = true;
+    }
   } catch (_) {}
 
-  rates.source = gotLive ? 'live' : 'fallback';
-  if (gotLive) {
+  if (rates.fxLive || rates.cryptoLive) {
     try {
-      localStorage.setItem(CACHE_RATES_KEY, JSON.stringify(rates));
+      localStorage.setItem(CACHE_RATES_KEY, JSON.stringify({
+        USD_TRY: rates.USD_TRY,
+        EUR_TRY: rates.EUR_TRY,
+        GBP_TRY: rates.GBP_TRY,
+        BTC_USD: rates.BTC_USD,
+        ETH_USD: rates.ETH_USD,
+      }));
     } catch (_) {}
   }
 
@@ -226,34 +253,45 @@ async function fetchLiveMarkets() {
 function renderTicker() {
   const items = document.getElementById('tickerItems');
   const statusEl = document.getElementById('marketStatusText');
+  const fmtRate = (v, suffix) =>
+    typeof v === 'number' ? `${v.toFixed(2)} ${suffix}` : '--';
+  const fmtCoin = (v) =>
+    typeof v === 'number' ? `$${Math.round(v).toLocaleString('en-US')}` : '--';
+
   items.innerHTML = `
-    <span class="ticker-chip">USD/TRY: <strong>${rates.USD_TRY.toFixed(2)} ₺</strong></span>
-    <span class="ticker-chip">EUR/TRY: <strong>${rates.EUR_TRY.toFixed(2)} ₺</strong></span>
-    <span class="ticker-chip">GBP/TRY: <strong>${rates.GBP_TRY.toFixed(2)} ₺</strong></span>
-    <span class="ticker-chip">BTC/USD: <strong>$${Math.round(rates.BTC_USD).toLocaleString('en-US')}</strong></span>
-    <span class="ticker-chip">ETH/USD: <strong>$${Math.round(rates.ETH_USD).toLocaleString('en-US')}</strong></span>
+    <span class="ticker-chip">USD/TRY: <strong>${fmtRate(rates.USD_TRY, '₺')}</strong></span>
+    <span class="ticker-chip">EUR/TRY: <strong>${fmtRate(rates.EUR_TRY, '₺')}</strong></span>
+    <span class="ticker-chip">GBP/TRY: <strong>${fmtRate(rates.GBP_TRY, '₺')}</strong></span>
+    <span class="ticker-chip">BTC/USD: <strong>${fmtCoin(rates.BTC_USD)}</strong></span>
+    <span class="ticker-chip">ETH/USD: <strong>${fmtCoin(rates.ETH_USD)}</strong></span>
   `;
-  statusEl.textContent =
-    rates.source === 'live' ? I18N[lang]['market.live'] : I18N[lang]['market.cached'];
+  if (rates.fxLive && rates.cryptoLive) {
+    statusEl.textContent = I18N[lang]['market.live'];
+  } else if (rates.fxLive || rates.cryptoLive) {
+    statusEl.textContent = I18N[lang]['market.partial'];
+  } else {
+    statusEl.textContent = I18N[lang]['market.cached'];
+  }
 }
 
 function calculateConversion() {
   const amount = parseFloat(document.getElementById('convAmount').value) || 0;
   const pair = document.getElementById('convPair').value;
-  let out = 0;
+  let out = null;
   let unit = '₺';
 
   switch (pair) {
-    case 'USD_TRY': out = amount * rates.USD_TRY; unit = '₺'; break;
-    case 'EUR_TRY': out = amount * rates.EUR_TRY; unit = '₺'; break;
-    case 'GBP_TRY': out = amount * rates.GBP_TRY; unit = '₺'; break;
-    case 'BTC_USD': out = amount * rates.BTC_USD; unit = '$'; break;
-    case 'BTC_TRY': out = amount * rates.BTC_USD * rates.USD_TRY; unit = '₺'; break;
-    case 'ETH_USD': out = amount * rates.ETH_USD; unit = '$'; break;
+    case 'USD_TRY': out = rates.USD_TRY != null ? amount * rates.USD_TRY : null; unit = '₺'; break;
+    case 'EUR_TRY': out = rates.EUR_TRY != null ? amount * rates.EUR_TRY : null; unit = '₺'; break;
+    case 'GBP_TRY': out = rates.GBP_TRY != null ? amount * rates.GBP_TRY : null; unit = '₺'; break;
+    case 'BTC_USD': out = rates.BTC_USD != null ? amount * rates.BTC_USD : null; unit = '$'; break;
+    case 'BTC_TRY': out = (rates.BTC_USD != null && rates.USD_TRY != null) ? amount * rates.BTC_USD * rates.USD_TRY : null; unit = '₺'; break;
+    case 'ETH_USD': out = rates.ETH_USD != null ? amount * rates.ETH_USD : null; unit = '$'; break;
   }
 
-  document.getElementById('convResult').textContent =
-    `${amount.toLocaleString('tr-TR')} → ${out.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${unit}`;
+  document.getElementById('convResult').textContent = out == null
+    ? '--'
+    : `${amount.toLocaleString('tr-TR')} → ${out.toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${unit}`;
 }
 
 // =====================================================
