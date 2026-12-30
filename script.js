@@ -197,6 +197,10 @@ const I18N = {
     'p3.title': 'Urfa Mobil — Şanlıurfa Rehberi',
     'p3.desc': 'Şanlıurfa için GPS yakınlık sensörlü TR/EN/AR sesli tarih anlatımı, 42 hatlı BELSAN/UrfaKart canlı takibi ve Diyanet namaz vakitleri sunan akıllı şehir uygulaması. Nöbetçi eczaneler, hava durumu ve Gemini AI rehberi tek çatı altında.',
     'p3.cta': '<i class="fas fa-compass"></i> Şanlıurfa\'ya Gir · 3D Proje Sitesini Aç <i class="fas fa-arrow-right"></i>',
+    'p_payitaht.badge': '<i class="fas fa-hammer"></i> Geliştirme Aşamasında · 3D Aksiyon-RPG',
+    'p_payitaht.title': 'Payitahtın Gölgesi — Eski İstanbul RPG',
+    'p_payitaht.desc': 'Godot 4 ile geliştirilen; Eski İstanbul sokaklarında Hasan Sabbah\'ın suikastçilerine karşı mücadele edilen 3D üçüncü şahıs aksiyon-gizlilik RPG oyunu. 24 saatlik ezan ve ışık döngüsü, itibar/ahlak sistemi, yaşayan NPC rutinleri ve Boğaz gemileri içerir.',
+    'p_payitaht.cta': '<i class="fas fa-bomb"></i> Şahi Topunu Ateşle · 3D Tanıtımı Aç <i class="fas fa-arrow-right"></i>',
     'p4.badge': '<i class="fas fa-lock"></i> Özel Repo · 3D Oyun',
     'p4.title': 'HaliSaha 3D — Pro Arena',
     'p4.desc': 'Godot 4 ile geliştirilen, 7v7 ve 5v5 IP odalarında tek oyuncu kontrolü ya da milli/lig takımlarıyla 11v11 maç deneyimi sunan stilize 3D futbol oyunu. Pas kilidi, kayarak müdahale, 360° çalım ve prosedürel stadyum sesleri içerir.',
@@ -313,6 +317,10 @@ const I18N = {
     'p3.title': 'Urfa Mobil — Şanlıurfa City Guide',
     'p3.desc': 'Smart city & tourism guide for Şanlıurfa featuring GPS-triggered TR/EN/AR audio history, 42-line live transit tracking, and prayer time alerts. Combines on-duty pharmacies, weather, and a Gemini AI assistant.',
     'p3.cta': '<i class="fas fa-compass"></i> Explore Şanlıurfa · Open 3D Showcase <i class="fas fa-arrow-right"></i>',
+    'p_payitaht.badge': '<i class="fas fa-hammer"></i> In Development · 3D Action-RPG',
+    'p_payitaht.title': 'Payitahtın Gölgesi — Old Istanbul RPG',
+    'p_payitaht.desc': 'Third-person 3D action-stealth RPG built in Godot 4 set in Old Istanbul against Hasan Sabbah\'s assassins. Features a 24-hour dynamic day/night & Ezan cycle, honor/morality system, living NPC routines, and Bosphorus ships.',
+    'p_payitaht.cta': '<i class="fas fa-bomb"></i> Fire Şahi Cannon · Open 3D Showcase <i class="fas fa-arrow-right"></i>',
     'p4.badge': '<i class="fas fa-lock"></i> Private Repo · 3D Game',
     'p4.title': 'HaliSaha 3D — Pro Arena',
     'p4.desc': 'Stylized 3D football game built in Godot 4 featuring single-player control in 7v7/5v5 IP lobbies alongside full 11v11 matches. Includes target-locked passing, sliding tackles, 360° dribbling, and procedural stadium audio.',
@@ -1255,6 +1263,247 @@ updateScrollIndicator();
       setTimeout(() => {
         window.location.href = targetUrl;
       }, 1950);
+    });
+  });
+})();
+
+
+// ===========================
+//  PAYİTAHTIN GÖLGESİ — ŞAHİ TOPU ATEŞLEME GEÇİŞİ
+// ===========================
+(() => {
+  const overlay = document.getElementById('cannonTransitionOverlay');
+  const canvas = document.getElementById('cannonCanvas');
+  const flash = document.getElementById('cannonFlash');
+  const titleBox = document.getElementById('cannonTitleBox');
+  if (!overlay || !canvas) return;
+
+  let running = false;
+
+  window.addEventListener('pageshow', () => {
+    running = false;
+    overlay.classList.remove('active', 'shake');
+    if (flash) flash.classList.remove('boom');
+    if (titleBox) titleBox.classList.remove('show');
+  });
+
+  function playCannonBlast() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ac = new AudioCtx();
+      const now = ac.currentTime;
+
+      // Sub-bass cannon boom
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(140, now + 0.34);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 1.35);
+      gain.gain.setValueAtTime(0.001, now + 0.34);
+      gain.gain.linearRampToValueAtTime(0.55, now + 0.37);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now + 0.34);
+      osc.stop(now + 1.5);
+
+      // Explosion noise burst
+      const bufferSize = ac.sampleRate * 1.1;
+      const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.25));
+      }
+      const noise = ac.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ac.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(520, now + 0.34);
+      const nGain = ac.createGain();
+      nGain.gain.setValueAtTime(0.42, now + 0.34);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(ac.destination);
+      noise.start(now + 0.34);
+    } catch {
+      // ignore audio autoplay restrictions
+    }
+  }
+
+  function triggerCannonTransition(targetUrl) {
+    if (running) return;
+    running = true;
+    overlay.classList.add('active');
+    playCannonBlast();
+
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width = window.innerWidth;
+    const h = canvas.height = window.innerHeight;
+    const cx = w * 0.5;
+    const cy = h * 0.62;
+
+    const embers = [];
+    const smokes = [];
+    let fired = false;
+    let impacted = false;
+    const start = performance.now();
+
+    function spawnBlast() {
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 4 + Math.random() * 14;
+        embers.push({
+          x: cx,
+          y: cy - 30,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          r: 2 + Math.random() * 4.5,
+          life: 1.0,
+          decay: 0.015 + Math.random() * 0.02
+        });
+      }
+      for (let i = 0; i < 24; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 5;
+        smokes.push({
+          x: cx,
+          y: cy - 30,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          r: 24 + Math.random() * 45,
+          life: 0.85,
+          decay: 0.012 + Math.random() * 0.01
+        });
+      }
+    }
+
+    function frame(now) {
+      const t = (now - start) / 1000;
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw Şahi Cannon barrel pointing at viewer
+      const recoil = t > 0.35 ? Math.max(0, Math.sin((t - 0.35) * 14) * 16 * Math.exp(-(t - 0.35) * 4)) : 0;
+      ctx.save();
+      ctx.translate(cx, h * 0.78 + recoil);
+
+      // Wooden carriage
+      ctx.fillStyle = '#3b2314';
+      ctx.fillRect(-95, -18, 190, 44);
+      ctx.fillStyle = '#24140b';
+      ctx.beginPath();
+      ctx.arc(-85, 18, 32, 0, Math.PI * 2);
+      ctx.arc(85, 18, 32, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bronze Şahi barrel
+      const grad = ctx.createRadialGradient(0, -45, 12, 0, -45, 85);
+      grad.addColorStop(0, '#d97706');
+      grad.addColorStop(0.55, '#78350f');
+      grad.addColorStop(1, '#291709');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, -45, 68, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dark muzzle bore
+      ctx.fillStyle = '#090706';
+      ctx.beginPath();
+      ctx.arc(0, -45, 38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fuse spark before firing
+      if (t < 0.35) {
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(38 - t * 90, -110 + t * 80, 5 + Math.sin(t * 60) * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Fire event
+      if (t >= 0.35 && !fired) {
+        fired = true;
+        spawnBlast();
+        overlay.classList.add('shake');
+        if (flash) {
+          flash.classList.add('boom');
+          setTimeout(() => flash.classList.remove('boom'), 180);
+        }
+      }
+
+      // Flying cannonball zooming toward screen
+      if (t >= 0.35 && t < 0.92) {
+        const p = (t - 0.35) / 0.57;
+        const ballR = 26 + Math.pow(p, 2.2) * 340;
+        const ballY = (h * 0.72) - p * (h * 0.22);
+        const bGrad = ctx.createRadialGradient(cx - ballR * 0.25, ballY - ballR * 0.25, ballR * 0.1, cx, ballY, ballR);
+        bGrad.addColorStop(0, '#fef08a');
+        bGrad.addColorStop(0.25, '#ea580c');
+        bGrad.addColorStop(0.65, '#1c1917');
+        bGrad.addColorStop(1, '#09090b');
+        ctx.fillStyle = bGrad;
+        ctx.beginPath();
+        ctx.arc(cx, ballY, ballR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (t >= 0.85 && !impacted) {
+        impacted = true;
+        if (titleBox) titleBox.classList.add('show');
+      }
+
+      // Smokes
+      for (let i = smokes.length - 1; i >= 0; i--) {
+        const s = smokes[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.r += 1.2;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          smokes.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = `rgba(120, 113, 108, ${s.life * 0.28})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Golden embers
+      for (let i = embers.length - 1; i >= 0; i--) {
+        const e = embers[i];
+        e.x += e.vx;
+        e.y += e.vy;
+        e.vy += 0.18;
+        e.life -= e.decay;
+        if (e.life <= 0) {
+          embers.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = `rgba(251, 191, 36, ${e.life})`;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (t < 2.4) {
+        requestAnimationFrame(frame);
+      } else {
+        window.location.href = targetUrl;
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll('[data-cannon-transition]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      const targetUrl = link.getAttribute('data-cannon-transition') || link.getAttribute('href');
+      triggerCannonTransition(targetUrl);
     });
   });
 })();

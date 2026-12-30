@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payitahtın Gölgesi — 3D Eski İstanbul RPG | Muhammed Hattab Güneş</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow glow-gold"></div>
+  <div class="ambient-glow glow-crimson"></div>
+
+  <!-- TOP NAV -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="../index.html#projects" class="back-pill">
+        <i class="fas fa-arrow-left"></i> Portföye Dön
+      </a>
+
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span class="brand-title">PAYİTAHTIN GÖLGESİ</span>
+        <span class="brand-sub">ESKİ İSTANBUL 3D RPG</span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#istanbul-3d" class="nav-link">3D İstanbul</a>
+        <a href="#studio" class="nav-link">3D Silah &amp; Top</a>
+        <a href="#systems" class="nav-link">Sistemler</a>
+        <a href="#roadmap" class="nav-link">Yol Haritası</a>
+        <span class="badge-wip">
+          <i class="fas fa-hammer"></i> Geliştirme Aşamasında
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & INTERACTIVE 3D ISTANBUL -->
+    <section id="istanbul-3d" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="wip-pill">
+            <span class="pulse-dot"></span> GODOT 4.8 · AKTİF GELİŞTİRME (v0.4 PROTOTİP)
+          </div>
+          <h1>PAYİTAHTIN <span>GÖLGESİ</span></h1>
+          <p class="hero-lead">
+            Eski İstanbul'un Arnavut kaldırımlı sokaklarında <strong>Hasan Sabbah'ın suikastçilerine</strong> karşı mücadele ettiğiniz 3D üçüncü şahıs aksiyon-gizlilik RPG oyunu. 24 saatlik dinamik ezan ve ışık döngüsü, itibar tabanlı ahlak sistemi, Boğaz gemileri ve gizli saldırı mekanikleriyle geliştiriliyor.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>24 Saat</strong>
+              <span>Dinamik Ezan &amp; Işık</span>
+            </div>
+            <div class="stat-box">
+              <strong>3x Kritik</strong>
+              <span>Gizli Sırt Darbesi</span>
+            </div>
+            <div class="stat-box">
+              <strong>Godot 4</strong>
+              <span>Mixamo 3D &amp; GDScript</span>
+            </div>
+          </div>
+
+          <div class="time-controls">
+            <span class="ctrl-label"><i class="fas fa-sun"></i> 3D Sahne Vaktini Değiştir:</span>
+            <div class="time-btns">
+              <button class="time-btn" data-time="6"><i class="fas fa-cloud-sun"></i> Sabah 06:00</button>
+              <button class="time-btn active" data-time="13"><i class="fas fa-sun"></i> Öğle 13:00</button>
+              <button class="time-btn" data-time="19"><i class="fas fa-moon"></i> Akşam 19:00</button>
+              <button class="time-btn" data-time="22"><i class="fas fa-star"></i> Gece 22:00</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewport-card">
+          <div class="viewport-hud-top">
+            <span id="hudTimeBadge">13:00 | Öğle Vakti</span>
+            <span class="hud-hint"><i class="fas fa-mouse"></i> Döndürmek için sürükle</span>
+          </div>
+          <div class="ezan-banner" id="ezanBanner">🕌 Vakit Ezanı Okunuyor...</div>
+          <canvas id="istanbulCanvas"></canvas>
+          <div class="viewport-hud-bottom">
+            <span>Selatin Camii · Cumbalı Konaklar · Boğaz Kalyonu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D WEAPON & CANNON STUDIO -->
+    <section id="studio" class="studio-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">İNTERAKTİF 3D VİTRİN</span>
+          <h2>Osmanlı Silahları &amp; <span>Şahi Topu</span> Atölyesi</h2>
+          <p>Oyun içi silahları ve kuşatma topunu 3D olarak inceleyin; Şahi Topu'nu doğrudan tarayıcıda ateşleyin.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-canvas-wrap">
+            <canvas id="studioCanvas"></canvas>
+            <button id="fireStudioCannon" class="btn-fire-cannon" style="display: none;">
+              <i class="fas fa-fire"></i> Şahi Topunu Ateşle!
+            </button>
+          </div>
+
+          <div class="studio-selector">
+            <button class="weapon-tab active" data-weapon="sam">
+              <div class="w-icon"><i class="fas fa-khanda"></i></div>
+              <div class="w-info">
+                <strong>Şam Kılıcı</strong>
+                <span>150 Akçe · 65 Hasar · Altın Balçaklı Şam Çeliği</span>
+              </div>
+            </button>
+
+            <button class="weapon-tab" data-weapon="yatagan">
+              <div class="w-icon"><i class="fas fa-cut"></i></div>
+              <div class="w-info">
+                <strong>Yatağan</strong>
+                <span>90 Akçe · 45 Hasar · Fildişi Kabzalı Kavisli Namlu</span>
+              </div>
+            </button>
+
+            <button class="weapon-tab" data-weapon="hancer">
+              <div class="w-icon"><i class="fas fa-dagger"></i></div>
+              <div class="w-info">
+                <strong>Suikastçi Hançeri</strong>
+                <span>50 Akçe · 30 Hasar · Gizli Saldırılarda 3x Kritik</span>
+              </div>
+            </button>
+
+            <button class="weapon-tab" data-weapon="sahi">
+              <div class="w-icon"><i class="fas fa-bomb"></i></div>
+              <div class="w-info">
+                <strong>Şahi Topu (3D)</strong>
+                <span>Tarihi Kuşatma Topu · Etkileşimli Ateşleme Testi</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE SYSTEMS -->
+    <section id="systems" class="systems-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">GODOT 4 MİMARİSİ</span>
+          <h2>Geliştirilen Çekirdek <span>Sistemler</span></h2>
+        </div>
+
+        <div class="systems-grid">
+          <div class="sys-card">
+            <i class="fas fa-clock sys-ico"></i>
+            <h3>24 Saatlik Zaman &amp; Ezan</h3>
+            <p>Gerçek zamanlı ışık, sis ve gökyüzü dönüşümü. 5 vakitte otomatik ezan sinyali, gece yanan sokak fenerleri ve cami avlusuna yürüyen halk.</p>
+          </div>
+          <div class="sys-card">
+            <i class="fas fa-user-ninja sys-ico"></i>
+            <h3>Gizlilik &amp; 3x Sırt Darbesi</h3>
+            <p><code>C</code> tuşuyla çömelme, %50 küçülen düşman görüş menzili, kademeli şüphe göstergesi ve arkadan fark edilmeden 3x kritik darbe.</p>
+          </div>
+          <div class="sys-card">
+            <i class="fas fa-eye sys-ico"></i>
+            <h3>İz Sürme Modu (Q)</h3>
+            <p>Kalabalıkta ipucu veren NPC'leri altın, kılık değiştirmiş Hasan Sabbah suikastçilerini kızıl vurguyla ortaya çıkaran sezgi modu.</p>
+          </div>
+          <div class="sys-card">
+            <i class="fas fa-scale-balanced sys-ico"></i>
+            <h3>İtibar &amp; Ahlak Sistemi</h3>
+            <p>JSON diyaloglarda doğruyu söyleme veya yalan söyleme seçimleri itibarı etkiler; yüksek itibarda %20 indirim, düşük itibarda %25 zam ve muhafız reddi.</p>
+          </div>
+          <div class="sys-card">
+            <i class="fas fa-scroll sys-ico"></i>
+            <h3>Görev &amp; Kayıt (F5 / F9)</h3>
+            <p>Çok adımlı görev takibi, <code>user://savegame.json</code> ile anlık kayıt/yükleme, Ana Menü ve ESC Duraklatma Menüsü.</p>
+          </div>
+          <div class="sys-card">
+            <i class="fas fa-person-running sys-ico"></i>
+            <h3>Mixamo 3D &amp; Savaş Hissi</h3>
+            <p>Kemik bağlantılı (<code>BoneAttachment3D</code>) kılıç tutuşu, kamera sarsıntısı, 0.05sn hitstop, kıvılcım parçacıkları ve düşman saldırı uyarısı.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="roadmap-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">GELİŞTİRME AŞAMASINDA</span>
+          <h2>Yol Haritası &amp; <span>Durum</span></h2>
+        </div>
+
+        <div class="roadmap-list">
+          <div class="road-item done">
+            <span class="road-badge"><i class="fas fa-check"></i> Tamamlandı</span>
+            <div>
+              <strong>Aşama 1 &amp; 2: Temel RPG Mimarisi &amp; Görev/Kayıt</strong>
+              <p>GameManager, TimeManager, Player, ShopUI, DialogueManager, AssassinAI, QuestManager, SaveManager ve AudioManager.</p>
+            </div>
+          </div>
+          <div class="road-item done">
+            <span class="road-badge"><i class="fas fa-check"></i> Tamamlandı</span>
+            <div>
+              <strong>Aşama 3 &amp; 4: Gizlilik, Mixamo 3D Karakterler &amp; Eski İstanbul</strong>
+              <p>Gerçek 3D erkek/kadın köylüler, zırhlı suikastçiler, Boğaz gemileri, Selatin Camii, PBR dokular ve gizli saldırı.</p>
+            </div>
+          </div>
+          <div class="road-item wip">
+            <span class="road-badge"><i class="fas fa-spinner fa-spin"></i> Devam Ediyor</span>
+            <div>
+              <strong>Aşama 5: Tam Hikaye Görevleri, Seslendirme &amp; Windows Derleme</strong>
+              <p>Genişletilmiş Kapalıçarşı içi, özgün ezan/müzik ses dosyaları, bölüm sonu suikastçi lideri ve Windows .exe yayını.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>PAYİTAHTIN GÖLGESİ</strong> · Geliştirici: <a href="../index.html">Muhammed Hattab Güneş</a> · Godot 4 &amp; Three.js · Geliştirme Aşamasında</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

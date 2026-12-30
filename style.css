@@ -1786,3 +1786,121 @@ body.impact-shaking {
   font-weight: 600;
   color: #e0f2fe;
 }
+
+
+/* ===========================
+   PAYİTAHTIN GÖLGESİ — KART & ŞAHİ TOPU GEÇİŞİ
+   =========================== */
+.payitaht-card {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: linear-gradient(145deg, rgba(24, 18, 12, 0.94), rgba(14, 12, 18, 0.92));
+}
+.payitaht-card:hover {
+  border-color: rgba(212, 175, 55, 0.72);
+  box-shadow: 0 22px 48px rgba(212, 175, 55, 0.16);
+}
+.payitaht-badge {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(185, 28, 28, 0.22));
+  color: #facc15;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+.payitaht-icon {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(185, 28, 28, 0.24));
+  color: #fbbf24;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+}
+.payitaht-cta {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(185, 28, 28, 0.25));
+  border-color: rgba(212, 175, 55, 0.48);
+  color: #fef08a;
+}
+.payitaht-cta:hover {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.38), rgba(185, 28, 28, 0.40));
+  color: #ffffff;
+}
+
+.cannon-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #1b120b 0%, #070506 100%);
+  overflow: hidden;
+}
+.cannon-overlay.active {
+  display: flex;
+}
+.cannon-overlay.shake {
+  animation: cannonScreenShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes cannonScreenShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  12% { transform: translate(-14px, 10px) scale(1.02); }
+  25% { transform: translate(16px, -12px) scale(1.03); }
+  38% { transform: translate(-12px, -8px) scale(1.02); }
+  52% { transform: translate(10px, 10px) scale(1.01); }
+  70% { transform: translate(-6px, 4px) scale(1); }
+}
+#cannonCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cannon-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 230, 140, 0.95), rgba(234, 88, 12, 0.65) 45%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-out;
+}
+.cannon-flash.boom {
+  opacity: 1;
+}
+.cannon-title-box {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 44px;
+  border-radius: 18px;
+  background: rgba(12, 8, 6, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.25);
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cannon-title-box.show {
+  opacity: 1;
+  transform: scale(1);
+}
+.cannon-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #fca5a5;
+  text-transform: uppercase;
+}
+.cannon-title {
+  font-family: 'Chakra Petch', 'Inter', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fffbeb 0%, #facc15 55%, #b45309 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 6px 32px rgba(250, 204, 21, 0.32);
+}
+.cannon-sub {
+  font-size: 0.95rem;
+  color: #e7e5e4;
+  letter-spacing: 0.04em;
+}
