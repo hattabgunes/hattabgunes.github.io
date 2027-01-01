@@ -1,6 +1,119 @@
 // Her gün yeni bir bileşen eklemek için bu diziye en üste yeni bir obje eklemeniz yeterlidir.
 const DAILY_COMPONENTS = [
   {
+    id: "day-05",
+    day: "Gün #05",
+    title: "Atomlardan Kükreyen Aslan",
+    category: "effect",
+    categoryLabel: "Efektler",
+    description: "Binlerce altın atom parçacığının manyetik yay fiziğiyle birleşip aslana dönüştüğü, kükreyip şok dalgasıyla ekranda patladığı sinematik Canvas 2D efekti.",
+    html: `<div class="lion-stage">
+  <canvas id="lionCanvas"></canvas>
+  <button class="lion-btn" id="lionReplay">Tekrar Başlat</button>
+</div>`,
+    css: `.lion-stage {
+  position: relative;
+  width: 280px;
+  height: 190px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1a0d04, #04050a);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+#lionCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lion-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(12, 10, 6, 0.78);
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}`,
+    js: `const canvas = document.getElementById("lionCanvas");
+const ctx = canvas.getContext("2d");
+const W = (canvas.width = 280);
+const H = (canvas.height = 190);
+const cx = W / 2, cy = H / 2 - 4;
+
+// Atomik aslan silüeti ve yele halkaları için hedef noktalar
+const targets = [];
+for (let i = 0; i < 420; i++) {
+  const a = (i / 420) * Math.PI * 2;
+  const r = 46 + Math.sin(a * 12) * 8 + (i % 3) * 5;
+  targets.push({ tx: cx + Math.cos(a) * r, ty: cy + Math.sin(a) * r, col: i % 2 ? "#f59e0b" : "#fbbf24" });
+}
+for (let y = -34; y <= 34; y += 4.5) {
+  for (let x = -32; x <= 32; x += 4.5) {
+    if (x * x + y * y <= 32 * 32) {
+      const eye = Math.hypot(Math.abs(x) - 11, y + 6) < 4.5;
+      const mouth = y > 10 && Math.abs(x) < 11;
+      targets.push({
+        tx: cx + x,
+        ty: cy + y,
+        col: eye ? "#fef08a" : mouth ? "#ef4444" : "#f97316"
+      });
+    }
+  }
+}
+
+let particles = [];
+let t = 0;
+function reset() {
+  t = 0;
+  particles = targets.map((pt) => {
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
+    return { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, vx: 0, vy: 0, ...pt };
+  });
+}
+document.getElementById("lionReplay").addEventListener("click", reset);
+reset();
+
+function loop() {
+  requestAnimationFrame(loop);
+  t += 0.016;
+  ctx.fillStyle = "rgba(5, 6, 11, 0.25)";
+  ctx.fillRect(0, 0, W, H);
+
+  const explode = t > 3.8;
+  particles.forEach((p) => {
+    if (explode) {
+      if (t < 3.84) {
+        const a = Math.atan2(p.y - cy, p.x - cx);
+        const s = 3 + Math.random() * 5.5;
+        p.vx = Math.cos(a) * s;
+        p.vy = Math.sin(a) * s;
+      }
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.97;
+      p.vy *= 0.97;
+    } else {
+      p.vx = (p.vx + (p.tx - p.x) * 0.08) * 0.8;
+      p.vy = (p.vy + (p.ty - p.y) * 0.08) * 0.8;
+      p.x += p.vx;
+      p.y += p.vy;
+    }
+    ctx.fillStyle = p.col;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  if (t > 5.4) reset();
+}
+loop();`
+  },
+  {
     id: "day-04",
     day: "Gün #04",
     title: "Havai Fişeklerle Türk Bayrağı",
@@ -675,7 +788,7 @@ let t = 0;
 ];
 
 const UPCOMING_TEASER = {
-  day: "Gün #05",
+  day: "Gün #06",
   title: "Mıknatıslı (Magnetic) Neon Buton",
   description: "Mouse yaklaştığında yerçekimi varmış gibi imleci kendine çeken mıknatıs buton yarın yayında! Kaçırmamak için Instagram'dan takip et."
 };
